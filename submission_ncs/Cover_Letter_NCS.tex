@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\textbf{Date:} November 25, 2026 \\
+\noindent\textbf{To:} The Editors, \textit{Nature Computational Science} \\
+\noindent\textbf{Manuscript Type:} Article (Traditional Subscription Track) \\
+\noindent\textbf{Title:} Alignment-free multi-scale inference of differential spatial remodeling in tissue cohorts
+
+\vspace{1em}
+\noindent Dear Editors,
+
+We are pleased to submit our manuscript entitled \textbf{``Alignment-free multi-scale inference of differential spatial remodeling in tissue cohorts''} for consideration as an Article in \textit{Nature Computational Science}.
+
+As spatial transcriptomics transitions from single-section atlases to multi-patient clinical cohorts, computational biology faces a fundamental methodological gap: how to rigorously test whether spatial expression architecture itself reorganizes across patient groups when tissues are geometrically unaligned, confounded by cell-type abundance shifts, and subject to overdispersed count noise. Existing 2021--2026 tools either evaluate single slices in isolation (SPARK-X, nnSVG, Celina), require coordinate registration across homologous anatomy (STcompare), depend on cross-sample clustering (DESpace/DESpace2), test only mean expression while treating spatial covariance as a nuisance (TESSERA), or fit gene-specific single-length-scale Gaussian processes without composition orthogonalization (SPADE).
+
+In this study, we introduce \textbf{PhysWave}, a lightweight, alignment-free, clustering-free computational framework that makes four advances of broad relevance to computational science and spatial omics:
+\begin{enumerate}
+  \item \textbf{Physical-unit finite-volume diffusion wavelets:} By calibrating the graph diffusion operator in inverse squared micrometres ($L=M^{-1/2}SM^{-1/2}$) and evaluating wavelength-indexed bandpass filters through a shared Chebyshev recurrence without eigendecomposition, PhysWave achieves comparable physical length scales across slides and platforms in $O(K|E|)$ sparse operations per gene.
+  \item \textbf{Exact band-space composition decomposition and spectral HF-nugget debiasing:} Projecting filtered fields orthogonally onto composition bases yields exact additivity ($E_m^{\mathrm{tot}}=E_m^{\mathrm{comp}}+E_m^{\mathrm{adj}}$) and machine-precision composition invariance ($<10^{-15}$ on the retained subspace). Crucially, our simulations exposed severe negative-binomial mean--variance confounding ($95.1\%$ false architecture calls for raw quadratic energies under strong mean shift), which we mitigate using a distribution-free spectral high-frequency nugget estimator ($p=2$) computed inside the exact same Chebyshev loop (zero additional sparse matrix multiplications), reducing mean-shift false calls to $5.1\%$ while delivering $2.47\times$ higher micro-scale power than patient-level multi-radius Moran's $I$.
+  \item \textbf{Strict patient-replicated inference and biological boundary localization:} Closed-form finite-population permutation moments, exact patient randomization, and a dedicated biological collar contrast ($D_\partial$, under HF-nugget $p=2$: $99.9\%$ biological boundary attribution vs.\ $0\%$ acquisition-edge attribution; $45.6\%$ vs.\ $0.5\%$ BH TPR; AUROC $0.934$ vs.\ $0.515$) maintain near-nominal $\alpha=0.05$ patient-level calibration in simulation ($5.1\text{--}6.3\%$ vs.\ $21.9\text{--}26.0\%$ false-positive inflation under naive section pooling), while avoiding the $87\text{--}97\%$ deduplicated per-gene spot-level Wilcoxon call rates observed across four unlabeled real cohorts.
+  \item \textbf{Cross-platform empirical validation on ordinary CPU hardware:} Across 7,800 primary simulated cohorts (plus a 1,200-cohort HF-nugget ablation) and four real platforms totaling 789,732 input cells and spots (789,430 covered by positive-library physical tiles across 10x Visium human AD, a 12-patient 10x Xenium 5K TNBC subset, Stereo-seq axolotl brain regeneration with 26 author cell types, and CosMx SMI lung), PhysWave processes all three single-cell cohorts under $0.88\,\mathrm{GiB}$ peak worker RSS on a laptop CPU, reveals a consistent scale--composition trend across platforms, separates spatial remodeling candidates from mean DE in AD, identifies 22 per-scale (19 joint) FDR-significant regeneration loci in Stereo-seq, and yields a numerical improvement in nested leave-one-patient-out chemotherapy response prediction (combined AUC $=0.833$).
+\end{enumerate}
+
+In full alignment with \textit{Nature Computational Science}'s reproducibility standards, the complete MIT-licensed Python package (\texttt{PhysWave v0.1.0}), 65 automated unit and algebraic verification tests, deterministic benchmark scripts, zero-dependency interactive browser explorer, and a containerized reproduction capsule (\texttt{Dockerfile}, \texttt{requirements.txt}, and \texttt{run\_reproduce.sh}) are provided for reviewer execution and prepared for public archival upon publication. All analyses rely exclusively on publicly available datasets with logged SHA256 checksums. This work was conducted independently without external funding; the author has no competing interests, and the manuscript is not under consideration elsewhere.
+
+\vspace{0.5em}
+\noindent\textbf{Suggested Reviewers (Non-Conflicted Domain Experts):}
+\begin{itemize}
+  \item Prof.\ Xiang Zhou (University of Michigan; developer of SPARK / SPARK-X / Celina)
+  \item Prof.\ Jean Fan (Johns Hopkins University; developer of STcompare / spatial transcriptomics statistics)
+  \item Prof.\ Mark D.\ Robinson (University of Zurich; developer of DESpace / DESpace2 / edgeR)
+  \item Prof.\ Stephanie C.\ Hicks (Johns Hopkins Bloomberg School of Public Health; developer of nnSVG / spatialLIBD)
+\end{itemize}
+
+\vspace{1em}
+\noindent Sincerely,
+
+\vspace{1em}
+\noindent Chaohao Liu \\
+Independent Researcher, Suzhou, China \\
+ORCID: \href{https://orcid.org/0009-0003-4341-2494}{0009-0003-4341-2494} \\
+E-mail: \href{mailto:chaohao221@163.com}{chaohao221@163.com}
+
+\end{document}

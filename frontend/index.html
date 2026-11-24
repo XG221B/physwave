@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhysWave Explorer — Multi-Scale Spatial Remodeling Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">PW</div>
+      <div>
+        <h1>PhysWave Explorer</h1>
+        <p class="subtitle">Physical-Scale Spectral Graph Wavelet Cohort Analysis</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="file-btn">
+        Load Results JSON
+        <input id="jsonFileInput" type="file" accept=".json" />
+      </label>
+      <button id="loadDemoBtn" class="btn-secondary">Load Calibration Preview</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card">
+        <span class="kpi-label">Cohort / Run</span>
+        <span class="kpi-value" id="kpiCohort">Awaiting Data</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Patients (Case / Ctrl)</span>
+        <span class="kpi-value" id="kpiPatients">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Physical Wavelengths (µm)</span>
+        <span class="kpi-value" id="kpiScales">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Significant Remodeled (FDR &lt; 0.05)</span>
+        <span class="kpi-value accent" id="kpiSig">—</span>
+      </div>
+    </section>
+
+    <section class="panel-grid">
+      <article class="panel wide">
+        <div class="panel-header">
+          <div>
+            <h2>Multi-Scale Differential Remodeling Volcano</h2>
+            <p class="panel-desc">Effect size (Δ Adjusted Band Energy) vs. −log₁₀(FDR) across physical wavelengths</p>
+          </div>
+          <select id="bandSelector" aria-label="Select wavelength band"></select>
+        </div>
+        <canvas id="volcanoCanvas" width="840" height="360"></canvas>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Energy Decomposition (Selected Gene)</h2>
+            <p class="panel-desc">Exact additive split: E_tot = E_comp + E_adj</p>
+          </div>
+        </div>
+        <div id="geneDetailHeader" class="gene-chip">Click any gene in the table or plot</div>
+        <canvas id="decompCanvas" width="440" height="300"></canvas>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Patient-Level Replicate Profile</h2>
+            <p class="panel-desc">Independent patient replicates (zero pseudo-replication)</p>
+          </div>
+        </div>
+        <canvas id="patientCanvas" width="440" height="300"></canvas>
+      </article>
+
+      <article class="panel wide">
+        <div class="panel-header">
+          <div>
+            <h2>Top Remodeled Features Table</h2>
+            <p class="panel-desc">Click any row to inspect scale spectrum, composition split, and patient replicates</p>
+          </div>
+          <input id="geneSearch" type="search" placeholder="Filter gene / pathway..." />
+        </div>
+        <div class="table-wrap">
+          <table id="resultsTable">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Peak Scale (µm)</th>
+                <th>Δ E_adj</th>
+                <th>Fine vs Coarse</th>
+                <th>Comp Share</th>
+                <th>Boundary D_∂</th>
+                <th>p-value</th>
+                <th>BH-FDR</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>PhysWave v0.1.0 · Zero-dependency interactive companion viewer · All displayed metrics must originate from verified <code>results/*.json</code> outputs.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

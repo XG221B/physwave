@@ -1,0 +1,3064 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-11-24T15:57:04Z",
+  "project_root": "D:\\physwave_paper",
+  "data_root": "D:\\physwave_paper\\data",
+  "storage": {
+    "path": "D:\\physwave_paper\\data",
+    "total_bytes": 262142947328,
+    "used_bytes": 210380214272,
+    "free_bytes": 51762733056,
+    "free_gb": 48.208
+  },
+  "probe_warnings": [
+    {
+      "cohort": "GSE346380",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346380/suppl/GSE346380_LA_HLT_exprMat.csv.gz",
+      "http_status": 403,
+      "note": "fresh HEAD blocked by transient NCBI rate limiting; byte size was HEAD-verified earlier in this session"
+    }
+  ],
+  "policy": {
+    "per_file_cap_bytes": 5368709120,
+    "per_file_cap_gb": 5.0,
+    "cohort_cap_bytes": 5368709120,
+    "stage_cap_bytes": 3221225472,
+    "stage_cap_gb": 3.0,
+    "reserve_bytes": 2147483648,
+    "size_units": "size_bytes exact; size_mb decimal (1e6); size_mib binary (2^20)"
+  },
+  "cohorts": [
+    {
+      "key": "GSE220442",
+      "accession": "GSE220442",
+      "title": "Spatially resolved transcriptomics reveals genes associated with the vulnerability of middle temporal gyrus in Alzheimer\u00e2\u0080\u0099s disease",
+      "platform": "Visium (10x, 55 um)",
+      "design": "6 sections: 3 AD vs 3 control (human MTG)",
+      "status": "READY",
+      "status_reason": "compact files reachable within cap",
+      "public": true,
+      "series_status": "Public on Dec 21 2022",
+      "n_geo_samples": 6,
+      "sample_ids": [
+        "GSM6801751",
+        "GSM6801752",
+        "GSM6801753",
+        "GSM6801754",
+        "GSM6801755",
+        "GSM6801756"
+      ],
+      "sample_titles": [
+        "Human postmortem brain MTG region, control 1, biol rep 1",
+        "Human postmortem brain MTG region control 2, biol rep 2",
+        "Human postmortem brain MTG region control 3, biol rep 3",
+        "Human postmortem brain MTG region AD 1, biol rep 1",
+        "Human postmortem brain MTG region AD 2, biol rep 2",
+        "Human postmortem brain MTG region AD 3, biol rep 3"
+      ],
+      "sample_conditions": [
+        "control",
+        "control",
+        "control",
+        "AD",
+        "AD",
+        "AD"
+      ],
+      "files": [
+        {
+          "role": "archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220442/suppl/GSE220442_counts_and_images.tar.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 473323596,
+          "size_mb": 473.324,
+          "size_mib": 451.397,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "table",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220442/suppl/GSE220442_metadata.csv.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 499089,
+          "size_mb": 0.499,
+          "size_mib": 0.476,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        }
+      ],
+      "compact_total_bytes": 473822685,
+      "compact_total_mb": 473.823,
+      "compact_total_mib": 451.873,
+      "oversize_total_bytes": 0,
+      "oversize_total_mb": 0.0,
+      "recommended_subset_bytes": 0,
+      "recommended_subset_mb": 0.0,
+      "notes": "One compact 473 MB counts+images archive; counts matrices and spatial positions are extracted selectively (microscopy images omitted). Primary Week-1 staging target.",
+      "probed_at_utc": "2026-11-24T14:31:14Z"
+    },
+    {
+      "key": "Visium_SPG_AD",
+      "accession": "LieberInstitute/Visium_SPG_AD",
+      "title": "Visium spatial proteogenomics of Alzheimer's disease inferior temporal cortex",
+      "platform": "Visium-SPG (10x)",
+      "design": "10 sections / 4 donors: 3 AD donors (7 slides) vs 1 control donor (3 slides)",
+      "status": "NEEDS_MANUAL_DOWNLOAD",
+      "status_reason": "Data are distributed through spatialLIBD / ExperimentHub and Globus (interactive download); no single direct HTTP matrix URL. S3 bucket listing is AccessDenied. Follow the repo README.",
+      "public": true,
+      "n_geo_samples": null,
+      "files": [
+        {
+          "role": "repo",
+          "url": "https://api.github.com/repos/LieberInstitute/Visium_SPG_AD",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "size_bytes": null,
+          "size_mb": null,
+          "size_mib": null,
+          "within_5gb_cap": null,
+          "size_source": null,
+          "note": null
+        },
+        {
+          "role": "readme",
+          "url": "https://raw.githubusercontent.com/LieberInstitute/Visium_SPG_AD/master/README.md",
+          "reachable": false,
+          "http_status": null,
+          "content_type": null,
+          "size_bytes": null,
+          "size_mb": null,
+          "size_mib": null,
+          "within_5gb_cap": null,
+          "size_source": null,
+          "note": null
+        },
+        {
+          "role": "landing",
+          "url": "https://research.libd.org/Visium_SPG_AD/",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "size_bytes": 6835909,
+          "size_mb": 6.836,
+          "size_mib": 6.519,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "samui_s3",
+          "url": "https://visium-spg-ad.s3.amazonaws.com/",
+          "reachable": false,
+          "http_status": 403,
+          "content_type": "application/xml",
+          "size_bytes": null,
+          "size_mb": null,
+          "size_mib": null,
+          "within_5gb_cap": null,
+          "size_source": null,
+          "note": null
+        },
+        {
+          "role": "bioc_experimenthub",
+          "url": "https://bioconductor.org/packages/release/data/experiment/html/spatialLIBD.html",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html",
+          "size_bytes": null,
+          "size_mb": null,
+          "size_mib": null,
+          "within_5gb_cap": null,
+          "size_source": null,
+          "note": null
+        }
+      ],
+      "compact_total_bytes": 0,
+      "compact_total_mb": 0.0,
+      "compact_total_mib": 0.0,
+      "notes": "38,115 spots expected after QC. Use spatialLIBD::fetch_data()/ExperimentHub or the Globus endpoint documented in the repo; then standardize to the same AnnData contract.",
+      "probed_at_utc": "2026-11-24T14:32:34Z"
+    },
+    {
+      "key": "GSE346380",
+      "accession": "GSE346380",
+      "title": "Spatially resolved single-cell transcriptomic profiling of human lung adenocarcinoma and normal lung tissue using NanoString CosMx SMI",
+      "platform": "CosMx SMI (NanoString, 960-plex)",
+      "design": "6 samples: 3 LUAD vs 3 normal lung",
+      "status": "STAGED",
+      "status_reason": "staged by scripts/stage_additional_cohorts.py",
+      "public": true,
+      "series_status": "Public on Sep 10 2026",
+      "n_geo_samples": 6,
+      "sample_ids": [
+        "GSM10033024",
+        "GSM10033025",
+        "GSM10033026",
+        "GSM10033027",
+        "GSM10033028",
+        "GSM10033029"
+      ],
+      "sample_titles": [
+        "Lung adenocarcinoma 1",
+        "Lung adenocarcinoma 2",
+        "Lung adenocarcinoma 3",
+        "Normal lung 1",
+        "Normal lung 2",
+        "Normal lung 3"
+      ],
+      "sample_conditions": [
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "files": [
+        {
+          "role": "table",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346380/suppl/GSE346380_LA_HLT_exprMat.csv.gz",
+          "reachable": true,
+          "http_status": 403,
+          "content_type": "text/html; charset=utf-8",
+          "size_bytes": 23290763,
+          "size_mb": 23.291,
+          "size_mib": 22.212,
+          "within_5gb_cap": true,
+          "size_source": "verified_cache_2026-11-24",
+          "note": "fresh HEAD blocked (rate limit); byte size previously verified"
+        },
+        {
+          "role": "table",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346380/suppl/GSE346380_LA_HLT_fov_positions.csv.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 554,
+          "size_mb": 0.001,
+          "size_mib": 0.001,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "table",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346380/suppl/GSE346380_LA_HLT_metadata.csv.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 2854202,
+          "size_mb": 2.854,
+          "size_mib": 2.722,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "table",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346380/suppl/GSE346380_LA_HLT_polygons.csv.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 7727377,
+          "size_mb": 7.727,
+          "size_mib": 7.369,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "table",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346380/suppl/GSE346380_LA_HLT_transcripts.csv.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 285292191,
+          "size_mb": 285.292,
+          "size_mib": 272.076,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        }
+      ],
+      "compact_total_bytes": 319165087,
+      "compact_total_mb": 319.165,
+      "compact_total_mib": 304.38,
+      "oversize_total_bytes": 0,
+      "oversize_total_mb": 0.0,
+      "recommended_subset_bytes": 0,
+      "recommended_subset_mb": 0.0,
+      "notes": "All supplementary files are compact tables (exprMat ~23 MB, metadata ~2.9 MB, polygons ~7.7 MB, transcripts ~285 MB). Cell-level CosMx; coordinates in fov_positions/metadata.",
+      "probed_at_utc": "2026-11-24T14:32:45Z",
+      "staged_processed_dir": "D:\\physwave_paper\\data\\processed\\GSE346380"
+    },
+    {
+      "key": "GSE348499",
+      "accession": "GSE348499",
+      "title": "Ecotypes of triple-negative breast cancer in response to chemotherapy",
+      "platform": "Xenium (10x)",
+      "design": "44 TNBC patients: 25 pCR vs 19 RD (neoadjuvant chemotherapy)",
+      "status": "STAGED",
+      "status_reason": "staged by scripts/stage_additional_cohorts.py",
+      "public": true,
+      "series_status": "Public on Nov 09 2026",
+      "n_geo_samples": 44,
+      "sample_ids": [
+        "GSM10073485",
+        "GSM10073486",
+        "GSM10073487",
+        "GSM10073488",
+        "GSM10073489",
+        "GSM10073490",
+        "GSM10073491",
+        "GSM10073492",
+        "GSM10073493",
+        "GSM10073494",
+        "GSM10073495",
+        "GSM10073496",
+        "GSM10073497",
+        "GSM10073498",
+        "GSM10073499",
+        "GSM10073500",
+        "GSM10073501",
+        "GSM10073502",
+        "GSM10073503",
+        "GSM10073504",
+        "GSM10073505",
+        "GSM10073506",
+        "GSM10073507",
+        "GSM10073508",
+        "GSM10073509",
+        "GSM10073510",
+        "GSM10073511",
+        "GSM10073512",
+        "GSM10073513",
+        "GSM10073514",
+        "GSM10073515",
+        "GSM10073516",
+        "GSM10073517",
+        "GSM10073518",
+        "GSM10073519",
+        "GSM10073520",
+        "GSM10073521",
+        "GSM10073522",
+        "GSM10073523",
+        "GSM10073524",
+        "GSM10073525",
+        "GSM10073526",
+        "GSM10073527",
+        "GSM10073528"
+      ],
+      "sample_titles": [
+        "P10",
+        "P102",
+        "P103",
+        "P104",
+        "P105",
+        "P106",
+        "P107",
+        "P108",
+        "P11",
+        "P12",
+        "P23",
+        "P27",
+        "P28",
+        "P31",
+        "P35",
+        "P4",
+        "P40",
+        "P45",
+        "P47",
+        "P49",
+        "P53",
+        "P54",
+        "P59",
+        "P64",
+        "P65",
+        "P66",
+        "P69",
+        "P7",
+        "P71",
+        "P72",
+        "P73",
+        "P77",
+        "P78",
+        "P80",
+        "P81",
+        "P84",
+        "P87",
+        "P88",
+        "P89",
+        "P9",
+        "P90",
+        "P92",
+        "P93",
+        "P99"
+      ],
+      "sample_conditions": [
+        "pCR",
+        "RD",
+        "RD",
+        "pCR",
+        "pCR",
+        "pCR",
+        "pCR",
+        "pCR",
+        "pCR",
+        "RD",
+        "pCR",
+        "RD",
+        "RD",
+        "pCR",
+        "RD",
+        "RD",
+        "pCR",
+        "RD",
+        "RD",
+        "pCR",
+        "pCR",
+        "pCR",
+        "pCR",
+        "RD",
+        "RD",
+        "pCR",
+        "pCR",
+        "RD",
+        "pCR",
+        "RD",
+        "RD",
+        "pCR",
+        "RD",
+        "pCR",
+        "pCR",
+        "RD",
+        "pCR",
+        "RD",
+        "RD",
+        "pCR",
+        "pCR",
+        "pCR",
+        "pCR",
+        "RD"
+      ],
+      "files": [
+        {
+          "role": "archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE348nnn/GSE348499/suppl/GSE348499_RAW.tar",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-tar",
+          "size_bytes": 129208494080,
+          "size_mb": 129208.494,
+          "size_mib": 123222.822,
+          "within_5gb_cap": false,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073485/suppl/GSM10073485_P10_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 6915844,
+          "size_mb": 6.916,
+          "size_mib": 6.595,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073485/suppl/GSM10073485_P10_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 6316726,
+          "size_mb": 6.317,
+          "size_mib": 6.024,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073485/suppl/GSM10073485_P10_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 1633978,
+          "size_mb": 1.634,
+          "size_mib": 1.558,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073488/suppl/GSM10073488_P104_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 6564633,
+          "size_mb": 6.565,
+          "size_mib": 6.261,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073488/suppl/GSM10073488_P104_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 60655158,
+          "size_mb": 60.655,
+          "size_mib": 57.845,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073488/suppl/GSM10073488_P104_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 1672101,
+          "size_mb": 1.672,
+          "size_mib": 1.595,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073489/suppl/GSM10073489_P105_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 4365478,
+          "size_mb": 4.365,
+          "size_mib": 4.163,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073489/suppl/GSM10073489_P105_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 23693202,
+          "size_mb": 23.693,
+          "size_mib": 22.596,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073489/suppl/GSM10073489_P105_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 1024766,
+          "size_mb": 1.025,
+          "size_mib": 0.977,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073486/suppl/GSM10073486_P102_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 1911008,
+          "size_mb": 1.911,
+          "size_mib": 1.822,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073486/suppl/GSM10073486_P102_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 14144390,
+          "size_mb": 14.144,
+          "size_mib": 13.489,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073486/suppl/GSM10073486_P102_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 477607,
+          "size_mb": 0.478,
+          "size_mib": 0.455,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073487/suppl/GSM10073487_P103_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 5560113,
+          "size_mb": 5.56,
+          "size_mib": 5.303,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073487/suppl/GSM10073487_P103_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 44853180,
+          "size_mb": 44.853,
+          "size_mib": 42.775,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073487/suppl/GSM10073487_P103_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 1375867,
+          "size_mb": 1.376,
+          "size_mib": 1.312,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073494/suppl/GSM10073494_P12_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 1534028,
+          "size_mb": 1.534,
+          "size_mib": 1.463,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073494/suppl/GSM10073494_P12_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 15255732,
+          "size_mb": 15.256,
+          "size_mib": 14.549,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073494/suppl/GSM10073494_P12_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 405795,
+          "size_mb": 0.406,
+          "size_mib": 0.387,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        }
+      ],
+      "compact_total_bytes": 198359606,
+      "compact_total_mb": 198.36,
+      "compact_total_mib": 189.17,
+      "oversize_total_bytes": 129208494080,
+      "oversize_total_mb": 129208.494,
+      "recommended_subset_bytes": 198359606,
+      "recommended_subset_mb": 198.36,
+      "notes": "Docs describe a compact Visium subset, but the deposited platform is Xenium; only cell-by-gene + coordinates are needed. Never pull the full RAW tar.",
+      "probed_at_utc": "2026-11-24T14:33:14Z",
+      "staged_processed_dir": "D:\\physwave_paper\\data\\processed\\GSE348499"
+    },
+    {
+      "key": "GSE311609",
+      "accession": "GSE311609",
+      "title": "Single-Cell Spatial Transcriptomics of Archival Human Lung and Breast Tumor FFPE Samples",
+      "platform": "Xenium (10x)",
+      "design": "Breast vs NSCLC FFPE sections (6-8 slides subset)",
+      "status": "NEEDS_MANUAL_DOWNLOAD",
+      "status_reason": "Official GSE311609_RAW.tar is 192.6 GB (>5 GB cap). Per-sample cell_feature_matrix.h5 + cells.parquet.gz are compact; select 6-8 breast/NSCLC slides manually.",
+      "public": true,
+      "series_status": "Public on Mar 27 2026",
+      "n_geo_samples": 41,
+      "sample_ids": [
+        "GSM9509134",
+        "GSM9509135",
+        "GSM9509136",
+        "GSM9509137",
+        "GSM9509138",
+        "GSM9509139",
+        "GSM9509140",
+        "GSM9509141",
+        "GSM9509142",
+        "GSM9509143",
+        "GSM9509144",
+        "GSM9509145",
+        "GSM9509146",
+        "GSM9509147",
+        "GSM9509148",
+        "GSM9509149",
+        "GSM9509150",
+        "GSM9509151",
+        "GSM9509152",
+        "GSM9509153",
+        "GSM9509154",
+        "GSM9509155",
+        "GSM9509156",
+        "GSM9509157",
+        "GSM9509158",
+        "GSM9509159",
+        "GSM9509160",
+        "GSM9509161",
+        "GSM9509162",
+        "GSM9509163",
+        "GSM9509164",
+        "GSM9509165",
+        "GSM9509166",
+        "GSM9509167",
+        "GSM9509168",
+        "GSM9509169",
+        "GSM9509170",
+        "GSM9509171",
+        "GSM9509172",
+        "GSM9509173",
+        "GSM9509174"
+      ],
+      "sample_titles": [
+        "FFPE NSCLC patient (L1) sample profiled with the Xenium Prime 5K gene panel",
+        "FFPE NSCLC patient (L3) sample profiled with the Xenium Prime 5K gene panel",
+        "FFPE NSCLC patient (L5) sample profiled with the Xenium Prime 5K gene panel",
+        "FFPE NSCLC patient (L6) sample profiled with the Xenium Prime 5K gene panel",
+        "FFPE NSCLC patient (L7) sample profiled with the Xenium Prime 5K gene panel",
+        "FFPE NSCLC patient (L8) sample profiled with the Xenium Prime 5K gene panel",
+        "FFPE NSCLC patient (L1) sample (1) profiled with the custom immunooncology gene panel",
+        "FFPE NSCLC patient (L1) sample (2) profiled with the custom immunooncology gene panel",
+        "FFPE NSCLC patient (L2) sample profiled with the custom immunooncology gene panel",
+        "FFPE NSCLC patient (L3) sample profiled with the custom immunooncology gene panel",
+        "FFPE NSCLC patient (L4) sample profiled with the custom immunooncology gene panel",
+        "FFPE NSCLC patient (L1) sample profiled with the Xenium human lung gene panel",
+        "FFPE NSCLC patient (L9) sample profiled with the Xenium human lung gene panel",
+        "FFPE NSCLC patient (L2) sample (1) profiled with the Xenium human lung gene panel",
+        "FFPE NSCLC patient (L2) sample (2) profiled with the Xenium human lung gene panel",
+        "FFPE NSCLC patient (L3) sample profiled with the Xenium human lung gene panel",
+        "FFPE NSCLC patient (L4) sample profiled with the Xenium human lung gene panel",
+        "FFPE NSCLC patient (L5) sample profiled with the Xenium human lung gene panel",
+        "FFPE NSCLC patient (L6) sample profiled with the Xenium human lung gene panel",
+        "FFPE NSCLC patient (L10) sample profiled with the Xenium human lung gene panel",
+        "FFPE NSCLC patient (L7) sample profiled with the Xenium human lung gene panel",
+        "FFPE NSCLC patient (L8) sample profiled with the Xenium human lung gene panel",
+        "FFPE breast cancer patient (B17) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B16) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B15) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B14) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B2) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B13) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B12) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B11) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B10) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B4) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B9) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B8) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B7) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B6) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B3) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B5) sample profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B1) sample (1) profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B1) sample (2) profiled with the Xenium human breast gene panel",
+        "FFPE breast cancer patient (B1) sample (3) profiled with the Xenium human breast gene panel"
+      ],
+      "sample_conditions": [
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "NSCLC",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast",
+        "breast"
+      ],
+      "files": [
+        {
+          "role": "archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_RAW.tar",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-tar",
+          "size_bytes": 192550000640,
+          "size_mb": 192550.001,
+          "size_mib": 183629.99,
+          "within_5gb_cap": false,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "readme",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_README.txt",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "size_bytes": 594,
+          "size_mb": 0.001,
+          "size_mib": 0.001,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_NSCLC_5k_L1_L1_NSCLC_5k_L3_L3_NSCLC_5k_L6_L6.ndpi",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "image/tiff",
+          "size_bytes": 731545661,
+          "size_mb": 731.546,
+          "size_mib": 697.656,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_NSCLC_5k_L5_L5_NSCLC_5k_L7_L7_NSCLC_5k_L8_L8.ndpi",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "image/tiff",
+          "size_bytes": 638836276,
+          "size_mb": 638.836,
+          "size_mib": 609.242,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_NSCLC_chuvio_L1_L1_1_NSCLC_chuvio_L3_L3_NSCLC_chuvio_L2_L2.czi.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 818729901,
+          "size_mb": 818.73,
+          "size_mib": 780.802,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_NSCLC_chuvio_L4_L4_NSCLC_chuvio_L1_L1_2.czi.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 1356032312,
+          "size_mb": 1356.032,
+          "size_mib": 1293.213,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_NSCLC_lung_L1_L1_NSCLC_lung_L3_L3_NSCLC_lung_L2_L2_1.czi.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 815876383,
+          "size_mb": 815.876,
+          "size_mib": 778.08,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_NSCLC_lung_L2_L2_2_NSCLC_lung_L4_L4.czi.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 1394714421,
+          "size_mb": 1394.714,
+          "size_mib": 1330.103,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B10_B10_breast_breast_B13_B13.czi.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 489009664,
+          "size_mb": 489.01,
+          "size_mib": 466.356,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B12_B12_breast_breast_B16_B16.czi.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 577082847,
+          "size_mb": 577.083,
+          "size_mib": 550.349,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B14_B14_breast_breast_B17_B17.czi.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 409806863,
+          "size_mb": 409.807,
+          "size_mib": 390.822,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B1_B1_3_breast_breast_B6_B6_breast_breast_B7_B7.czi.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 975474263,
+          "size_mb": 975.474,
+          "size_mib": 930.285,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B2_B2_breast_breast_B3_B3_breast_breast_B1_B1_1.ndpi",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "image/tiff",
+          "size_bytes": 263578860,
+          "size_mb": 263.579,
+          "size_mib": 251.368,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B4_B4_breast_breast_B1_B1_2.ndpi",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "image/tiff",
+          "size_bytes": 191788921,
+          "size_mb": 191.789,
+          "size_mib": 182.904,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B8_B8_breast_breast_B15_B15.czi.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 242593351,
+          "size_mb": 242.593,
+          "size_mib": 231.355,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_hne_breast_breast_B9_B9_breast_breast_B11_B11_breast_breast_B5_B5.czi.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 838826981,
+          "size_mb": 838.827,
+          "size_mib": 799.968,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_ihc_NSCLC_5k_L3_L3_NSCLC_5k_L6_L6_NSCLC_5k_L1_L1.ome.tif.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 952196771,
+          "size_mb": 952.197,
+          "size_mib": 908.086,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_ihc_NSCLC_5k_L8_L8_NSCLC_5k_L7_L7_NSCLC_5k_L5_L5.ome.tif.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 712945326,
+          "size_mb": 712.945,
+          "size_mib": 679.918,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_ihc_NSCLC_lung_L3_L3_NSCLC_lung_L6_L6_NSCLC_lung_L1_L1.ome.tif.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 845016362,
+          "size_mb": 845.016,
+          "size_mib": 805.87,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "image_archive",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE311nnn/GSE311609/suppl/GSE311609_ihc_breast_breast_B4_B4_breast_breast_B1_B1_2.ome.tif.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 3687796203,
+          "size_mb": 3687.796,
+          "size_mib": 3516.957,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509134/suppl/GSM9509134_NSCLC_5k_L1_L1_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 5677627,
+          "size_mb": 5.678,
+          "size_mib": 5.415,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509134/suppl/GSM9509134_NSCLC_5k_L1_L1_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 18649898,
+          "size_mb": 18.65,
+          "size_mib": 17.786,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509134/suppl/GSM9509134_NSCLC_5k_L1_L1_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 1359927,
+          "size_mb": 1.36,
+          "size_mib": 1.297,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509135/suppl/GSM9509135_NSCLC_5k_L3_L3_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 18241598,
+          "size_mb": 18.242,
+          "size_mib": 17.397,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509135/suppl/GSM9509135_NSCLC_5k_L3_L3_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 55107421,
+          "size_mb": 55.107,
+          "size_mib": 52.555,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509135/suppl/GSM9509135_NSCLC_5k_L3_L3_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 4273233,
+          "size_mb": 4.273,
+          "size_mib": 4.075,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509136/suppl/GSM9509136_NSCLC_5k_L5_L5_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 5262882,
+          "size_mb": 5.263,
+          "size_mib": 5.019,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509136/suppl/GSM9509136_NSCLC_5k_L5_L5_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 13312562,
+          "size_mb": 13.313,
+          "size_mib": 12.696,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509136/suppl/GSM9509136_NSCLC_5k_L5_L5_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 1258039,
+          "size_mb": 1.258,
+          "size_mib": 1.2,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509156/suppl/GSM9509156_breast_breast_B17_B17_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 3939092,
+          "size_mb": 3.939,
+          "size_mib": 3.757,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509156/suppl/GSM9509156_breast_breast_B17_B17_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 3560307,
+          "size_mb": 3.56,
+          "size_mib": 3.395,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509156/suppl/GSM9509156_breast_breast_B17_B17_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 1339595,
+          "size_mb": 1.34,
+          "size_mib": 1.278,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509157/suppl/GSM9509157_breast_breast_B16_B16_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 991772,
+          "size_mb": 0.992,
+          "size_mib": 0.946,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509157/suppl/GSM9509157_breast_breast_B16_B16_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 929917,
+          "size_mb": 0.93,
+          "size_mib": 0.887,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509157/suppl/GSM9509157_breast_breast_B16_B16_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 353381,
+          "size_mb": 0.353,
+          "size_mib": 0.337,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_boundaries",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509158/suppl/GSM9509158_breast_breast_B15_B15_cell_boundaries.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 2249677,
+          "size_mb": 2.25,
+          "size_mib": 2.145,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_matrix",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509158/suppl/GSM9509158_breast_breast_B15_B15_cell_feature_matrix.h5",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": null,
+          "size_bytes": 1352713,
+          "size_mb": 1.353,
+          "size_mib": 1.29,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "cell_coords",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/GSM9509158/suppl/GSM9509158_breast_breast_B15_B15_cells.parquet.gz",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/x-gzip",
+          "size_bytes": 760050,
+          "size_mb": 0.76,
+          "size_mib": 0.725,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        }
+      ],
+      "compact_total_bytes": 138620285,
+      "compact_total_mb": 138.62,
+      "compact_total_mib": 132.199,
+      "oversize_total_bytes": 192550000640,
+      "oversize_total_mb": 192550.001,
+      "recommended_subset_bytes": 138619691,
+      "recommended_subset_mb": 138.62,
+      "notes": "Series-level listing also includes NDPI/CZI/OME-TIFF microscopy images; these are excluded by the 5 GB cap and never downloaded.",
+      "probed_at_utc": "2026-11-24T14:34:05Z"
+    },
+    {
+      "key": "STDS0000056",
+      "accession": "STDS0000056",
+      "title": "Stereo-seq axolotl telencephalon regeneration time series (Wei 2022)",
+      "platform": "Stereo-seq",
+      "design": "Injury regeneration time course: 2 DPI (n=3) vs 15 DPI (n=3); extra timepoints available",
+      "status": "STAGED",
+      "status_reason": "staged by scripts/stage_additional_cohorts.py",
+      "public": true,
+      "n_geo_samples": 16,
+      "files": [
+        {
+          "role": "matrix",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/2DPI_1.h5ad",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "size_bytes": 556637716,
+          "size_mb": 556.638,
+          "size_mib": 530.851,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "matrix",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/2DPI_2.h5ad",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "size_bytes": 513922960,
+          "size_mb": 513.923,
+          "size_mib": 490.115,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "matrix",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/2DPI_3.h5ad",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "size_bytes": 470486722,
+          "size_mb": 470.487,
+          "size_mib": 448.691,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "matrix",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/15DPI_1.h5ad",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "size_bytes": 459821316,
+          "size_mb": 459.821,
+          "size_mib": 438.52,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "matrix",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/15DPI_2.h5ad",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "size_bytes": 506614210,
+          "size_mb": 506.614,
+          "size_mib": 483.145,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "matrix",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/15DPI_3.h5ad",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "application/octet-stream",
+          "size_bytes": 438026624,
+          "size_mb": 438.027,
+          "size_mib": 417.735,
+          "within_5gb_cap": true,
+          "size_source": "live_HEAD",
+          "note": null
+        },
+        {
+          "role": "readme_or_index",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/",
+          "reachable": true,
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "size_bytes": null,
+          "size_mb": null,
+          "size_mib": null,
+          "within_5gb_cap": null,
+          "size_source": null,
+          "note": null
+        }
+      ],
+      "compact_total_bytes": 2945509548,
+      "compact_total_mb": 2945.51,
+      "compact_total_mib": 2809.057,
+      "notes": "Direct h5ad download from CNGB FTP-over-HTTPS. Alternative layouts: Cell_matrix/*_scgem.csv.gz, Bin1_matrix/*.gem.gz, RDS/*.rds, ARTISTA_loom/*.loom. Alias 'Wei22_example.h5ad' returns 404; use per-timepoint files.",
+      "aliases": [
+        {
+          "key": "Wei22_example",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/Wei22_example.h5ad",
+          "status": "UNAVAILABLE",
+          "reason": "HTTP 404; use per-timepoint h5ad"
+        }
+      ],
+      "probed_at_utc": "2026-11-24T14:34:05Z",
+      "staged_processed_dir": "D:\\physwave_paper\\data\\processed\\STDS0000056"
+    }
+  ],
+  "staging": {
+    "cohort": "GSE220442",
+    "staged_at_utc": "2026-11-24T14:39:05Z",
+    "status": "STAGED",
+    "raw_dir": "D:\\physwave_paper\\data\\raw\\GSE220442",
+    "processed_dir": "D:\\physwave_paper\\data\\processed\\GSE220442",
+    "downloads": [
+      {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220442/suppl/GSE220442_counts_and_images.tar.gz",
+        "original_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220442/suppl/GSE220442_counts_and_images.tar.gz",
+        "dest": "D:\\physwave_paper\\data\\raw\\GSE220442\\GSE220442_counts_and_images.tar.gz",
+        "bytes": 473323596,
+        "mb": 473.324,
+        "status": "skipped_exists",
+        "sha256": "9c54b5607216ce9935bc3768844e154f28489fddb182a86b0703a5c2619db1bf",
+        "elapsed_sec": 0.0,
+        "mib": 451.397
+      },
+      {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220442/suppl/GSE220442_metadata.csv.gz",
+        "original_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220442/suppl/GSE220442_metadata.csv.gz",
+        "dest": "D:\\physwave_paper\\data\\raw\\GSE220442\\GSE220442_metadata.csv.gz",
+        "bytes": 499089,
+        "mb": 0.499,
+        "status": "skipped_exists",
+        "sha256": "21da940179a4a5b9cabce7964bf4087fe505773a79bf79730521f6eacfd3af7e",
+        "elapsed_sec": 0.0,
+        "mib": 0.476
+      }
+    ],
+    "archive": {
+      "size_bytes": 473323596,
+      "size_mb": 473.324,
+      "size_mib": 451.397,
+      "n_files": 61,
+      "uncompressed_total_bytes": 474121736,
+      "sha256": "9c54b5607216ce9935bc3768844e154f28489fddb182a86b0703a5c2619db1bf"
+    },
+    "extraction": {
+      "archive": "D:\\physwave_paper\\data\\raw\\GSE220442\\GSE220442_counts_and_images.tar.gz",
+      "dest": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted",
+      "extracted": [
+        {
+          "name": "counts_and_images/1-1/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 21354,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/1-1/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix\\features.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/1-1/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 37719678,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+        },
+        {
+          "name": "counts_and_images/1-1/filtered_feature_bc_matrix.h5",
+          "bytes": 14566532,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix.h5"
+        },
+        {
+          "name": "counts_and_images/1-1/spatial/scalefactors_json.json",
+          "bytes": 148,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\spatial\\scalefactors_json.json"
+        },
+        {
+          "name": "counts_and_images/1-1/spatial/tissue_positions_list.csv",
+          "bytes": 189357,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\spatial\\tissue_positions_list.csv"
+        },
+        {
+          "name": "counts_and_images/18-64/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 24038,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/18-64/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix\\features.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/18-64/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 49620515,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+        },
+        {
+          "name": "counts_and_images/18-64/filtered_feature_bc_matrix.h5.gz",
+          "bytes": 18777482,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix.h5.gz"
+        },
+        {
+          "name": "counts_and_images/18-64/spatial/scalefactors_json.json.gz",
+          "bytes": 150,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\spatial\\scalefactors_json.json.gz"
+        },
+        {
+          "name": "counts_and_images/18-64/spatial/tissue_positions_list.csv.gz",
+          "bytes": 56326,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\spatial\\tissue_positions_list.csv.gz"
+        },
+        {
+          "name": "counts_and_images/2-3/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 24745,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/2-3/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix\\features.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/2-3/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 60123323,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+        },
+        {
+          "name": "counts_and_images/2-3/filtered_feature_bc_matrix.h5",
+          "bytes": 22934573,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix.h5"
+        },
+        {
+          "name": "counts_and_images/2-3/spatial/scalefactors_json.json",
+          "bytes": 157,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\spatial\\scalefactors_json.json"
+        },
+        {
+          "name": "counts_and_images/2-3/spatial/tissue_positions_list.csv",
+          "bytes": 189396,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\spatial\\tissue_positions_list.csv"
+        },
+        {
+          "name": "counts_and_images/2-5/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 26667,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/2-5/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix\\features.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/2-5/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 55813735,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+        },
+        {
+          "name": "counts_and_images/2-5/filtered_feature_bc_matrix.h5.gz",
+          "bytes": 20886886,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix.h5.gz"
+        },
+        {
+          "name": "counts_and_images/2-5/spatial/scalefactors_json.json.gz",
+          "bytes": 149,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\spatial\\scalefactors_json.json.gz"
+        },
+        {
+          "name": "counts_and_images/2-5/spatial/tissue_positions_list.csv.gz",
+          "bytes": 66446,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\spatial\\tissue_positions_list.csv.gz"
+        },
+        {
+          "name": "counts_and_images/2-8/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 19739,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/2-8/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix\\features.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/2-8/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 44268559,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+        },
+        {
+          "name": "counts_and_images/2-8/filtered_feature_bc_matrix.h5.gz",
+          "bytes": 16806428,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix.h5.gz"
+        },
+        {
+          "name": "counts_and_images/2-8/spatial/scalefactors_json.json.gz",
+          "bytes": 149,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\spatial\\scalefactors_json.json.gz"
+        },
+        {
+          "name": "counts_and_images/2-8/spatial/tissue_positions_list.csv.gz",
+          "bytes": 59191,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\spatial\\tissue_positions_list.csv.gz"
+        },
+        {
+          "name": "counts_and_images/T4857/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 27452,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/T4857/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix\\features.tsv.gz"
+        },
+        {
+          "name": "counts_and_images/T4857/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 58339947,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+        },
+        {
+          "name": "counts_and_images/T4857/filtered_feature_bc_matrix.h5.gz",
+          "bytes": 22018675,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix.h5.gz"
+        },
+        {
+          "name": "counts_and_images/T4857/spatial/scalefactors_json.json.gz",
+          "bytes": 150,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\spatial\\scalefactors_json.json.gz"
+        },
+        {
+          "name": "counts_and_images/T4857/spatial/tissue_positions_list.csv.gz",
+          "bytes": 64396,
+          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\spatial\\tissue_positions_list.csv.gz"
+        }
+      ],
+      "n_extracted": 36,
+      "n_skipped": 25,
+      "total_bytes": 424646965,
+      "total_mb": 404.975
+    },
+    "sections": [
+      {
+        "section_id": "GSE220442_1_1",
+        "n_obs": 3742,
+        "n_vars": 36601,
+        "n_patients": 1,
+        "n_sections": 1,
+        "conditions": {
+          "control": 3742
+        },
+        "counts_total": 27263774.0,
+        "counts_nnz": 10237163,
+        "median_counts_per_spot": 6601.0,
+        "spatial_extent_um": [
+          5595.18,
+          4865.66
+        ],
+        "file_size_bytes": 48827538,
+        "file_size_mb": 48.828,
+        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_1_1.h5ad",
+        "layers": [
+          "counts"
+        ],
+        "obsm": [
+          "spatial",
+          "spatial_pixels"
+        ],
+        "patient_id": "1_1",
+        "condition": "control",
+        "sample_title": "control 1_1",
+        "source_matrix": "extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix.h5",
+        "source_matrix_decompressed": "extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix.h5"
+      },
+      {
+        "section_id": "GSE220442_18_64",
+        "n_obs": 4225,
+        "n_vars": 36601,
+        "n_patients": 1,
+        "n_sections": 1,
+        "conditions": {
+          "control": 4225
+        },
+        "counts_total": 33779132.0,
+        "counts_nnz": 13710384,
+        "median_counts_per_spot": 8351.0,
+        "spatial_extent_um": [
+          5669.96,
+          5375.59
+        ],
+        "file_size_bytes": 62701988,
+        "file_size_mb": 62.702,
+        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_18_64.h5ad",
+        "layers": [
+          "counts"
+        ],
+        "obsm": [
+          "spatial",
+          "spatial_pixels"
+        ],
+        "patient_id": "18_64",
+        "condition": "control",
+        "sample_title": "control 18_64",
+        "source_matrix": "extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix.h5",
+        "source_matrix_decompressed": "extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix.h5"
+      },
+      {
+        "section_id": "GSE220442_2_3",
+        "n_obs": 4348,
+        "n_vars": 36601,
+        "n_patients": 1,
+        "n_sections": 1,
+        "conditions": {
+          "AD": 4348
+        },
+        "counts_total": 47943623.0,
+        "counts_nnz": 16666910,
+        "median_counts_per_spot": 10739.5,
+        "spatial_extent_um": [
+          5302.1,
+          5376.29
+        ],
+        "file_size_bytes": 75266291,
+        "file_size_mb": 75.266,
+        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_2_3.h5ad",
+        "layers": [
+          "counts"
+        ],
+        "obsm": [
+          "spatial",
+          "spatial_pixels"
+        ],
+        "patient_id": "2_3",
+        "condition": "AD",
+        "sample_title": "Mid-AD 2_3",
+        "source_matrix": "extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix.h5",
+        "source_matrix_decompressed": "extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix.h5"
+      },
+      {
+        "section_id": "GSE220442_2_5",
+        "n_obs": 4701,
+        "n_vars": 36601,
+        "n_patients": 1,
+        "n_sections": 1,
+        "conditions": {
+          "control": 4701
+        },
+        "counts_total": 43210081.0,
+        "counts_nnz": 15413012,
+        "median_counts_per_spot": 6489.0,
+        "spatial_extent_um": [
+          5380.46,
+          5678.39
+        ],
+        "file_size_bytes": 70548252,
+        "file_size_mb": 70.548,
+        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_2_5.h5ad",
+        "layers": [
+          "counts"
+        ],
+        "obsm": [
+          "spatial",
+          "spatial_pixels"
+        ],
+        "patient_id": "2_5",
+        "condition": "control",
+        "sample_title": "control 2_5",
+        "source_matrix": "extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix.h5",
+        "source_matrix_decompressed": "extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix.h5"
+      },
+      {
+        "section_id": "GSE220442_2_8",
+        "n_obs": 3445,
+        "n_vars": 36601,
+        "n_patients": 1,
+        "n_sections": 1,
+        "conditions": {
+          "AD": 3445
+        },
+        "counts_total": 30380093.0,
+        "counts_nnz": 12256131,
+        "median_counts_per_spot": 8988.0,
+        "spatial_extent_um": [
+          4863.77,
+          4870.15
+        ],
+        "file_size_bytes": 56362028,
+        "file_size_mb": 56.362,
+        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_2_8.h5ad",
+        "layers": [
+          "counts"
+        ],
+        "obsm": [
+          "spatial",
+          "spatial_pixels"
+        ],
+        "patient_id": "2_8",
+        "condition": "AD",
+        "sample_title": "Mid-AD 2_8",
+        "source_matrix": "extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix.h5",
+        "source_matrix_decompressed": "extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix.h5"
+      },
+      {
+        "section_id": "GSE220442_T4857",
+        "n_obs": 4832,
+        "n_vars": 36601,
+        "n_patients": 1,
+        "n_sections": 1,
+        "conditions": {
+          "AD": 4832
+        },
+        "counts_total": 41180024.0,
+        "counts_nnz": 16059522,
+        "median_counts_per_spot": 9095.0,
+        "spatial_extent_um": [
+          5677.01,
+          5385.97
+        ],
+        "file_size_bytes": 73536481,
+        "file_size_mb": 73.536,
+        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_T4857.h5ad",
+        "layers": [
+          "counts"
+        ],
+        "obsm": [
+          "spatial",
+          "spatial_pixels"
+        ],
+        "patient_id": "T4857",
+        "condition": "AD",
+        "sample_title": "Mid-AD T4857",
+        "source_matrix": "extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix.h5",
+        "source_matrix_decompressed": "extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix.h5"
+      }
+    ],
+    "combined": {
+      "section_id": "combined",
+      "n_obs": 25293,
+      "n_vars": 36601,
+      "n_patients": 6,
+      "n_sections": 6,
+      "conditions": {
+        "control": 12668,
+        "AD": 12625
+      },
+      "counts_total": 223756727.0,
+      "counts_nnz": 84343122,
+      "median_counts_per_spot": 8539.0,
+      "spatial_extent_um": [
+        5858.72,
+        5678.39
+      ],
+      "file_size_bytes": 375577646,
+      "file_size_mb": 375.578,
+      "path": "data\\processed\\GSE220442\\GSE220442_cohort.h5ad",
+      "layers": [
+        "counts"
+      ],
+      "obsm": [
+        "spatial",
+        "spatial_pixels"
+      ],
+      "composition_columns": [
+        "ct_Layer_1",
+        "ct_Layer_2",
+        "ct_Layer_3",
+        "ct_Layer_4",
+        "ct_Layer_5",
+        "ct_Layer_6",
+        "ct_Noise",
+        "ct_White_Matter"
+      ]
+    },
+    "unit_note": "obsm['spatial'] is in micrometres; x = pxl_col, y = pxl_row, converted via 55 um / spot_diameter_fullres (or 100 um row pitch). Visium pixel y increases downward; distances are unaffected."
+  },
+  "additional_staging": [
+    {
+      "cohort": "GSE346380",
+      "platform": "CosMx SMI (NanoString)",
+      "panel": "(1.0) (1.0) Human RNA 6k Discovery",
+      "staged_at_utc": "2026-11-24T15:04:09Z",
+      "raw_dir": "D:\\physwave_paper\\data\\raw\\GSE346380",
+      "processed_dir": "D:\\physwave_paper\\data\\processed\\GSE346380",
+      "downloads": [
+        {
+          "file": "GSE346380_LA_HLT_exprMat.csv.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE346380\\GSE346380_LA_HLT_exprMat.csv.gz",
+          "size_bytes": 23290763,
+          "sha256": "379d784a379d5b3c31b5830c8b6aa8e0b31b527361eb2b6e51335c8fcc8e7d90",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346380/suppl/GSE346380_LA_HLT_exprMat.csv.gz",
+          "verified_at_utc": "2026-11-24T15:04:09Z"
+        },
+        {
+          "file": "GSE346380_LA_HLT_metadata.csv.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE346380\\GSE346380_LA_HLT_metadata.csv.gz",
+          "size_bytes": 2854202,
+          "sha256": "6f8155bce23550c3a2a0160249a41e8e1e6eb8c78514f9a40c91a2f22e5667d0",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346380/suppl/GSE346380_LA_HLT_metadata.csv.gz",
+          "verified_at_utc": "2026-11-24T15:04:09Z"
+        },
+        {
+          "file": "GSE346380_LA_HLT_fov_positions.csv.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE346380\\GSE346380_LA_HLT_fov_positions.csv.gz",
+          "size_bytes": 554,
+          "sha256": "ce075c8fb8e5fa3b9ff1f0d61bff4a0277b6a07a8a0f130e45953e0ae755518f",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE346nnn/GSE346380/suppl/GSE346380_LA_HLT_fov_positions.csv.gz",
+          "verified_at_utc": "2026-11-24T15:04:09Z"
+        }
+      ],
+      "um_per_px": 0.12028115839287819,
+      "n_fov": 24,
+      "n_sections": 6,
+      "section_fovs": {
+        "GSE346380_B1": [
+          167,
+          168,
+          169,
+          170
+        ],
+        "GSE346380_B2": [
+          157,
+          158,
+          159
+        ],
+        "GSE346380_B3": [
+          154,
+          155,
+          156,
+          239
+        ],
+        "GSE346380_B4": [
+          235,
+          236,
+          237,
+          238
+        ],
+        "GSE346380_B5": [
+          150,
+          151,
+          152,
+          153
+        ],
+        "GSE346380_B6": [
+          145,
+          146,
+          147,
+          148,
+          234
+        ]
+      },
+      "sections": [
+        {
+          "section_id": "GSE346380_B1",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE346380\\GSE346380_B1.h5ad",
+          "n_obs": 5664,
+          "n_vars": 6519,
+          "counts_total": 5130954.0,
+          "counts_nnz": 3257993,
+          "median_counts_per_obs": 688.0,
+          "spatial_extent_um": [
+            1019.3828173796427,
+            1019.3828173796428
+          ],
+          "spatial_x_um": [
+            471.86298437526114,
+            1491.2458017549038
+          ],
+          "spatial_y_um": [
+            6032.581218036413,
+            7051.964035416056
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSE346380_B2",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE346380\\GSE346380_B2.h5ad",
+          "n_obs": 4325,
+          "n_vars": 6519,
+          "counts_total": 3129568.0,
+          "counts_nnz": 2227894,
+          "median_counts_per_obs": 584.0,
+          "spatial_extent_um": [
+            1019.863942013214,
+            1019.1422550628577
+          ],
+          "spatial_x_um": [
+            2115.8658572891204,
+            3135.7297993023344
+          ],
+          "spatial_y_um": [
+            6225.8730395737675,
+            7245.015294636625
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSE346380_B3",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE346380\\GSE346380_B3.h5ad",
+          "n_obs": 8114,
+          "n_vars": 6519,
+          "counts_total": 8146475.0,
+          "counts_nnz": 5165186,
+          "median_counts_per_obs": 825.0,
+          "spatial_extent_um": [
+            1020.2247854883926,
+            1532.021114450089
+          ],
+          "spatial_x_um": [
+            4479.6311820259625,
+            5499.855967514355
+          ],
+          "spatial_y_um": [
+            5772.653634749403,
+            7304.674749199492
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSE346380_B4",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE346380\\GSE346380_B4.h5ad",
+          "n_obs": 3849,
+          "n_vars": 6519,
+          "counts_total": 2205631.0,
+          "counts_nnz": 1676480,
+          "median_counts_per_obs": 488.0,
+          "spatial_extent_um": [
+            1685.9809971929735,
+            1019.1422550628567
+          ],
+          "spatial_x_um": [
+            5988.317751747833,
+            7674.298748940807
+          ],
+          "spatial_y_um": [
+            6127.242489691608,
+            7146.384744754465
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSE346380_B5",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE346380\\GSE346380_B5.h5ad",
+          "n_obs": 4794,
+          "n_vars": 6519,
+          "counts_total": 2745234.0,
+          "counts_nnz": 2171706,
+          "median_counts_per_obs": 492.0,
+          "spatial_extent_um": [
+            1019.1422550628577,
+            1019.9842231716066
+          ],
+          "spatial_x_um": [
+            8837.778394075118,
+            9856.920649137975
+          ],
+          "spatial_y_um": [
+            6114.492686901963,
+            7134.476910073569
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSE346380_B6",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE346380\\GSE346380_B6.h5ad",
+          "n_obs": 5969,
+          "n_vars": 6519,
+          "counts_total": 3107155.0,
+          "counts_nnz": 2369509,
+          "median_counts_per_obs": 425.0,
+          "spatial_extent_um": [
+            1020.10450433,
+            1530.8183028661606
+          ],
+          "spatial_x_um": [
+            10771.658858715813,
+            11791.763363045813
+          ],
+          "spatial_y_um": [
+            5721.0530177988585,
+            7251.871320665019
+          ],
+          "cell_types": null
+        }
+      ],
+      "combined": {
+        "path": "D:\\physwave_paper\\data\\processed\\GSE346380\\GSE346380_cohort.h5ad",
+        "n_obs": 32715,
+        "n_vars": 6519,
+        "size_bytes": 81366517
+      },
+      "cell_type_available": false,
+      "condition_available": false,
+      "condition_source": "markers",
+      "condition_rule": "No condition labels exist in any GEO-deposited file. Each spatial section is labelled LUAD when mean log1p(CP10K) over epithelial/tumour markers (EPCAM,KRT8,KRT18,KRT19,NKX2-1) exceeds the mean over alveolar markers (SFTPC,SFTPB,AGER,CLDN18), else Normal. Sections are defined by x-gap clustering of FOV positions (gap > 7000 px).",
+      "condition_counts": {
+        "LUAD": 3,
+        "Normal": 3
+      },
+      "marker_means_log1p_cp10k": {
+        "GSE346380_B1": {
+          "epithelial_tumor": 1.0089284181594849,
+          "alveolar_normal": 0.0863548293709755,
+          "immune": 0.1684165894985199,
+          "stromal": 1.2560126781463623
+        },
+        "GSE346380_B2": {
+          "epithelial_tumor": 0.6749521493911743,
+          "alveolar_normal": 0.1039394959807396,
+          "immune": 0.2084287703037262,
+          "stromal": 0.8520504236221313
+        },
+        "GSE346380_B3": {
+          "epithelial_tumor": 0.856126070022583,
+          "alveolar_normal": 0.1527038812637329,
+          "immune": 0.21932949125766754,
+          "stromal": 0.8492170572280884
+        },
+        "GSE346380_B4": {
+          "epithelial_tumor": 0.4727734923362732,
+          "alveolar_normal": 1.3625783920288086,
+          "immune": 0.21989144384860992,
+          "stromal": 0.5355127453804016
+        },
+        "GSE346380_B5": {
+          "epithelial_tumor": 0.4493143558502197,
+          "alveolar_normal": 0.7398346662521362,
+          "immune": 0.19972005486488342,
+          "stromal": 0.40460798144340515
+        },
+        "GSE346380_B6": {
+          "epithelial_tumor": 0.4026140868663788,
+          "alveolar_normal": 0.8202207088470459,
+          "immune": 0.26561039686203003,
+          "stromal": 0.3721625804901123
+        }
+      },
+      "limitations": [
+        "GEO deposits a single merged matrix for all six specimens; no cell-level sample/condition annotation exists in any deposited file (exprMat, metadata, fov_positions, polygons, transcripts all lack a sample column).",
+        "Section identities are marker-inferred (see condition_rule); they are NOT author-provided labels and must be described as such in the paper.",
+        "No cell-type annotation is deposited (metadata has no cell_type column)."
+      ]
+    },
+    {
+      "cohort": "GSE348499",
+      "platform": "Xenium (10x)",
+      "staged_at_utc": "2026-11-24T15:46:40Z",
+      "raw_dir": "D:\\physwave_paper\\data\\raw\\GSE348499",
+      "processed_dir": "D:\\physwave_paper\\data\\processed\\GSE348499",
+      "downloads": [
+        {
+          "file": "GSM10073485_P10_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073485_P10\\GSM10073485_P10_cell_feature_matrix.h5",
+          "size_bytes": 6316726,
+          "sha256": "0a8495b375f8e41e256c7748f9e2f15a967d8700f5a02f41fb10397f5a7e4b93",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073485/suppl/GSM10073485_P10_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073485_P10_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073485_P10\\GSM10073485_P10_cells.parquet.gz",
+          "size_bytes": 1633978,
+          "sha256": "c30c549b49c2aa988f832adaf6197f3a77b3a0b32fd77e3f5752f2820eec8a8a",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073485/suppl/GSM10073485_P10_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073488_P104_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073488_P104\\GSM10073488_P104_cell_feature_matrix.h5",
+          "size_bytes": 60655158,
+          "sha256": "a5681777f3a10777c8ebd7ed735547a117b42fbd45e6b8258db6d3b770d9b5b3",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073488/suppl/GSM10073488_P104_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073488_P104_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073488_P104\\GSM10073488_P104_cells.parquet.gz",
+          "size_bytes": 1672101,
+          "sha256": "6514a922f894beea6ca9ff28a911c9f2effdaaaa2995fdec619c06d835907d18",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073488/suppl/GSM10073488_P104_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073489_P105_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073489_P105\\GSM10073489_P105_cell_feature_matrix.h5",
+          "size_bytes": 23693202,
+          "sha256": "895109af7884848878a1c129bfd8387c171a603d2fbad80165d10aa32d50dc41",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073489/suppl/GSM10073489_P105_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073489_P105_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073489_P105\\GSM10073489_P105_cells.parquet.gz",
+          "size_bytes": 1024766,
+          "sha256": "712aa9f6ee56747513609aabf018753c56e200f764d0b46e681997d22e46070c",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073489/suppl/GSM10073489_P105_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073490_P106_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073490_P106\\GSM10073490_P106_cell_feature_matrix.h5",
+          "size_bytes": 26306059,
+          "sha256": "e9fad6761a621bef6f8a4d212ff724e97665160a4c5de8533d9c46cc2c013cf2",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073490/suppl/GSM10073490_P106_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073490_P106_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073490_P106\\GSM10073490_P106_cells.parquet.gz",
+          "size_bytes": 944332,
+          "sha256": "cf980e829d3d456df84b6ed7d13867e9a0720facdae5887cf2c843d9a73aeb02",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073490/suppl/GSM10073490_P106_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073491_P107_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073491_P107\\GSM10073491_P107_cell_feature_matrix.h5",
+          "size_bytes": 20707785,
+          "sha256": "79eba127d33f323ae7b729659a00d35636508e91f6d018217188864c7398883f",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073491/suppl/GSM10073491_P107_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073491_P107_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073491_P107\\GSM10073491_P107_cells.parquet.gz",
+          "size_bytes": 633828,
+          "sha256": "fe09ee61d3b2da600808c7c4cac0ccacd59aad92b0c56842c052c6863cf223f1",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073491/suppl/GSM10073491_P107_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073492_P108_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073492_P108\\GSM10073492_P108_cell_feature_matrix.h5",
+          "size_bytes": 20546085,
+          "sha256": "2df8deb13503a4c50fa3bf01122cdc11bf9d8dc86736aab38dca60bec65f4a68",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073492/suppl/GSM10073492_P108_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073492_P108_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073492_P108\\GSM10073492_P108_cells.parquet.gz",
+          "size_bytes": 558191,
+          "sha256": "426b907dbf058697f027e59074cd55fb7d7c68cd4d45b01df30fab02fa86ea46",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073492/suppl/GSM10073492_P108_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073486_P102_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073486_P102\\GSM10073486_P102_cell_feature_matrix.h5",
+          "size_bytes": 14144390,
+          "sha256": "887788120a994863172cdbf4babfd5cd5a5084251d43c74b3dc4bead5b956deb",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073486/suppl/GSM10073486_P102_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073486_P102_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073486_P102\\GSM10073486_P102_cells.parquet.gz",
+          "size_bytes": 477607,
+          "sha256": "71074d2d2060918e429326ccd2a0442a078421b8da0b62a1bb66cab969bc0842",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073486/suppl/GSM10073486_P102_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073487_P103_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073487_P103\\GSM10073487_P103_cell_feature_matrix.h5",
+          "size_bytes": 44853180,
+          "sha256": "5f5dd30add3592ccbf185f8c20551e3615376b15ed86fc6a1f9b4d234cfd57b7",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073487/suppl/GSM10073487_P103_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073487_P103_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073487_P103\\GSM10073487_P103_cells.parquet.gz",
+          "size_bytes": 1375867,
+          "sha256": "abec4ae1389b4e81d331f889b0df1839ec295253d53fb9ed419b11541901c205",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073487/suppl/GSM10073487_P103_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073494_P12_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073494_P12\\GSM10073494_P12_cell_feature_matrix.h5",
+          "size_bytes": 15255732,
+          "sha256": "074f77309daf3132477a8e98c599c693379887ecd2f004d6da01606c61af039a",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073494/suppl/GSM10073494_P12_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073494_P12_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073494_P12\\GSM10073494_P12_cells.parquet.gz",
+          "size_bytes": 405795,
+          "sha256": "3e1284278db38d8f051463366a286c9a78d3bfda9521d1fc13f3fcb3c3b83670",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073494/suppl/GSM10073494_P12_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073496_P27_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073496_P27\\GSM10073496_P27_cell_feature_matrix.h5",
+          "size_bytes": 43004793,
+          "sha256": "85f063677be4525231458abbe587a1a499471f02ea3edab383bf55c6371173d4",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073496/suppl/GSM10073496_P27_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073496_P27_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073496_P27\\GSM10073496_P27_cells.parquet.gz",
+          "size_bytes": 2360372,
+          "sha256": "d92f41d87de8fa0ea69bb4cb5364ce5aae7a3bcd5722bfd94a5a57b7cbf2a717",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073496/suppl/GSM10073496_P27_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073497_P28_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073497_P28\\GSM10073497_P28_cell_feature_matrix.h5",
+          "size_bytes": 17524204,
+          "sha256": "a1d657ee47729b5e0c170699fd0cdee263a74338feb71c362b5192b088598e81",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073497/suppl/GSM10073497_P28_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073497_P28_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073497_P28\\GSM10073497_P28_cells.parquet.gz",
+          "size_bytes": 1366978,
+          "sha256": "d85dc79653cad875f71a786da3c30b8295df18ea6a531844afecf525f4b08be2",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073497/suppl/GSM10073497_P28_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073499_P35_cell_feature_matrix.h5",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073499_P35\\GSM10073499_P35_cell_feature_matrix.h5",
+          "size_bytes": 13323882,
+          "sha256": "f5ac6aa2d2d8a8976e00688d4e00a36b47437b6a9b77374b7325dec1373e66af",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073499/suppl/GSM10073499_P35_cell_feature_matrix.h5",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        },
+        {
+          "file": "GSM10073499_P35_cells.parquet.gz",
+          "path": "D:\\physwave_paper\\data\\raw\\GSE348499\\GSM10073499_P35\\GSM10073499_P35_cells.parquet.gz",
+          "size_bytes": 1289566,
+          "sha256": "5fd1c59931ce555fccf07c94873c278dbda041539368921d41dbfbf78f3b5921",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10073nnn/GSM10073499/suppl/GSM10073499_P35_cells.parquet.gz",
+          "verified_at_utc": "2026-11-24T15:46:40Z"
+        }
+      ],
+      "n_pcr": 6,
+      "n_rd": 6,
+      "patients": [
+        {
+          "gsm": "GSM10073485",
+          "title": "P10",
+          "condition": "pCR"
+        },
+        {
+          "gsm": "GSM10073488",
+          "title": "P104",
+          "condition": "pCR"
+        },
+        {
+          "gsm": "GSM10073489",
+          "title": "P105",
+          "condition": "pCR"
+        },
+        {
+          "gsm": "GSM10073490",
+          "title": "P106",
+          "condition": "pCR"
+        },
+        {
+          "gsm": "GSM10073491",
+          "title": "P107",
+          "condition": "pCR"
+        },
+        {
+          "gsm": "GSM10073492",
+          "title": "P108",
+          "condition": "pCR"
+        },
+        {
+          "gsm": "GSM10073486",
+          "title": "P102",
+          "condition": "RD"
+        },
+        {
+          "gsm": "GSM10073487",
+          "title": "P103",
+          "condition": "RD"
+        },
+        {
+          "gsm": "GSM10073494",
+          "title": "P12",
+          "condition": "RD"
+        },
+        {
+          "gsm": "GSM10073496",
+          "title": "P27",
+          "condition": "RD"
+        },
+        {
+          "gsm": "GSM10073497",
+          "title": "P28",
+          "condition": "RD"
+        },
+        {
+          "gsm": "GSM10073499",
+          "title": "P35",
+          "condition": "RD"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "GSM10073485_P10",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073485_P10.h5ad",
+          "n_obs": 89413,
+          "n_vars": 9684,
+          "counts_total": 5150345.0,
+          "counts_nnz": 3934080,
+          "median_counts_per_obs": 34.0,
+          "spatial_extent_um": [
+            4569.266418457031,
+            4692.822814941406
+          ],
+          "spatial_x_um": [
+            265.99822998046875,
+            4835.2646484375
+          ],
+          "spatial_y_um": [
+            383.65423583984375,
+            5076.47705078125
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSM10073488_P104",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073488_P104.h5ad",
+          "n_obs": 77072,
+          "n_vars": 10029,
+          "counts_total": 83354868.0,
+          "counts_nnz": 48935659,
+          "median_counts_per_obs": 942.5,
+          "spatial_extent_um": [
+            11344.489440917969,
+            2168.936923980713
+          ],
+          "spatial_x_um": [
+            117.60235595703125,
+            11462.091796875
+          ],
+          "spatial_y_um": [
+            34.53231430053711,
+            2203.46923828125
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSM10073489_P105",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073489_P105.h5ad",
+          "n_obs": 48862,
+          "n_vars": 10029,
+          "counts_total": 32387556.0,
+          "counts_nnz": 18828049,
+          "median_counts_per_obs": 258.0,
+          "spatial_extent_um": [
+            11465.198783874512,
+            2218.211133003235
+          ],
+          "spatial_x_um": [
+            5.018989562988281,
+            11470.2177734375
+          ],
+          "spatial_y_um": [
+            11.794482231140137,
+            2230.005615234375
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSM10073490_P106",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073490_P106.h5ad",
+          "n_obs": 44691,
+          "n_vars": 10029,
+          "counts_total": 34833028.0,
+          "counts_nnz": 21058573,
+          "median_counts_per_obs": 550.0,
+          "spatial_extent_um": [
+            9017.690733909607,
+            2147.469413757324
+          ],
+          "spatial_x_um": [
+            13.668641090393066,
+            9031.359375
+          ],
+          "spatial_y_um": [
+            52.44440460205078,
+            2199.913818359375
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSM10073491_P107",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073491_P107.h5ad",
+          "n_obs": 29223,
+          "n_vars": 9684,
+          "counts_total": 37029994.0,
+          "counts_nnz": 17023681,
+          "median_counts_per_obs": 732.0,
+          "spatial_extent_um": [
+            2970.801055908203,
+            5769.907638549805
+          ],
+          "spatial_x_um": [
+            44.297332763671875,
+            3015.098388671875
+          ],
+          "spatial_y_um": [
+            8.725173950195312,
+            5778.6328125
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSM10073492_P108",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073492_P108.h5ad",
+          "n_obs": 24791,
+          "n_vars": 10029,
+          "counts_total": 31105401.0,
+          "counts_nnz": 16768646,
+          "median_counts_per_obs": 977.0,
+          "spatial_extent_um": [
+            3948.9977416992188,
+            2833.690647125244
+          ],
+          "spatial_x_um": [
+            142.11846923828125,
+            4091.1162109375
+          ],
+          "spatial_y_um": [
+            10.30617904663086,
+            2843.996826171875
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSM10073486_P102",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073486_P102.h5ad",
+          "n_obs": 21659,
+          "n_vars": 9684,
+          "counts_total": 21961862.0,
+          "counts_nnz": 11175389,
+          "median_counts_per_obs": 710.0,
+          "spatial_extent_um": [
+            5633.878021240234,
+            2186.4531104564667
+          ],
+          "spatial_x_um": [
+            325.2816467285156,
+            5959.15966796875
+          ],
+          "spatial_y_um": [
+            3.891127824783325,
+            2190.34423828125
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSM10073487_P103",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073487_P103.h5ad",
+          "n_obs": 64923,
+          "n_vars": 10029,
+          "counts_total": 61733114.0,
+          "counts_nnz": 35754772,
+          "median_counts_per_obs": 717.0,
+          "spatial_extent_um": [
+            9362.696685791016,
+            2879.069200515747
+          ],
+          "spatial_x_um": [
+            253.92245483398438,
+            9616.619140625
+          ],
+          "spatial_y_um": [
+            16.56092643737793,
+            2895.630126953125
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSM10073494_P12",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073494_P12.h5ad",
+          "n_obs": 18029,
+          "n_vars": 9684,
+          "counts_total": 24167228.0,
+          "counts_nnz": 12267650,
+          "median_counts_per_obs": 1048.0,
+          "spatial_extent_um": [
+            6303.030364990234,
+            1463.0710802078247
+          ],
+          "spatial_x_um": [
+            226.66152954101562,
+            6529.69189453125
+          ],
+          "spatial_y_um": [
+            11.531458854675293,
+            1474.6025390625
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSM10073496_P27",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073496_P27.h5ad",
+          "n_obs": 122016,
+          "n_vars": 9684,
+          "counts_total": 48477089.0,
+          "counts_nnz": 31963262,
+          "median_counts_per_obs": 309.0,
+          "spatial_extent_um": [
+            11446.261237025261,
+            3059.7893676757812
+          ],
+          "spatial_x_um": [
+            1.7368098497390747,
+            11447.998046875
+          ],
+          "spatial_y_um": [
+            49.50750732421875,
+            3109.296875
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSM10073497_P28",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073497_P28.h5ad",
+          "n_obs": 71758,
+          "n_vars": 9684,
+          "counts_total": 17906365.0,
+          "counts_nnz": 12630068,
+          "median_counts_per_obs": 173.0,
+          "spatial_extent_um": [
+            3502.121810913086,
+            8611.410461425781
+          ],
+          "spatial_x_um": [
+            104.03810119628906,
+            3606.159912109375
+          ],
+          "spatial_y_um": [
+            464.73114013671875,
+            9076.1416015625
+          ],
+          "cell_types": null
+        },
+        {
+          "section_id": "GSM10073499_P35",
+          "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSM10073499_P35.h5ad",
+          "n_obs": 66378,
+          "n_vars": 9684,
+          "counts_total": 13286845.0,
+          "counts_nnz": 9487268,
+          "median_counts_per_obs": 112.0,
+          "spatial_extent_um": [
+            7895.1181640625,
+            2931.045581817627
+          ],
+          "spatial_x_um": [
+            326.3017578125,
+            8221.419921875
+          ],
+          "spatial_y_um": [
+            49.01765060424805,
+            2980.063232421875
+          ],
+          "cell_types": null
+        }
+      ],
+      "combined": {
+        "path": "D:\\physwave_paper\\data\\processed\\GSE348499\\GSE348499_cohort.h5ad",
+        "n_obs": 678815,
+        "n_vars": 10129,
+        "size_bytes": 1031268419
+      },
+      "cell_type_available": false,
+      "limitations": [
+        "cell_type annotations are inside the 129 GB RAW tar only; not staged.",
+        "Coordinates are microns as shipped by Xenium; no conversion needed."
+      ]
+    },
+    {
+      "cohort": "STDS0000056",
+      "platform": "Stereo-seq",
+      "staged_at_utc": "2026-11-24T15:57:03Z",
+      "raw_dir": "D:\\physwave_paper\\data\\raw\\STDS0000056",
+      "processed_dir": "D:\\physwave_paper\\data\\processed\\STDS0000056",
+      "downloads": [
+        {
+          "file": "2DPI_1.h5ad",
+          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\2DPI_1.h5ad",
+          "size_bytes": 556637716,
+          "sha256": "9a0d45003d096a5a87c8cae8ef123288d481e624669962025501c1e35138c901",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/2DPI_1.h5ad",
+          "verified_at_utc": "2026-11-24T15:55:53Z"
+        },
+        {
+          "file": "15DPI_1.h5ad",
+          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\15DPI_1.h5ad",
+          "size_bytes": 459821316,
+          "sha256": "b6a86f74a74772e2b54cbf234aa52f1d54317c7a30449f588888e898db38eee9",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/15DPI_1.h5ad",
+          "verified_at_utc": "2026-11-24T15:55:58Z"
+        },
+        {
+          "file": "2DPI_2.h5ad",
+          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\2DPI_2.h5ad",
+          "size_bytes": 513922960,
+          "sha256": "88d75ba6d2aa4f63d807ab971a5f5d5fbd89f74265541e61430d75f1545bd318",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/2DPI_2.h5ad",
+          "verified_at_utc": "2026-11-24T15:56:05Z"
+        },
+        {
+          "file": "15DPI_2.h5ad",
+          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\15DPI_2.h5ad",
+          "size_bytes": 506614210,
+          "sha256": "a0c7765131e2afed6e15098f55a414ce9b06152c97d2273f117bad252c33bbab",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/15DPI_2.h5ad",
+          "verified_at_utc": "2026-11-24T15:56:10Z"
+        },
+        {
+          "file": "2DPI_3.h5ad",
+          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\2DPI_3.h5ad",
+          "size_bytes": 470486722,
+          "sha256": "0a343b64005c137028b10d8f34beffda871fe1a6f40dae8877ecf8fb391b3e0b",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/2DPI_3.h5ad",
+          "verified_at_utc": "2026-11-24T15:56:16Z"
+        },
+        {
+          "file": "15DPI_3.h5ad",
+          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\15DPI_3.h5ad",
+          "size_bytes": 438026624,
+          "sha256": "048bb9e68d98c99885a830cc468ae114ae420aad3786f12d868ff415b5867874",
+          "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/15DPI_3.h5ad",
+          "verified_at_utc": "2026-11-24T15:56:22Z"
+        }
+      ],
+      "total_download_bytes": 2945509548,
+      "sections": [
+        {
+          "section_id": "STDS0000056_2DPI_1",
+          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_2DPI_1.h5ad",
+          "n_obs": 7668,
+          "n_vars": 27324,
+          "counts_total": 39656828.0,
+          "counts_nnz": 14125855,
+          "median_counts_per_obs": 5083.0,
+          "spatial_extent_um": [
+            5681.0,
+            4128.0
+          ],
+          "spatial_x_um": [
+            0.0,
+            5681.0
+          ],
+          "spatial_y_um": [
+            0.0,
+            4128.0
+          ],
+          "cell_types": [
+            "CMPN",
+            "MCG",
+            "MSN",
+            "Oligo",
+            "VLMC",
+            "WSN",
+            "dpEX",
+            "mpEX",
+            "mpIN",
+            "nptxEX",
+            "obNBL",
+            "reaEGC",
+            "ribEGC",
+            "scgnIN",
+            "sfrpEGC",
+            "sstIN",
+            "tlNBL",
+            "wntEGC"
+          ]
+        },
+        {
+          "section_id": "STDS0000056_15DPI_1",
+          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_15DPI_1.h5ad",
+          "n_obs": 8996,
+          "n_vars": 23331,
+          "counts_total": 64274951.0,
+          "counts_nnz": 16474264,
+          "median_counts_per_obs": 7054.0,
+          "spatial_extent_um": [
+            5841.9612834368445,
+            4169.718947849043
+          ],
+          "spatial_x_um": [
+            0.0,
+            5841.9612834368445
+          ],
+          "spatial_y_um": [
+            0.0,
+            4169.718947849043
+          ],
+          "cell_types": [
+            "CMPN",
+            "IMN",
+            "MCG",
+            "MSN",
+            "Oligo",
+            "VLMC",
+            "cckIN",
+            "dpEX",
+            "mpEX",
+            "nptxEX",
+            "npyIN",
+            "ntng1IN",
+            "obNBL",
+            "reaEGC",
+            "scgnIN",
+            "sfrpEGC",
+            "sstIN",
+            "wntEGC"
+          ]
+        },
+        {
+          "section_id": "STDS0000056_2DPI_2",
+          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_2DPI_2.h5ad",
+          "n_obs": 8192,
+          "n_vars": 28365,
+          "counts_total": 32584074.0,
+          "counts_nnz": 12736014,
+          "median_counts_per_obs": 3880.0,
+          "spatial_extent_um": [
+            5621.0,
+            4504.0
+          ],
+          "spatial_x_um": [
+            0.0,
+            5621.0
+          ],
+          "spatial_y_um": [
+            0.0,
+            4504.0
+          ],
+          "cell_types": [
+            "CMPN",
+            "MCG",
+            "MSN",
+            "Oligo",
+            "VLMC",
+            "WSN",
+            "dpEX",
+            "mpEX",
+            "mpIN",
+            "nptxEX",
+            "obNBL",
+            "reaEGC",
+            "scgnIN",
+            "sfrpEGC",
+            "sstIN",
+            "tlNBL",
+            "wntEGC"
+          ]
+        },
+        {
+          "section_id": "STDS0000056_15DPI_2",
+          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_15DPI_2.h5ad",
+          "n_obs": 9639,
+          "n_vars": 23885,
+          "counts_total": 52934601.0,
+          "counts_nnz": 17773154,
+          "median_counts_per_obs": 5404.0,
+          "spatial_extent_um": [
+            5846.8859492140855,
+            4835.4464987292795
+          ],
+          "spatial_x_um": [
+            0.0,
+            5846.8859492140855
+          ],
+          "spatial_y_um": [
+            0.0,
+            4835.4464987292795
+          ],
+          "cell_types": [
+            "CMPN",
+            "CP",
+            "IMN",
+            "MCG",
+            "MSN",
+            "Unknown",
+            "VLMC",
+            "cckIN",
+            "dpEX",
+            "mpEX",
+            "nptxEX",
+            "npyIN",
+            "ntng1IN",
+            "rIPC1",
+            "reaEGC",
+            "scgnIN",
+            "sfrpEGC",
+            "sstIN",
+            "tlNBL",
+            "wntEGC"
+          ]
+        },
+        {
+          "section_id": "STDS0000056_2DPI_3",
+          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_2DPI_3.h5ad",
+          "n_obs": 8738,
+          "n_vars": 28371,
+          "counts_total": 42842212.0,
+          "counts_nnz": 14083670,
+          "median_counts_per_obs": 4835.0,
+          "spatial_extent_um": [
+            5580.0,
+            4743.0
+          ],
+          "spatial_x_um": [
+            0.0,
+            5580.0
+          ],
+          "spatial_y_um": [
+            0.0,
+            4743.0
+          ],
+          "cell_types": [
+            "CMPN",
+            "MCG",
+            "MSN",
+            "Oligo",
+            "VLMC",
+            "WSN",
+            "cckIN",
+            "dpEX",
+            "mpEX",
+            "mpIN",
+            "nptxEX",
+            "obNBL",
+            "reaEGC",
+            "scgnIN",
+            "sfrpEGC",
+            "sstIN",
+            "tlNBL",
+            "wntEGC"
+          ]
+        },
+        {
+          "section_id": "STDS0000056_15DPI_3",
+          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_15DPI_3.h5ad",
+          "n_obs": 9676,
+          "n_vars": 22297,
+          "counts_total": 38437298.0,
+          "counts_nnz": 13435152,
+          "median_counts_per_obs": 3904.0,
+          "spatial_extent_um": [
+            6207.0735845748295,
+            5241.688738956162
+          ],
+          "spatial_x_um": [
+            0.0,
+            6207.0735845748295
+          ],
+          "spatial_y_um": [
+            0.0,
+            5241.688738956162
+          ],
+          "cell_types": [
+            "CMPN",
+            "CP",
+            "IMN",
+            "MCG",
+            "MSN",
+            "Unknown",
+            "VLMC",
+            "cckIN",
+            "dpEX",
+            "mpEX",
+            "nptxEX",
+            "npyIN",
+            "ntng1IN",
+            "rIPC1",
+            "rIPC2",
+            "reaEGC",
+            "ribEGC",
+            "scgnIN",
+            "sfrpEGC",
+            "sstIN",
+            "wntEGC"
+          ]
+        }
+      ],
+      "combined": {
+        "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_cohort.h5ad",
+        "n_obs": 52909,
+        "n_vars": 33287,
+        "size_bytes": 505628534
+      },
+      "cell_type_available": true,
+      "failures": []
+    }
+  ]
+}

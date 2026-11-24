@@ -1,0 +1,455 @@
+{
+  "processor": "13th Gen Intel(R) Core(TM) i5-13500HX",
+  "logical_threads": 20,
+  "physical_cores": 14,
+  "physical_ram_bytes": 16858472448,
+  "simulation_workers": 5,
+  "scaling_workers": 1,
+  "blas_threads_per_worker": 1,
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "psutil": "7.2.2",
+    "physwave": "0.1.0"
+  },
+  "seed": 20261124,
+  "pitch_um": 10.0,
+  "wavelengths_um": [
+    40.0,
+    90.0
+  ],
+  "job_commit_limit_bytes": 5999996928,
+  "os_peak_job_commit_bytes": 1136562176,
+  "numerical_tolerance": 1e-09,
+  "trace_method": "auto, color limit 256; Hutch++ with 48 probes per quantity when exceeded; filter tolerance does not bound trace sampling error.",
+  "rss_method": "Per-run Windows OS peak working set; includes Python imports. Process-tree sum sampled every 50 ms during full benchmark.",
+  "benchmark_tree_sampled_peak_rss_bytes": 1150431232,
+  "wall_seconds": 297.1396667999943,
+  "timing": "Three fresh processes per size, executed sequentially. First timer includes mesh, bank, projection and traces. Second timer includes actual filtering and global permutation moments for 1000 streamed genes at both bands. Allocation of input and random input generation timed separately. tracemalloc active.",
+  "results": [
+    {
+      "nodes": 1000,
+      "median_preprocessing_seconds": 0.07684179999341723,
+      "median_filtering_and_moments_seconds": 0.35629120004887227,
+      "max_peak_rss_bytes": 175603712
+    },
+    {
+      "nodes": 4000,
+      "median_preprocessing_seconds": 0.26840449999144766,
+      "median_filtering_and_moments_seconds": 1.3519276999868453,
+      "max_peak_rss_bytes": 182071296
+    },
+    {
+      "nodes": 15000,
+      "median_preprocessing_seconds": 2.4192409999959636,
+      "median_filtering_and_moments_seconds": 6.457509600062622,
+      "max_peak_rss_bytes": 202334208
+    },
+    {
+      "nodes": 50000,
+      "median_preprocessing_seconds": 7.263016700002481,
+      "median_filtering_and_moments_seconds": 19.85336190002272,
+      "max_peak_rss_bytes": 264273920
+    }
+  ],
+  "replicates": [
+    {
+      "nodes": 1000,
+      "replicate": 0,
+      "genes": 1000,
+      "grid_shape": [
+        25,
+        40
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 0.07684179999341723,
+      "filtering_and_moments_seconds": 0.336447199981194,
+      "input_generation_seconds": 0.01363729998411145,
+      "rss_baseline_bytes": 172699648,
+      "peak_rss_bytes": 175595520,
+      "tracemalloc_peak_bytes": 1967274,
+      "eligible_wavelength_range_um": [
+        20.0,
+        457.93012567421243
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1388.0796589384436
+    },
+    {
+      "nodes": 1000,
+      "replicate": 1,
+      "genes": 1000,
+      "grid_shape": [
+        25,
+        40
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 0.08381520000693854,
+      "filtering_and_moments_seconds": 0.3797900999634294,
+      "input_generation_seconds": 0.015124100042157806,
+      "rss_baseline_bytes": 172658688,
+      "peak_rss_bytes": 175521792,
+      "tracemalloc_peak_bytes": 1967645,
+      "eligible_wavelength_range_um": [
+        20.0,
+        457.93012567421243
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1386.4573583559188
+    },
+    {
+      "nodes": 1000,
+      "replicate": 2,
+      "genes": 1000,
+      "grid_shape": [
+        25,
+        40
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 0.07310649999999441,
+      "filtering_and_moments_seconds": 0.35629120004887227,
+      "input_generation_seconds": 0.014622599963331595,
+      "rss_baseline_bytes": 172666880,
+      "peak_rss_bytes": 175603712,
+      "tracemalloc_peak_bytes": 1966186,
+      "eligible_wavelength_range_um": [
+        20.0,
+        457.93012567421243
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1386.7596035559382
+    },
+    {
+      "nodes": 4000,
+      "replicate": 0,
+      "genes": 1000,
+      "grid_shape": [
+        50,
+        80
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 0.2363750000076834,
+      "filtering_and_moments_seconds": 0.7311259000271093,
+      "input_generation_seconds": 0.05324030002520885,
+      "rss_baseline_bytes": 172433408,
+      "peak_rss_bytes": 181555200,
+      "tracemalloc_peak_bytes": 7685657,
+      "eligible_wavelength_range_um": [
+        20.0,
+        929.6235797353679
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1382.2825183544576
+    },
+    {
+      "nodes": 4000,
+      "replicate": 1,
+      "genes": 1000,
+      "grid_shape": [
+        50,
+        80
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 0.26840449999144766,
+      "filtering_and_moments_seconds": 1.3519276999868453,
+      "input_generation_seconds": 0.07357129994488787,
+      "rss_baseline_bytes": 173137920,
+      "peak_rss_bytes": 182071296,
+      "tracemalloc_peak_bytes": 7684979,
+      "eligible_wavelength_range_um": [
+        20.0,
+        929.6235797353679
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1382.9570661735058
+    },
+    {
+      "nodes": 4000,
+      "replicate": 2,
+      "genes": 1000,
+      "grid_shape": [
+        50,
+        80
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 0.41954630000691395,
+      "filtering_and_moments_seconds": 1.4567733000876615,
+      "input_generation_seconds": 0.080085600115126,
+      "rss_baseline_bytes": 172855296,
+      "peak_rss_bytes": 181768192,
+      "tracemalloc_peak_bytes": 7691173,
+      "eligible_wavelength_range_um": [
+        20.0,
+        929.6235797353679
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1382.0222884782002
+    },
+    {
+      "nodes": 15000,
+      "replicate": 0,
+      "genes": 1000,
+      "grid_shape": [
+        100,
+        150
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 2.5093965000123717,
+      "filtering_and_moments_seconds": 6.457509600062622,
+      "input_generation_seconds": 0.2688861000497127,
+      "rss_baseline_bytes": 173244416,
+      "peak_rss_bytes": 202334208,
+      "tracemalloc_peak_bytes": 28660267,
+      "eligible_wavelength_range_um": [
+        20.0,
+        1788.9102828258324
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1375.4056313649023
+    },
+    {
+      "nodes": 15000,
+      "replicate": 1,
+      "genes": 1000,
+      "grid_shape": [
+        100,
+        150
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 2.2434197000111453,
+      "filtering_and_moments_seconds": 6.700007399893366,
+      "input_generation_seconds": 0.2784560000000056,
+      "rss_baseline_bytes": 172425216,
+      "peak_rss_bytes": 201478144,
+      "tracemalloc_peak_bytes": 28661130,
+      "eligible_wavelength_range_um": [
+        20.0,
+        1788.9102828258324
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1374.9823901277591
+    },
+    {
+      "nodes": 15000,
+      "replicate": 2,
+      "genes": 1000,
+      "grid_shape": [
+        100,
+        150
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 2.4192409999959636,
+      "filtering_and_moments_seconds": 6.409962999969139,
+      "input_generation_seconds": 0.2733669000735972,
+      "rss_baseline_bytes": 172740608,
+      "peak_rss_bytes": 201711616,
+      "tracemalloc_peak_bytes": 28660863,
+      "eligible_wavelength_range_um": [
+        20.0,
+        1788.9102828258324
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1376.0657947493219
+    },
+    {
+      "nodes": 50000,
+      "replicate": 0,
+      "genes": 1000,
+      "grid_shape": [
+        200,
+        250
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 7.263016700002481,
+      "filtering_and_moments_seconds": 20.27274749998469,
+      "input_generation_seconds": 0.8755896000511711,
+      "rss_baseline_bytes": 172679168,
+      "peak_rss_bytes": 264273920,
+      "tracemalloc_peak_bytes": 95422386,
+      "eligible_wavelength_range_um": [
+        20.0,
+        3187.50686273771
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1370.574078134144
+    },
+    {
+      "nodes": 50000,
+      "replicate": 1,
+      "genes": 1000,
+      "grid_shape": [
+        200,
+        250
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 7.146488700003829,
+      "filtering_and_moments_seconds": 19.85336190002272,
+      "input_generation_seconds": 0.8616351000237046,
+      "rss_baseline_bytes": 172978176,
+      "peak_rss_bytes": 263852032,
+      "tracemalloc_peak_bytes": 95422979,
+      "eligible_wavelength_range_um": [
+        20.0,
+        3187.50686273771
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1369.3377534582712
+    },
+    {
+      "nodes": 50000,
+      "replicate": 2,
+      "genes": 1000,
+      "grid_shape": [
+        200,
+        250
+      ],
+      "block_size": 16,
+      "preprocessing_seconds": 7.395224300009431,
+      "filtering_and_moments_seconds": 19.4430453999812,
+      "input_generation_seconds": 0.8545927999948617,
+      "rss_baseline_bytes": 172605440,
+      "peak_rss_bytes": 262762496,
+      "tracemalloc_peak_bytes": 95422392,
+      "eligible_wavelength_range_um": [
+        20.0,
+        3187.50686273771
+      ],
+      "wavelength_certificates": [
+        2.8862382728853673e-10,
+        5.682901868251252e-10
+      ],
+      "trace_approximate": [
+        true,
+        true
+      ],
+      "trace_probes": [
+        96,
+        96
+      ],
+      "checksum": 1370.266140826016
+    }
+  ]
+}

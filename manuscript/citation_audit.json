@@ -1,0 +1,178 @@
+[
+  {
+    "key": "hammond2011wavelets",
+    "doi": "10.1016/j.acha.2010.04.005",
+    "status": "VERIFIED",
+    "year": 2011,
+    "journal": "Applied and Computational Harmonic Analysis",
+    "title": "Wavelets on graphs via spectral graph theory"
+  },
+  {
+    "key": "smyth2004limma",
+    "doi": "10.2202/1544-6115.1027",
+    "status": "VERIFIED",
+    "year": 2004,
+    "journal": "Statistical Applications in Genetics and Molecular Biology",
+    "title": "Linear Models and Empirical Bayes Methods for Assessing Differential Expression in Microarray Experiments"
+  },
+  {
+    "key": "benjamini1995fdr",
+    "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+    "status": "VERIFIED",
+    "year": 1995,
+    "journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+    "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing"
+  },
+  {
+    "key": "love2014deseq2",
+    "doi": "10.1186/s13059-014-0550-8",
+    "status": "VERIFIED",
+    "year": 2014,
+    "journal": "Genome Biology",
+    "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2"
+  },
+  {
+    "key": "robinson2010edger",
+    "doi": "10.1093/bioinformatics/btp616",
+    "status": "VERIFIED",
+    "year": 2009,
+    "journal": "Bioinformatics",
+    "title": "<tt>edgeR</tt>\n                    : a Bioconductor package for differential expression analysis of digital gene expression data"
+  },
+  {
+    "key": "squair2021confronting",
+    "doi": "10.1038/s41467-021-25960-2",
+    "status": "VERIFIED",
+    "year": 2021,
+    "journal": "Nature Communications",
+    "title": "Confronting false discoveries in single-cell differential expression"
+  },
+  {
+    "key": "zhu2021sparkx",
+    "doi": "10.1186/s13059-021-02404-0",
+    "status": "VERIFIED",
+    "year": 2021,
+    "journal": "Genome Biology",
+    "title": "SPARK-X: non-parametric modeling enables scalable and robust detection of spatial expression patterns for large spatial transcriptomic studies"
+  },
+  {
+    "key": "palla2022squidpy",
+    "doi": "10.1038/s41592-021-01358-2",
+    "status": "VERIFIED",
+    "year": 2022,
+    "journal": "Nature Methods",
+    "title": "Squidpy: a scalable framework for spatial omics analysis"
+  },
+  {
+    "key": "weber2023nnsvg",
+    "doi": "10.1038/s41467-023-39748-z",
+    "status": "VERIFIED",
+    "year": 2023,
+    "journal": "Nature Communications",
+    "title": "nnSVG for the scalable identification of spatially variable genes using nearest-neighbor Gaussian processes"
+  },
+  {
+    "key": "cai2024despace",
+    "doi": "10.1093/bioinformatics/btae027",
+    "status": "VERIFIED",
+    "year": 2024,
+    "journal": "Bioinformatics",
+    "title": "<i>DESpace</i>\n                    : spatially variable gene detection via differential expression testing of spatial clusters"
+  },
+  {
+    "key": "spade2024nar",
+    "doi": "10.1093/nar/gkae962",
+    "status": "VERIFIED",
+    "year": 2024,
+    "journal": "Nucleic Acids Research",
+    "title": "Spatial pattern and differential expression analysis with spatial transcriptomic data"
+  },
+  {
+    "key": "celina2025natcomm",
+    "doi": "10.1038/s41467-025-56280-4",
+    "status": "VERIFIED",
+    "year": 2025,
+    "journal": "Nature Communications",
+    "title": "Statistical identification of cell type-specific spatially variable genes in spatial transcriptomics"
+  },
+  {
+    "key": "despace2_2026",
+    "doi": "10.1093/bioinformatics/btag450",
+    "status": "VERIFIED",
+    "year": 2026,
+    "journal": "Bioinformatics",
+    "title": "DESpace2: detection of differential spatial patterns in spatial omics data"
+  },
+  {
+    "key": "stcompare2026",
+    "doi": "10.1093/bioinformatics/btag644",
+    "status": "VERIFIED",
+    "year": 2026,
+    "journal": "Bioinformatics",
+    "title": "STcompare: comparative spatial transcriptomics data analysis of structurally matched tissues to characterize differentially spatially patterned genes"
+  },
+  {
+    "key": "tessera2026",
+    "doi": "10.64898/2026.04.27.720955",
+    "status": "VERIFIED",
+    "year": 2026,
+    "journal": "",
+    "title": "Unlocking Multi-Sample Differential Expression for Spatial Transcriptomics Data with TESSERA"
+  },
+  {
+    "key": "maynard2021dlpfc",
+    "doi": "10.1038/s41593-020-00787-0",
+    "status": "VERIFIED",
+    "year": 2021,
+    "journal": "Nature Neuroscience",
+    "title": "Transcriptome-scale spatial gene expression in the human dorsolateral prefrontal cortex"
+  },
+  {
+    "key": "chen2022advisium",
+    "doi": "10.1186/s40478-022-01494-6",
+    "status": "VERIFIED",
+    "year": 2022,
+    "journal": "Acta Neuropathologica Communications",
+    "title": "Spatially resolved transcriptomics reveals genes associated with the vulnerability of middle temporal gyrus in Alzheimer’s disease"
+  },
+  {
+    "key": "kwon2023visiumspg",
+    "doi": "10.1089/genbio.2023.0019",
+    "status": "VERIFIED",
+    "year": 2023,
+    "journal": "GEN Biotechnology",
+    "title": "Influence of Alzheimer's Disease Related Neuropathology on Local Microenvironment Gene Expression in the Human Inferior Temporal Cortex"
+  },
+  {
+    "key": "wei2022artista",
+    "doi": "10.1126/science.abp9444",
+    "status": "VERIFIED",
+    "year": 2022,
+    "journal": "Science",
+    "title": "Single-cell Stereo-seq reveals induced progenitor cells involved in axolotl brain regeneration"
+  },
+  {
+    "key": "bilous2026xenium",
+    "doi": "10.1038/s41592-026-03089-8",
+    "status": "VERIFIED",
+    "year": 2026,
+    "journal": "Nature Methods",
+    "title": "Resolving sensitivity, specificity and signal contamination in Xenium spatial transcriptomics"
+  },
+  {
+    "key": "yan2026tnbc",
+    "doi": "10.1038/s41586-026-10469-9",
+    "status": "VERIFIED",
+    "year": 2026,
+    "journal": "Nature",
+    "title": "Ecotypes of triple-negative breast cancer in response to chemotherapy"
+  },
+  {
+    "key": "holm1979",
+    "doi": "JSTOR:4615733",
+    "status": "VERIFIED",
+    "year": 1979,
+    "journal": "Scandinavian Journal of Statistics",
+    "title": "A Simple Sequentially Rejective Multiple Test Procedure"
+  }
+]

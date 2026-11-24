@@ -1,0 +1,760 @@
+{
+  "seed": 20261124,
+  "seed_scheme": "Phase 2 streams: [seed,1,arm,rep] null; [seed,2,arm,scenario_index,effect_index,rep] alternatives.",
+  "independent_cohorts_per_cell": 200,
+  "unique_cohorts": 1000,
+  "patients_per_arm": 10,
+  "sections_per_patient": 2,
+  "grid_shape": [
+    12,
+    12
+  ],
+  "pitch_um": 10.0,
+  "wavelengths_um": [
+    40.0,
+    90.0
+  ],
+  "moran_radii_um": [
+    10.0,
+    22.5
+  ],
+  "genes_per_cohort": 12,
+  "affected_genes_per_alternative": 4,
+  "assay": "Gamma-Poisson counts, NB size 30, site/section exposure 20*LogNormal(0,0.15); y=count/exposure.",
+  "formulas": {
+    "PhysWave_raw_E_adj": "Q=y'B_adj y",
+    "PhysWave_excess": "Q-mu_pi",
+    "PhysWave_excess_ratio": "Q/mu_pi-1",
+    "PhysWave_Z_pi": "(Q-mu_pi)/sigma_pi",
+    "PhysWave_log1p_excess": "Q(log1p(y))-mu_pi(log1p(y))",
+    "Patient_MultiRadius_Moran": "Phase 2 band-adjusted disk Moran I",
+    "Pseudobulk_MeanDE": "Section mean of y"
+  },
+  "permutation_reference": "Exact global site-permutation moments of the observed section/gene values holding measured composition and B_adj fixed. S2 includes all centered variation, including composition. Log endpoint uses the known exposure rate in simulation units (scale=1).",
+  "pairing": "All methods share counts and 1999 balanced patient-label draws (+1). Both composition SDs share cohorts and error draws, clipped to [0,1].",
+  "inference": "Section scores are averaged within patient. Two-sided max-|t| across bands/radii. Nominal p<=0.05, BH within 12 genes. Strict null uses g000 as sentinel; target_nominal_call_rate also averages all null genes. Alternative rates average four affected genes then cohorts. MeanDE calls measure mean differences. FDR is mean V/max(R,1). AUROC and average precision use -p. Localization uses both bands and all affected genes with half credit for ties; undefined for pseudobulk.",
+  "verification": "Replicate 0 in each cell checked against physwave.global_permutation for both bands, both transforms, and two section/gene pairs.",
+  "results": [
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_raw_E_adj",
+      "metrics": {
+        "target_nominal_call_rate": 0.05166666666666666,
+        "target_bh_call_rate": 0.00375,
+        "sentinel_type_i": 0.05
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.004363443898772288,
+        "target_bh_call_rate": 0.0012246166459950808,
+        "sentinel_type_i": 0.015449707678033373
+      },
+      "sentinel_rejections": 10,
+      "sentinel_wilson95": [
+        0.02738264560076392,
+        0.08957814813877599
+      ]
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_excess",
+      "metrics": {
+        "target_nominal_call_rate": 0.05,
+        "target_bh_call_rate": 0.00625,
+        "sentinel_type_i": 0.06
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.005081688917645695,
+        "target_bh_call_rate": 0.0018622191423147136,
+        "sentinel_type_i": 0.016834995854681276
+      },
+      "sentinel_rejections": 12,
+      "sentinel_wilson95": [
+        0.034652194254331865,
+        0.10193169295766272
+      ]
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_excess_ratio",
+      "metrics": {
+        "target_nominal_call_rate": 0.05291666666666666,
+        "target_bh_call_rate": 0.007916666666666666,
+        "sentinel_type_i": 0.06
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.005189644022566514,
+        "target_bh_call_rate": 0.0020966908467819814,
+        "sentinel_type_i": 0.016834995854681276
+      },
+      "sentinel_rejections": 12,
+      "sentinel_wilson95": [
+        0.034652194254331865,
+        0.10193169295766272
+      ]
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_Z_pi",
+      "metrics": {
+        "target_nominal_call_rate": 0.05375,
+        "target_bh_call_rate": 0.007916666666666666,
+        "sentinel_type_i": 0.06
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.005247154316377322,
+        "target_bh_call_rate": 0.0020966908467819814,
+        "sentinel_type_i": 0.016834995854681276
+      },
+      "sentinel_rejections": 12,
+      "sentinel_wilson95": [
+        0.034652194254331865,
+        0.10193169295766272
+      ]
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_log1p_excess",
+      "metrics": {
+        "target_nominal_call_rate": 0.0525,
+        "target_bh_call_rate": 0.004583333333333333,
+        "sentinel_type_i": 0.05
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.005194096958671488,
+        "target_bh_call_rate": 0.0014706200525345782,
+        "sentinel_type_i": 0.015449707678033373
+      },
+      "sentinel_rejections": 10,
+      "sentinel_wilson95": [
+        0.02738264560076392,
+        0.08957814813877599
+      ]
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "method": "Patient_MultiRadius_Moran",
+      "metrics": {
+        "target_nominal_call_rate": 0.04833333333333333,
+        "target_bh_call_rate": 0.004166666666666667,
+        "sentinel_type_i": 0.045
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.004739147583830752,
+        "target_bh_call_rate": 0.0014165311788595348,
+        "sentinel_type_i": 0.014695399751940971
+      },
+      "sentinel_rejections": 9,
+      "sentinel_wilson95": [
+        0.023852543001492987,
+        0.08329670400181959
+      ]
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "method": "Pseudobulk_MeanDE",
+      "metrics": {
+        "target_nominal_call_rate": 0.04875,
+        "target_bh_call_rate": 0.004166666666666667,
+        "sentinel_type_i": 0.025
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.004271197179827577,
+        "target_bh_call_rate": 0.0012874756398361144,
+        "sentinel_type_i": 0.011067404265948254
+      },
+      "sentinel_rejections": 5,
+      "sentinel_wilson95": [
+        0.010724719651761264,
+        0.05717834040664198
+      ]
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_raw_E_adj",
+      "metrics": {
+        "target_nominal_call_rate": 0.2975,
+        "target_bh_call_rate": 0.07875,
+        "case_minus_control_q_40um": 0.22730411817417334,
+        "case_minus_control_q_90um": 0.031526717482032555,
+        "case_minus_control_mu_pi_40um": 0.22782780276876152,
+        "case_minus_control_mu_pi_90um": 0.03364502569437795
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.015590351029599388,
+        "target_bh_call_rate": 0.010269224525825163,
+        "case_minus_control_q_40um": 0.004961642087762933,
+        "case_minus_control_q_90um": 0.004239663148054984,
+        "case_minus_control_mu_pi_40um": 0.00546999331653949,
+        "case_minus_control_mu_pi_90um": 0.0008077945862904185
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_excess",
+      "metrics": {
+        "target_nominal_call_rate": 0.0475,
+        "target_bh_call_rate": 0.00375
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.007599838004092075,
+        "target_bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_excess_ratio",
+      "metrics": {
+        "target_nominal_call_rate": 0.05125,
+        "target_bh_call_rate": 0.00375
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.007580700667686683,
+        "target_bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_Z_pi",
+      "metrics": {
+        "target_nominal_call_rate": 0.05125,
+        "target_bh_call_rate": 0.00375
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.007580700667686683,
+        "target_bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_log1p_excess",
+      "metrics": {
+        "target_nominal_call_rate": 0.05375,
+        "target_bh_call_rate": 0.0025
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.0076999110808675135,
+        "target_bh_call_rate": 0.0017633197334607413
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "Patient_MultiRadius_Moran",
+      "metrics": {
+        "target_nominal_call_rate": 0.0525,
+        "target_bh_call_rate": 0.005
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.007843875439446228,
+        "target_bh_call_rate": 0.002481084217529175
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "Pseudobulk_MeanDE",
+      "metrics": {
+        "target_nominal_call_rate": 0.97875,
+        "target_bh_call_rate": 0.92125
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.005250478561581615,
+        "target_bh_call_rate": 0.011427274412672191
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_raw_E_adj",
+      "metrics": {
+        "target_nominal_call_rate": 0.95125,
+        "target_bh_call_rate": 0.87875,
+        "case_minus_control_q_40um": 0.5892442839998151,
+        "case_minus_control_q_90um": 0.0884981395359766,
+        "case_minus_control_mu_pi_40um": 0.589610205640796,
+        "case_minus_control_mu_pi_90um": 0.08707212323241548
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.007455373934452421,
+        "target_bh_call_rate": 0.011885326771372823,
+        "case_minus_control_q_40um": 0.004757965597486251,
+        "case_minus_control_q_90um": 0.0044482485112364335,
+        "case_minus_control_mu_pi_40um": 0.00564556204886814,
+        "case_minus_control_mu_pi_90um": 0.0008337221264700617
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_excess",
+      "metrics": {
+        "target_nominal_call_rate": 0.0575,
+        "target_bh_call_rate": 0.005
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.008257401126676247,
+        "target_bh_call_rate": 0.002481084217529175
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_excess_ratio",
+      "metrics": {
+        "target_nominal_call_rate": 0.07125,
+        "target_bh_call_rate": 0.005
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.009101862833243306,
+        "target_bh_call_rate": 0.002481084217529175
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_Z_pi",
+      "metrics": {
+        "target_nominal_call_rate": 0.07,
+        "target_bh_call_rate": 0.005
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.008889325087008158,
+        "target_bh_call_rate": 0.002481084217529175
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_log1p_excess",
+      "metrics": {
+        "target_nominal_call_rate": 0.07375,
+        "target_bh_call_rate": 0.00625
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.009343645221761728,
+        "target_bh_call_rate": 0.0027668510664870635
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "Patient_MultiRadius_Moran",
+      "metrics": {
+        "target_nominal_call_rate": 0.06,
+        "target_bh_call_rate": 0.00625
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.00872528814804025,
+        "target_bh_call_rate": 0.0027668510664870635
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "Pseudobulk_MeanDE",
+      "metrics": {
+        "target_nominal_call_rate": 1.0,
+        "target_bh_call_rate": 1.0
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.0,
+        "target_bh_call_rate": 0.0
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_raw_E_adj",
+      "metrics": {
+        "target_nominal_call_rate": 0.0775,
+        "target_bh_call_rate": 0.00875
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.008929863510242346,
+        "target_bh_call_rate": 0.0032569504341720132
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_excess",
+      "metrics": {
+        "target_nominal_call_rate": 1.0,
+        "target_bh_call_rate": 0.99625
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.0,
+        "target_bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_excess_ratio",
+      "metrics": {
+        "target_nominal_call_rate": 1.0,
+        "target_bh_call_rate": 0.9975
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.0,
+        "target_bh_call_rate": 0.0017633197334607413
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_Z_pi",
+      "metrics": {
+        "target_nominal_call_rate": 1.0,
+        "target_bh_call_rate": 0.9975
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.0,
+        "target_bh_call_rate": 0.0017633197334607413
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_log1p_excess",
+      "metrics": {
+        "target_nominal_call_rate": 0.99875,
+        "target_bh_call_rate": 0.99625
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.00125,
+        "target_bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "Patient_MultiRadius_Moran",
+      "metrics": {
+        "target_nominal_call_rate": 0.05625,
+        "target_bh_call_rate": 0.0075
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.007813285136427288,
+        "target_bh_call_rate": 0.0030231518711736766
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "method": "Pseudobulk_MeanDE",
+      "metrics": {
+        "target_nominal_call_rate": 0.21125,
+        "target_bh_call_rate": 0.04125
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.014188419352365962,
+        "target_bh_call_rate": 0.007679489586001633
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "method": "PhysWave_raw_E_adj",
+      "metrics": {
+        "target_nominal_call_rate": 0.09625,
+        "target_bh_call_rate": 0.01
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.010130663314708466,
+        "target_bh_call_rate": 0.0034727944810393962
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "method": "PhysWave_excess",
+      "metrics": {
+        "target_nominal_call_rate": 1.0,
+        "target_bh_call_rate": 0.995
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.0,
+        "target_bh_call_rate": 0.002481084217529175
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "method": "PhysWave_excess_ratio",
+      "metrics": {
+        "target_nominal_call_rate": 1.0,
+        "target_bh_call_rate": 0.99625
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.0,
+        "target_bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "method": "PhysWave_Z_pi",
+      "metrics": {
+        "target_nominal_call_rate": 1.0,
+        "target_bh_call_rate": 0.99625
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.0,
+        "target_bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "method": "PhysWave_log1p_excess",
+      "metrics": {
+        "target_nominal_call_rate": 0.99875,
+        "target_bh_call_rate": 0.99625
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.00125,
+        "target_bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "method": "Patient_MultiRadius_Moran",
+      "metrics": {
+        "target_nominal_call_rate": 0.065,
+        "target_bh_call_rate": 0.01
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.008357586148593133,
+        "target_bh_call_rate": 0.003472794481039396
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "method": "Pseudobulk_MeanDE",
+      "metrics": {
+        "target_nominal_call_rate": 0.21125,
+        "target_bh_call_rate": 0.04125
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.014188419352365962,
+        "target_bh_call_rate": 0.007679489586001633
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_raw_E_adj",
+      "metrics": {
+        "target_nominal_call_rate": 0.81375,
+        "target_bh_call_rate": 0.6025,
+        "tpr_at_bh_005": 0.6025,
+        "actual_bh_fdr": 0.032583333333333325,
+        "auroc": 0.960546875,
+        "auprc": 0.9440494678932179,
+        "fine_localization_accuracy": 0.975
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.013379545909473859,
+        "target_bh_call_rate": 0.02164628277069633,
+        "tpr_at_bh_005": 0.02164628277069633,
+        "actual_bh_fdr": 0.007259351099923449,
+        "auroc": 0.004445625075945593,
+        "auprc": 0.0056805255065034855,
+        "fine_localization_accuracy": 0.005604197995777754
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_excess",
+      "metrics": {
+        "target_nominal_call_rate": 0.3,
+        "target_bh_call_rate": 0.0975,
+        "tpr_at_bh_005": 0.0975,
+        "actual_bh_fdr": 0.05791666666666666,
+        "auroc": 0.77765625,
+        "auprc": 0.7162597853535354,
+        "fine_localization_accuracy": 0.8175
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.016338904461284266,
+        "target_bh_call_rate": 0.012251294670585946,
+        "tpr_at_bh_005": 0.012251294670585946,
+        "actual_bh_fdr": 0.013780674884749792,
+        "auroc": 0.010048141764177222,
+        "auprc": 0.011457092312534948,
+        "fine_localization_accuracy": 0.013345759494401659
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_excess_ratio",
+      "metrics": {
+        "target_nominal_call_rate": 0.34,
+        "target_bh_call_rate": 0.10625,
+        "tpr_at_bh_005": 0.10625,
+        "actual_bh_fdr": 0.04625,
+        "auroc": 0.794609375,
+        "auprc": 0.7409122474747474,
+        "fine_localization_accuracy": 0.87875
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.016438556221677933,
+        "target_bh_call_rate": 0.011813763691678195,
+        "tpr_at_bh_005": 0.011813763691678195,
+        "actual_bh_fdr": 0.012748062059178117,
+        "auroc": 0.009687397103420956,
+        "auprc": 0.010943322875167237,
+        "fine_localization_accuracy": 0.01106421128489437
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_Z_pi",
+      "metrics": {
+        "target_nominal_call_rate": 0.34,
+        "target_bh_call_rate": 0.10625,
+        "tpr_at_bh_005": 0.10625,
+        "actual_bh_fdr": 0.04625,
+        "auroc": 0.794765625,
+        "auprc": 0.7414053030303029,
+        "fine_localization_accuracy": 0.8775
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.016438556221677933,
+        "target_bh_call_rate": 0.011813763691678195,
+        "tpr_at_bh_005": 0.011813763691678195,
+        "actual_bh_fdr": 0.012748062059178117,
+        "auroc": 0.009677437874457878,
+        "auprc": 0.010914023501213047,
+        "fine_localization_accuracy": 0.011206994854480021
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "PhysWave_log1p_excess",
+      "metrics": {
+        "target_nominal_call_rate": 0.3075,
+        "target_bh_call_rate": 0.09875,
+        "tpr_at_bh_005": 0.09875,
+        "actual_bh_fdr": 0.06875,
+        "auroc": 0.78125,
+        "auprc": 0.7193989898989899,
+        "fine_localization_accuracy": 0.80625
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.016971562084793196,
+        "target_bh_call_rate": 0.012265066112078985,
+        "tpr_at_bh_005": 0.012265066112078985,
+        "actual_bh_fdr": 0.016009200270464246,
+        "auroc": 0.010331255785504858,
+        "auprc": 0.011590899998058304,
+        "fine_localization_accuracy": 0.013313656701818223
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "Patient_MultiRadius_Moran",
+      "metrics": {
+        "target_nominal_call_rate": 0.37375,
+        "target_bh_call_rate": 0.12,
+        "tpr_at_bh_005": 0.12,
+        "actual_bh_fdr": 0.04041666666666666,
+        "auroc": 0.850390625,
+        "auprc": 0.7745198863636363,
+        "fine_localization_accuracy": 0.755
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.018072778260974483,
+        "target_bh_call_rate": 0.013375143825836381,
+        "tpr_at_bh_005": 0.013375143825836381,
+        "actual_bh_fdr": 0.0116657318960285,
+        "auroc": 0.008309739545118754,
+        "auprc": 0.011353384822530843,
+        "fine_localization_accuracy": 0.014609661565391459
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "method": "Pseudobulk_MeanDE",
+      "metrics": {
+        "target_nominal_call_rate": 0.05375,
+        "target_bh_call_rate": 0.0025,
+        "tpr_at_bh_005": 0.0025,
+        "actual_bh_fdr": 0.0375,
+        "auroc": 0.5146875,
+        "auprc": 0.46655686327561324
+      },
+      "monte_carlo_se": {
+        "target_nominal_call_rate": 0.008097532814903698,
+        "target_bh_call_rate": 0.0017633197334607413,
+        "tpr_at_bh_005": 0.0017633197334607413,
+        "actual_bh_fdr": 0.013232317299155416,
+        "auroc": 0.01291021690499116,
+        "auprc": 0.011056410256983335
+      }
+    }
+  ]
+}
