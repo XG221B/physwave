@@ -1,4 +1,5 @@
 .venv/
+.r_lib/
 __pycache__/
 *.pyc
 *.pyo

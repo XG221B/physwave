@@ -1,0 +1,1639 @@
+{
+  "seed": 20261124,
+  "independent_cohorts_per_condition": 200,
+  "unique_cohorts": 1000,
+  "patients_per_arm": 10,
+  "sections_per_patient": 2,
+  "genes_tested": 12,
+  "alternative_targets": 4,
+  "grid": [
+    12,
+    12
+  ],
+  "pitch_um": 10.0,
+  "wavelengths_um": [
+    40.0,
+    90.0
+  ],
+  "nb_size": 30.0,
+  "generation": "Original Phase 2 simulate(), seed keys, site exposures 20*LogNormal(0,0.15), target Gamma-Poisson counts, proportion errors and patient-label draws. Original assay_fields output verified bitwise for the first cohort of each condition.",
+  "background": {
+    "genes": 188,
+    "pools": [
+      {
+        "genes": 80,
+        "rate_per_exposure": 0.5
+      },
+      {
+        "genes": 64,
+        "rate_per_exposure": 1.5
+      },
+      {
+        "genes": 32,
+        "rate_per_exposure": 4.0
+      },
+      {
+        "genes": 12,
+        "rate_per_exposure": 10.0
+      }
+    ],
+    "model": "Constant-rate background genes, independent conditional on the same site exposure. No group, spatial or mixture effects. Each tier's sum is sampled exactly as NB(size=30*n, mean=n*rate*exposure) on the eighth child of the original seed sequence. Measured library sums all 200 genes including targets. Background genes are excluded from BH."
+  },
+  "pipelines": {
+    "known_exposure_linear": "counts/exposure",
+    "measured_cp10k_linear": "CP10K",
+    "measured_log1p_cp10k": "log1p(CP10K)",
+    "measured_anscombe_vst": "2*sqrt(CP10K+3/8)",
+    "measured_log1p_raw_E_adj": "log1p(CP10K), raw"
+  },
+  "score": "CP10K=10000*counts/measured_library. First four use the v0.1.0 composition-adjusted HF-nugget p=2 estimator on the transformed values. Fifth uses the same projected band energy without subtraction (projected collar contrast on boundary endpoints).",
+  "inference": "Both serial sections averaged within patient. Same 1999 balanced patient label draws (+1), two-sided max across 40/90 um. BH within 12 genes per endpoint. Nominal p<=0.05: all 12 nulls or four targets. FDR=mean[V/max(R,1)]. AUROC uses -p. Localization includes all four targets: larger absolute standardized contrast at 40 um (half credit for ties); boundary requires a positive 40 um biological shift larger than the matched acquisition-edge shift. Composition SD 0/0.05 uses identical counts and error draws. SEs use 200 independent cohorts.",
+  "bias_definition": "Pure mean shift only. V=sitewise conditional variance of normalized gene given latent rates and exposure, integrating numerator AND random rest of library. Nodes independent conditionally. Band noise=diag(B) dot V; p=2 subtracts (trace(B)/trace(N))*diag(N) dot V. Report target case-minus-control noise bias in native squared units and divided by that cohort's mean raw band noise across both arms. Relative RMS uses all target sections/genes per cohort. Known exposure uses exact NB variance. Measured transforms use 16-node NB quadrature for the numerator and three nodes matching four moments for the independent rest. Numerical diagnostic only; never used in inference.",
+  "bias_quadrature_check": {
+    "sites_checked": 40,
+    "method": "Independent discrete NB PMF convolution, extreme means in each arm of every twentieth mean-shift cohort.",
+    "max_relative_variance_error": 3.303854168024145e-08
+  },
+  "library_summaries": [
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "metrics": {
+        "mean": 10203.909442708335,
+        "within_cohort_cv": 0.15262318997172572,
+        "p05": 7855.684499999999,
+        "median": 10089.2425,
+        "p95": 12944.69025,
+        "mean_background_fraction": 0.7612919490138068
+      },
+      "monte_carlo_se": {
+        "mean": 1.445445077039491,
+        "within_cohort_cv": 0.0001004522060929538,
+        "p05": 1.9070380223908001,
+        "median": 1.8502545577276548,
+        "p95": 3.9174296243193845,
+        "mean_background_fraction": 2.4328396056449787e-05
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "metrics": {
+        "mean": 10253.196425347222,
+        "within_cohort_cv": 0.15270014842014887,
+        "p05": 7893.358249999999,
+        "median": 10138.9275,
+        "p95": 13006.9735,
+        "mean_background_fraction": 0.7575382437907178
+      },
+      "monte_carlo_se": {
+        "mean": 1.4520369804089586,
+        "within_cohort_cv": 0.0001030533951134447,
+        "p05": 2.247423476696264,
+        "median": 1.8016163788756936,
+        "p95": 4.129504528634161,
+        "mean_background_fraction": 2.28374412009586e-05
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "metrics": {
+        "mean": 10205.627085069444,
+        "within_cohort_cv": 0.15245413523601362,
+        "p05": 7862.346499999999,
+        "median": 10089.1425,
+        "p95": 12943.4425,
+        "mean_background_fraction": 0.7609452019510746
+      },
+      "monte_carlo_se": {
+        "mean": 1.5359990754521213,
+        "within_cohort_cv": 0.0001080876355824201,
+        "p05": 2.4016135569936456,
+        "median": 1.8224947611783726,
+        "p95": 3.8252313581621866,
+        "mean_background_fraction": 2.1251497842157642e-05
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "metrics": {
+        "mean": 10205.180977430555,
+        "within_cohort_cv": 0.15254825369532932,
+        "p05": 7862.62,
+        "median": 10088.595,
+        "p95": 12939.684000000001,
+        "mean_background_fraction": 0.761308448786457
+      },
+      "monte_carlo_se": {
+        "mean": 1.5014126237027143,
+        "within_cohort_cv": 0.00010541497639687521,
+        "p05": 2.192240427154891,
+        "median": 1.8705949595015385,
+        "p95": 3.967233757726178,
+        "mean_background_fraction": 2.1465741917053047e-05
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "metrics": {
+        "mean": 10205.375473090278,
+        "within_cohort_cv": 0.15269060261412484,
+        "p05": 7859.481499999999,
+        "median": 10088.9775,
+        "p95": 12948.740249999999,
+        "mean_background_fraction": 0.7612999155270127
+      },
+      "monte_carlo_se": {
+        "mean": 1.38087103116414,
+        "within_cohort_cv": 9.975240637839262e-05,
+        "p05": 2.334395839059236,
+        "median": 1.8050678848994788,
+        "p95": 3.9065664938719196,
+        "mean_background_fraction": 2.3749273603324854e-05
+      }
+    }
+  ],
+  "results": [
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.04791666666666666,
+        "bh_call_rate": 0.004166666666666667,
+        "sentinel_fpr": 0.04
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.004318324575072882,
+        "bh_call_rate": 0.0012874756398361146,
+        "sentinel_fpr": 0.013891177924157585
+      }
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_cp10k_linear",
+      "metrics": {
+        "nominal_call_rate": 0.0475,
+        "bh_call_rate": 0.004999999999999999,
+        "sentinel_fpr": 0.055
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.00459521453796406,
+        "bh_call_rate": 0.0015222159051412121,
+        "sentinel_fpr": 0.016161092305986408
+      }
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.04625,
+        "bh_call_rate": 0.004166666666666667,
+        "sentinel_fpr": 0.045
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.004408695122782984,
+        "bh_call_rate": 0.0014165311788595348,
+        "sentinel_fpr": 0.014695399751940973
+      }
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.04666666666666667,
+        "bh_call_rate": 0.004999999999999999,
+        "sentinel_fpr": 0.05
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.004562060423743065,
+        "bh_call_rate": 0.0015222159051412121,
+        "sentinel_fpr": 0.015449707678033373
+      }
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.04833333333333333,
+        "bh_call_rate": 0.007499999999999999,
+        "sentinel_fpr": 0.05
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.005025062813677757,
+        "bh_call_rate": 0.0019760924506546595,
+        "sentinel_fpr": 0.015449707678033373
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.05125,
+        "bh_call_rate": 0.0025
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.007785096411134114,
+        "bh_call_rate": 0.0017633197334607413
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_cp10k_linear",
+      "metrics": {
+        "nominal_call_rate": 0.05125,
+        "bh_call_rate": 0.005
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.00798426137148836,
+        "bh_call_rate": 0.002481084217529175
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.05875,
+        "bh_call_rate": 0.00375
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.008495028844881982,
+        "bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.05625,
+        "bh_call_rate": 0.005
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.00839461346196949,
+        "bh_call_rate": 0.0030490133505874156
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.0975,
+        "bh_call_rate": 0.00875
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.010452993608382451,
+        "bh_call_rate": 0.0032569504341720132
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.04,
+        "bh_call_rate": 0.005
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.006497003561364415,
+        "bh_call_rate": 0.002481084217529175
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_cp10k_linear",
+      "metrics": {
+        "nominal_call_rate": 0.04375,
+        "bh_call_rate": 0.00375
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.006963089153009877,
+        "bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.04875,
+        "bh_call_rate": 0.00375
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.007663113206791382,
+        "bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.05,
+        "bh_call_rate": 0.005
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.007724853839016687,
+        "bh_call_rate": 0.002481084217529175
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.0425,
+        "bh_call_rate": 0.0025
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.0073305823224304395,
+        "bh_call_rate": 0.0017633197334607413
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "channel": "energy",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.0525,
+        "bh_call_rate": 0.00375
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.007843875439446226,
+        "bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "channel": "energy",
+      "method": "measured_cp10k_linear",
+      "metrics": {
+        "nominal_call_rate": 0.04625,
+        "bh_call_rate": 0.00375
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.007323616887959667,
+        "bh_call_rate": 0.002154156319127324
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "channel": "energy",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.045,
+        "bh_call_rate": 0.005
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.007468526927872846,
+        "bh_call_rate": 0.002481084217529175
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "channel": "energy",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.0475,
+        "bh_call_rate": 0.005
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.00800243367505274,
+        "bh_call_rate": 0.002481084217529175
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "channel": "energy",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.0375,
+        "bh_call_rate": 0.0025
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.007033212665774442,
+        "bh_call_rate": 0.0017633197334607413
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.595,
+        "bh_call_rate": 0.29625,
+        "tpr": 0.29625,
+        "fdr": 0.032499999999999994,
+        "auroc": 0.885390625,
+        "auprc": 0.8517211399711399,
+        "fine_localization": 0.92375
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.016957677142531984,
+        "bh_call_rate": 0.0202122453430846,
+        "tpr": 0.0202122453430846,
+        "fdr": 0.010021438493586486,
+        "auroc": 0.007569458826315678,
+        "auprc": 0.009263077943036284,
+        "fine_localization": 0.009738654654127633
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_cp10k_linear",
+      "metrics": {
+        "nominal_call_rate": 0.58625,
+        "bh_call_rate": 0.27,
+        "tpr": 0.27,
+        "fdr": 0.03583333333333333,
+        "auroc": 0.8834375,
+        "auprc": 0.8446022727272726,
+        "fine_localization": 0.925
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.017327533134367773,
+        "bh_call_rate": 0.018701570621704286,
+        "tpr": 0.018701570621704286,
+        "fdr": 0.010359095513355869,
+        "auroc": 0.007387829793079124,
+        "auprc": 0.009405460839003153,
+        "fine_localization": 0.009706755664362741
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.58875,
+        "bh_call_rate": 0.28875,
+        "tpr": 0.28875,
+        "fdr": 0.04041666666666666,
+        "auroc": 0.88296875,
+        "auprc": 0.8503309884559884,
+        "fine_localization": 0.9325
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.01689621549312004,
+        "bh_call_rate": 0.018846902028726156,
+        "tpr": 0.018846902028726156,
+        "fdr": 0.009283696001384335,
+        "auroc": 0.00787116011461698,
+        "auprc": 0.009582958827742787,
+        "fine_localization": 0.00915904967530878
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.60125,
+        "bh_call_rate": 0.2825,
+        "tpr": 0.2825,
+        "fdr": 0.0345,
+        "auroc": 0.883984375,
+        "auprc": 0.8471267135642135,
+        "fine_localization": 0.92875
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.017191054337830216,
+        "bh_call_rate": 0.018697371701464183,
+        "tpr": 0.018697371701464183,
+        "fdr": 0.009384692086645092,
+        "auroc": 0.007475814802059728,
+        "auprc": 0.009383250267666076,
+        "fine_localization": 0.009605520162278548
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.87,
+        "bh_call_rate": 0.6925,
+        "tpr": 0.6925,
+        "fdr": 0.03275,
+        "auroc": 0.971328125,
+        "auprc": 0.9584305555555556,
+        "fine_localization": 0.98625
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.011479717749055941,
+        "bh_call_rate": 0.018477713045639194,
+        "tpr": 0.018477713045639194,
+        "fdr": 0.006624002405849262,
+        "auroc": 0.003279730706833046,
+        "auprc": 0.004547629189925048,
+        "fine_localization": 0.004040273076496602
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "biological",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.72625,
+        "bh_call_rate": 0.45625,
+        "tpr": 0.45625,
+        "fdr": 0.03158333333333333,
+        "auroc": 0.9340625,
+        "auprc": 0.9145567730880231,
+        "boundary_localization": 0.99875
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.015711506761721426,
+        "bh_call_rate": 0.02151877029187244,
+        "tpr": 0.02151877029187244,
+        "fdr": 0.007923240680496334,
+        "auroc": 0.005997735648940595,
+        "auprc": 0.007542974743011578,
+        "boundary_localization": 0.00125
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "acquisition",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.04375,
+        "bh_call_rate": 0.005,
+        "tpr": 0.005,
+        "fdr": 0.025,
+        "auroc": 0.51515625,
+        "auprc": 0.46907756132756134
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.007185075787377037,
+        "bh_call_rate": 0.002481084217529175,
+        "tpr": 0.002481084217529175,
+        "fdr": 0.011067404265948254,
+        "auroc": 0.01243895564668063,
+        "auprc": 0.010797799991456337
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "biological",
+      "method": "measured_cp10k_linear",
+      "metrics": {
+        "nominal_call_rate": 0.71875,
+        "bh_call_rate": 0.43375,
+        "tpr": 0.43375,
+        "fdr": 0.033666666666666664,
+        "auroc": 0.92875,
+        "auprc": 0.9064287968975467,
+        "boundary_localization": 0.9975
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.015135225892403136,
+        "bh_call_rate": 0.02159453186648563,
+        "tpr": 0.02159453186648563,
+        "fdr": 0.008384233162160762,
+        "auroc": 0.006273159039945683,
+        "auprc": 0.00794014811521993,
+        "boundary_localization": 0.0017633197334607413
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "acquisition",
+      "method": "measured_cp10k_linear",
+      "metrics": {
+        "nominal_call_rate": 0.0525,
+        "bh_call_rate": 0.0075,
+        "tpr": 0.0075,
+        "fdr": 0.02,
+        "auroc": 0.51515625,
+        "auprc": 0.4692679022366522
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.008041584758437586,
+        "bh_call_rate": 0.0030231518711736766,
+        "tpr": 0.0030231518711736766,
+        "fdr": 0.0099243368701167,
+        "auroc": 0.012848428872419994,
+        "auprc": 0.0105861152187625
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "biological",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.74375,
+        "bh_call_rate": 0.48375,
+        "tpr": 0.48375,
+        "fdr": 0.042249999999999996,
+        "auroc": 0.933671875,
+        "auprc": 0.9126502074314574,
+        "boundary_localization": 1.0
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.015595134774769216,
+        "bh_call_rate": 0.022281709097407846,
+        "tpr": 0.022281709097407846,
+        "fdr": 0.01021603433928452,
+        "auroc": 0.006393125555126769,
+        "auprc": 0.00815808389253642,
+        "boundary_localization": 0.0
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "acquisition",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.05875,
+        "bh_call_rate": 0.0025,
+        "tpr": 0.0025,
+        "fdr": 0.025,
+        "auroc": 0.5140625,
+        "auprc": 0.4708345508658009
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.008308117208958294,
+        "bh_call_rate": 0.0017633197334607413,
+        "tpr": 0.0017633197334607413,
+        "fdr": 0.011067404265948254,
+        "auroc": 0.014475204469746006,
+        "auprc": 0.01210485537637864
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "biological",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.755,
+        "bh_call_rate": 0.48875,
+        "tpr": 0.48875,
+        "fdr": 0.03775,
+        "auroc": 0.93609375,
+        "auprc": 0.917339871933622,
+        "boundary_localization": 0.99875
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.014928640983292489,
+        "bh_call_rate": 0.0213620310211069,
+        "tpr": 0.0213620310211069,
+        "fdr": 0.0094565312925566,
+        "auroc": 0.006094152640994992,
+        "auprc": 0.007611648712675471,
+        "boundary_localization": 0.00125
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "acquisition",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.05625,
+        "bh_call_rate": 0.00375,
+        "tpr": 0.00375,
+        "fdr": 0.025,
+        "auroc": 0.518125,
+        "auprc": 0.47114163961038963
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.008579640941989784,
+        "bh_call_rate": 0.002154156319127324,
+        "tpr": 0.002154156319127324,
+        "fdr": 0.011067404265948254,
+        "auroc": 0.013742360257694501,
+        "auprc": 0.011203195748278922
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "biological",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.7425,
+        "bh_call_rate": 0.485,
+        "tpr": 0.485,
+        "fdr": 0.040999999999999995,
+        "auroc": 0.93390625,
+        "auprc": 0.9126488997113996,
+        "boundary_localization": 1.0
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.01574270988657494,
+        "bh_call_rate": 0.02218016679366895,
+        "tpr": 0.02218016679366895,
+        "fdr": 0.010164641311838061,
+        "auroc": 0.006284950564957316,
+        "auprc": 0.008035857302082255,
+        "boundary_localization": 0.0
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "acquisition",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.0625,
+        "bh_call_rate": 0.0025,
+        "tpr": 0.0025,
+        "fdr": 0.025,
+        "auroc": 0.519765625,
+        "auprc": 0.47630073051948046
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.008636649150145765,
+        "bh_call_rate": 0.0017633197334607413,
+        "tpr": 0.0017633197334607413,
+        "fdr": 0.011067404265948254,
+        "auroc": 0.014282580227006472,
+        "auprc": 0.011772225876757126
+      }
+    }
+  ],
+  "heteroscedasticity": [
+    {
+      "wavelength_um": 40.0,
+      "method": "known_exposure_linear",
+      "metrics": {
+        "case_minus_control_bias": 0.00044883466434290334,
+        "raw_band_noise": 2.697429523872078,
+        "relative_case_minus_control_bias": 0.00016620895958047882,
+        "relative_rms_bias": 0.008918682542559217
+      },
+      "monte_carlo_se": {
+        "case_minus_control_bias": 0.0003479192231265628,
+        "raw_band_noise": 0.0008750803582824704,
+        "relative_case_minus_control_bias": 0.0001289327010781233,
+        "relative_rms_bias": 4.699107451970166e-05
+      }
+    },
+    {
+      "wavelength_um": 40.0,
+      "method": "measured_cp10k_linear",
+      "metrics": {
+        "case_minus_control_bias": 0.036905092104332675,
+        "raw_band_noise": 1015.7280965489155,
+        "relative_case_minus_control_bias": 3.6355057185049495e-05,
+        "relative_rms_bias": 0.008421972006361977
+      },
+      "monte_carlo_se": {
+        "case_minus_control_bias": 0.11843036833639986,
+        "raw_band_noise": 0.2941559189217279,
+        "relative_case_minus_control_bias": 0.00011654279093453528,
+        "relative_rms_bias": 4.423853045266878e-05
+      }
+    },
+    {
+      "wavelength_um": 40.0,
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "case_minus_control_bias": 1.7777076542651757e-06,
+        "raw_band_noise": 0.023237016052913423,
+        "relative_case_minus_control_bias": 7.648865314892171e-05,
+        "relative_rms_bias": 0.0010425360901205856
+      },
+      "monte_carlo_se": {
+        "case_minus_control_bias": 4.239985781560059e-07,
+        "raw_band_noise": 7.861646386850846e-07,
+        "relative_case_minus_control_bias": 1.8245373661513422e-05,
+        "relative_rms_bias": 5.748854597950654e-06
+      }
+    },
+    {
+      "wavelength_um": 40.0,
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "case_minus_control_bias": -0.00022009447868978022,
+        "raw_band_noise": 4.788768904119689,
+        "relative_case_minus_control_bias": -4.595183391951388e-05,
+        "relative_rms_bias": 0.003906061446567065
+      },
+      "monte_carlo_se": {
+        "case_minus_control_bias": 0.00025998919521937183,
+        "raw_band_noise": 0.0006267405424720002,
+        "relative_case_minus_control_bias": 5.427949719668452e-05,
+        "relative_rms_bias": 2.0549288743591458e-05
+      }
+    },
+    {
+      "wavelength_um": 40.0,
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "case_minus_control_bias": -0.000435949072559429,
+        "raw_band_noise": 0.023237016052913423,
+        "relative_case_minus_control_bias": -0.01876096514431246,
+        "relative_rms_bias": 1.000052737942333
+      },
+      "monte_carlo_se": {
+        "case_minus_control_bias": 1.6483802579266733e-06,
+        "raw_band_noise": 7.861646386850846e-07,
+        "relative_case_minus_control_bias": 7.092410939202701e-05,
+        "relative_rms_bias": 3.4766812931567693e-07
+      }
+    },
+    {
+      "wavelength_um": 90.0,
+      "method": "known_exposure_linear",
+      "metrics": {
+        "case_minus_control_bias": 0.00013094401723069872,
+        "raw_band_noise": 0.39904518615898593,
+        "relative_case_minus_control_bias": 0.0003273614258992677,
+        "relative_rms_bias": 0.0161145975045541
+      },
+      "monte_carlo_se": {
+        "case_minus_control_bias": 9.283742238182405e-05,
+        "raw_band_noise": 0.00013183484808619174,
+        "relative_case_minus_control_bias": 0.00023256598516706257,
+        "relative_rms_bias": 8.656004536198923e-05
+      }
+    },
+    {
+      "wavelength_um": 90.0,
+      "method": "measured_cp10k_linear",
+      "metrics": {
+        "case_minus_control_bias": 0.015500179144073374,
+        "raw_band_noise": 150.18819092720383,
+        "relative_case_minus_control_bias": 0.00010298503613061523,
+        "relative_rms_bias": 0.015227147326615427
+      },
+      "monte_carlo_se": {
+        "case_minus_control_bias": 0.031659878229171615,
+        "raw_band_noise": 0.04424290044111985,
+        "relative_case_minus_control_bias": 0.00021071206870147007,
+        "relative_rms_bias": 8.187603488265448e-05
+      }
+    },
+    {
+      "wavelength_um": 90.0,
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "case_minus_control_bias": 5.023205322468528e-07,
+        "raw_band_noise": 0.003431106218832095,
+        "relative_case_minus_control_bias": 0.0001463900555538436,
+        "relative_rms_bias": 0.001948411689805256
+      },
+      "monte_carlo_se": {
+        "case_minus_control_bias": 1.1867056314527807e-07,
+        "raw_band_noise": 1.2041418060973275e-07,
+        "relative_case_minus_control_bias": 3.458515590764594e-05,
+        "relative_rms_bias": 1.105469033903586e-05
+      }
+    },
+    {
+      "wavelength_um": 90.0,
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "case_minus_control_bias": -4.018295444310191e-05,
+        "raw_band_noise": 0.70761052517758,
+        "relative_case_minus_control_bias": -5.6785462208876065e-05,
+        "relative_rms_bias": 0.007071100207192974
+      },
+      "monte_carlo_se": {
+        "case_minus_control_bias": 6.979315091513945e-05,
+        "raw_band_noise": 9.428325401348228e-05,
+        "relative_case_minus_control_bias": 9.861015037059454e-05,
+        "relative_rms_bias": 3.8072653630755814e-05
+      }
+    },
+    {
+      "wavelength_um": 90.0,
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "case_minus_control_bias": -6.414004790754747e-05,
+        "raw_band_noise": 0.003431106218832095,
+        "relative_case_minus_control_bias": -0.01869368890633127,
+        "relative_rms_bias": 1.0000528814526728
+      },
+      "monte_carlo_se": {
+        "case_minus_control_bias": 2.5424577143989047e-07,
+        "raw_band_noise": 1.2041418060973275e-07,
+        "relative_case_minus_control_bias": 7.409445754265041e-05,
+        "relative_rms_bias": 3.632684266665649e-07
+      }
+    }
+  ],
+  "paired_reference": "measured_cp10k_linear",
+  "paired_endpoint_differences": [
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.00041666666666666653,
+        "bh_call_rate": -0.0008333333333333333,
+        "sentinel_fpr": -0.015
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.0023993924296095144,
+        "bh_call_rate": 0.0011799909149921395,
+        "sentinel_fpr": 0.008616625276509296
+      }
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": -0.00125,
+        "bh_call_rate": -0.0008333333333333333,
+        "sentinel_fpr": -0.01
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.0032072849012434604,
+        "bh_call_rate": 0.0005877732444869138,
+        "sentinel_fpr": 0.01
+      }
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": -0.0008333333333333333,
+        "bh_call_rate": 0.0,
+        "sentinel_fpr": -0.005
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.0024349435942319095,
+        "bh_call_rate": 0.0,
+        "sentinel_fpr": 0.005000000000000002
+      }
+    },
+    {
+      "scenario": "strict_null",
+      "effect": 0.0,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.0008333333333333337,
+        "bh_call_rate": 0.0025,
+        "sentinel_fpr": -0.005
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.004906652351410187,
+        "bh_call_rate": 0.0020386754658212208,
+        "sentinel_fpr": 0.01941027547382698
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.0,
+        "bh_call_rate": -0.0025
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.004340993101299245,
+        "bh_call_rate": 0.0017633197334607413
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.0075,
+        "bh_call_rate": -0.00125
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.007287612536517845,
+        "bh_call_rate": 0.0012500000000000002
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.005,
+        "bh_call_rate": 0.0
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.005,
+        "bh_call_rate": 0.0017722030125208398
+      }
+    },
+    {
+      "scenario": "pure_mean_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.04625,
+        "bh_call_rate": 0.00375
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.011765813159169341,
+        "bh_call_rate": 0.0037499999999999994
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": -0.00375,
+        "bh_call_rate": 0.00125
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.004846092297177573,
+        "bh_call_rate": 0.0012500000000000002
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.005,
+        "bh_call_rate": 0.0
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.005592978368917215,
+        "bh_call_rate": 0.0
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.00625,
+        "bh_call_rate": 0.00125
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.004496474051350942,
+        "bh_call_rate": 0.0012500000000000005
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": -0.00125,
+        "bh_call_rate": -0.00125
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.008948747841999935,
+        "bh_call_rate": 0.002800697597952317
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "channel": "energy",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.00625,
+        "bh_call_rate": 0.0
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.005993479497121189,
+        "bh_call_rate": 0.0
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "channel": "energy",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": -0.00125,
+        "bh_call_rate": 0.00125
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.0057419104116904675,
+        "bh_call_rate": 0.0021686870492507535
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "channel": "energy",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.00125,
+        "bh_call_rate": 0.00125
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.004517379893868528,
+        "bh_call_rate": 0.0012500000000000005
+      }
+    },
+    {
+      "scenario": "pure_composition_shift",
+      "effect": 1.25,
+      "proportion_noise_sd": 0.05,
+      "channel": "energy",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": -0.00875,
+        "bh_call_rate": -0.00125
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.008749999999999997,
+        "bh_call_rate": 0.0028006975979523166
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.00875,
+        "bh_call_rate": 0.02625,
+        "tpr": 0.02625,
+        "fdr": -0.0033333333333333327,
+        "auroc": 0.001953125,
+        "auprc": 0.007118867243867244,
+        "fine_localization": -0.00125
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.008568651964131351,
+        "bh_call_rate": 0.010981582914889041,
+        "tpr": 0.010981582914889041,
+        "fdr": 0.006019695943468792,
+        "auroc": 0.0023985621146608454,
+        "auprc": 0.0033989535551031684,
+        "fine_localization": 0.006009179535799153
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.0025,
+        "bh_call_rate": 0.01875,
+        "tpr": 0.01875,
+        "fdr": 0.004583333333333333,
+        "auroc": -0.00046875,
+        "auprc": 0.005728715728715731,
+        "fine_localization": 0.0075
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.010178988606203768,
+        "bh_call_rate": 0.012011497318785697,
+        "tpr": 0.012011497318785697,
+        "fdr": 0.008982221956655006,
+        "auroc": 0.003706679610630899,
+        "auprc": 0.004932759461366752,
+        "fine_localization": 0.006116026397463664
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.015,
+        "bh_call_rate": 0.0125,
+        "tpr": 0.0125,
+        "fdr": -0.001333333333333333,
+        "auroc": 0.000546875,
+        "auprc": 0.0025244408369408376,
+        "fine_localization": 0.00375
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.006545165848158434,
+        "bh_call_rate": 0.008992948102701886,
+        "tpr": 0.008992948102701886,
+        "fdr": 0.00714017737081198,
+        "auroc": 0.0023243742129238575,
+        "auprc": 0.003230449789971965,
+        "fine_localization": 0.004147674471024448
+      }
+    },
+    {
+      "scenario": "micro_scale_aggregation",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "energy",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.28375,
+        "bh_call_rate": 0.4225,
+        "tpr": 0.4225,
+        "fdr": -0.003083333333333333,
+        "auroc": 0.087890625,
+        "auprc": 0.11382828282828283,
+        "fine_localization": 0.06125
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.019548732753334845,
+        "bh_call_rate": 0.024961654008784577,
+        "tpr": 0.024961654008784577,
+        "fdr": 0.010587882666157438,
+        "auroc": 0.007721229978561125,
+        "auprc": 0.010116252059258573,
+        "fine_localization": 0.009625118285509547
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "biological",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": 0.0075,
+        "bh_call_rate": 0.0225,
+        "tpr": 0.0225,
+        "fdr": -0.0020833333333333333,
+        "auroc": 0.0053125,
+        "auprc": 0.00812797619047619,
+        "boundary_localization": 0.00125
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.008295348942048896,
+        "bh_call_rate": 0.010951870494882754,
+        "tpr": 0.010951870494882754,
+        "fdr": 0.003299530235754945,
+        "auroc": 0.002128949920458228,
+        "auprc": 0.002904142071048726,
+        "boundary_localization": 0.0012500000000000002
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "acquisition",
+      "method": "known_exposure_linear",
+      "metrics": {
+        "nominal_call_rate": -0.00875,
+        "bh_call_rate": -0.0025,
+        "tpr": -0.0025,
+        "fdr": 0.005,
+        "auroc": 0.0,
+        "auprc": -0.00019034090909090834
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.005129448675890319,
+        "bh_call_rate": 0.0017633197334607413,
+        "tpr": 0.0017633197334607413,
+        "fdr": 0.008674748197003012,
+        "auroc": 0.0053944954379580995,
+        "auprc": 0.0042047066564563805
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "biological",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.025,
+        "bh_call_rate": 0.05,
+        "tpr": 0.05,
+        "fdr": 0.008583333333333333,
+        "auroc": 0.004921875,
+        "auprc": 0.006221410533910537,
+        "boundary_localization": 0.0025
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.011208395991555507,
+        "bh_call_rate": 0.016530009256807775,
+        "tpr": 0.016530009256807775,
+        "fdr": 0.011112702112501982,
+        "auroc": 0.0034364603769955174,
+        "auprc": 0.005098120635014584,
+        "boundary_localization": 0.0017633197334607413
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "acquisition",
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "nominal_call_rate": 0.00625,
+        "bh_call_rate": -0.005,
+        "tpr": -0.005,
+        "fdr": 0.005,
+        "auroc": -0.00109375,
+        "auprc": 0.001566648629148626
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.0067337884608276695,
+        "bh_call_rate": 0.002481084217529175,
+        "tpr": 0.002481084217529175,
+        "fdr": 0.01325721572745277,
+        "auroc": 0.010257073478159809,
+        "auprc": 0.00916845282873411
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "biological",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.03625,
+        "bh_call_rate": 0.055,
+        "tpr": 0.055,
+        "fdr": 0.004083333333333332,
+        "auroc": 0.00734375,
+        "auprc": 0.010911075036075038,
+        "boundary_localization": 0.00125
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.008753588639543883,
+        "bh_call_rate": 0.013745716555279702,
+        "tpr": 0.013745716555279702,
+        "fdr": 0.010452825015736349,
+        "auroc": 0.0020689509573105598,
+        "auprc": 0.003454249610997922,
+        "boundary_localization": 0.0012500000000000002
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "acquisition",
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "nominal_call_rate": 0.00375,
+        "bh_call_rate": -0.00375,
+        "tpr": -0.00375,
+        "fdr": 0.005,
+        "auroc": 0.00296875,
+        "auprc": 0.0018737373737373708
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.005159972293564351,
+        "bh_call_rate": 0.002154156319127324,
+        "tpr": 0.002154156319127324,
+        "fdr": 0.011202790391809268,
+        "auroc": 0.005936291119331563,
+        "auprc": 0.005141252287810179
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "biological",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.02375,
+        "bh_call_rate": 0.05125,
+        "tpr": 0.05125,
+        "fdr": 0.007333333333333334,
+        "auroc": 0.00515625,
+        "auprc": 0.006220102813852817,
+        "boundary_localization": 0.0025
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.011151861169225898,
+        "bh_call_rate": 0.016367472568831674,
+        "tpr": 0.016367472568831674,
+        "fdr": 0.011046346705784164,
+        "auroc": 0.0034374107743102545,
+        "auprc": 0.0049825655892940576,
+        "boundary_localization": 0.0017633197334607413
+      }
+    },
+    {
+      "scenario": "macro_to_boundary_redistribution",
+      "effect": 0.5,
+      "proportion_noise_sd": 0.0,
+      "channel": "acquisition",
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "nominal_call_rate": 0.01,
+        "bh_call_rate": -0.005,
+        "tpr": -0.005,
+        "fdr": 0.005,
+        "auroc": 0.004609375,
+        "auprc": 0.0070328282828282795
+      },
+      "monte_carlo_se": {
+        "nominal_call_rate": 0.006827008144202336,
+        "bh_call_rate": 0.0030490133505874156,
+        "tpr": 0.0030490133505874156,
+        "fdr": 0.01325721572745277,
+        "auroc": 0.010356043328937263,
+        "auprc": 0.008887359901197581
+      }
+    }
+  ],
+  "paired_bias_differences": [
+    {
+      "wavelength_um": 40.0,
+      "method": "known_exposure_linear",
+      "metrics": {
+        "relative_case_minus_control_bias": 0.00012985390239542933,
+        "relative_rms_bias": 0.0004967105361972384
+      },
+      "monte_carlo_se": {
+        "relative_case_minus_control_bias": 2.189898742553861e-05,
+        "relative_rms_bias": 8.410920537659109e-06
+      }
+    },
+    {
+      "wavelength_um": 40.0,
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "relative_case_minus_control_bias": 4.013359596387222e-05,
+        "relative_rms_bias": -0.007379435916241393
+      },
+      "monte_carlo_se": {
+        "relative_case_minus_control_bias": 0.00012747467248975532,
+        "relative_rms_bias": 4.172491359611345e-05
+      }
+    },
+    {
+      "wavelength_um": 40.0,
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "relative_case_minus_control_bias": -8.230689110456334e-05,
+        "relative_rms_bias": -0.004515910559794913
+      },
+      "monte_carlo_se": {
+        "relative_case_minus_control_bias": 6.339997235979219e-05,
+        "relative_rms_bias": 2.4105997165673574e-05
+      }
+    },
+    {
+      "wavelength_um": 40.0,
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "relative_case_minus_control_bias": -0.01879732020149751,
+        "relative_rms_bias": 0.9916307659359711
+      },
+      "monte_carlo_se": {
+        "relative_case_minus_control_bias": 0.00013387616002593568,
+        "relative_rms_bias": 4.419955006840247e-05
+      }
+    },
+    {
+      "wavelength_um": 90.0,
+      "method": "known_exposure_linear",
+      "metrics": {
+        "relative_case_minus_control_bias": 0.00022437638976865237,
+        "relative_rms_bias": 0.0008874501779386767
+      },
+      "monte_carlo_se": {
+        "relative_case_minus_control_bias": 3.9255353585795154e-05,
+        "relative_rms_bias": 1.531958813612717e-05
+      }
+    },
+    {
+      "wavelength_um": 90.0,
+      "method": "measured_log1p_cp10k",
+      "metrics": {
+        "relative_case_minus_control_bias": 4.3405019423228334e-05,
+        "relative_rms_bias": -0.013278735636810169
+      },
+      "monte_carlo_se": {
+        "relative_case_minus_control_bias": 0.00023032418587910083,
+        "relative_rms_bias": 7.774580979263377e-05
+      }
+    },
+    {
+      "wavelength_um": 90.0,
+      "method": "measured_anscombe_vst",
+      "metrics": {
+        "relative_case_minus_control_bias": -0.00015977049833949133,
+        "relative_rms_bias": -0.00815604711942245
+      },
+      "monte_carlo_se": {
+        "relative_case_minus_control_bias": 0.0001144746531946926,
+        "relative_rms_bias": 4.459537415642759e-05
+      }
+    },
+    {
+      "wavelength_um": 90.0,
+      "method": "measured_log1p_raw_E_adj",
+      "metrics": {
+        "relative_case_minus_control_bias": -0.018796673942461883,
+        "relative_rms_bias": 0.9848257341260571
+      },
+      "monte_carlo_se": {
+        "relative_case_minus_control_bias": 0.0002275353922897368,
+        "relative_rms_bias": 8.1840255084944e-05
+      }
+    }
+  ]
+}

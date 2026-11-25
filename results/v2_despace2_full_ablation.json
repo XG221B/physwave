@@ -1,0 +1,54 @@
+{
+  "r_version": "R version 4.6.2 (2026-10-29 ucrt)",
+  "despace_version": "2.4.1",
+  "n_cohorts_per_scenario": 100,
+  "design": "10v10 patients, 2 serial sections/patient, 4 spatial quadrant domains, DESpace::dsp_test(test='QLF')",
+  "total_wall_seconds": 351.41,
+  "scenarios": {
+    "strict_null": {
+      "n_cohorts_ok": 100,
+      "nominal_call_rate_p05": 0.05083333333333333,
+      "nominal_mc_se": 0.006142595663193327,
+      "bh_tpr_fdr05": 0.0016666666666666666,
+      "bh_tpr_mc_se": 0.0011725441178024143,
+      "actual_bh_fdr": null,
+      "mean_wall_seconds": 0.5582
+    },
+    "pure_mean_shift_1.25": {
+      "n_cohorts_ok": 100,
+      "nominal_call_rate_p05": 0.0425,
+      "nominal_mc_se": 0.010692558537637665,
+      "bh_tpr_fdr05": 0.0075,
+      "bh_tpr_mc_se": 0.004286165199944132,
+      "actual_bh_fdr": 0.04,
+      "mean_wall_seconds": 0.5456
+    },
+    "pure_composition_shift_1.25": {
+      "n_cohorts_ok": 100,
+      "nominal_call_rate_p05": 0.0525,
+      "nominal_mc_se": 0.010833333333333335,
+      "bh_tpr_fdr05": 0.005,
+      "bh_tpr_mc_se": 0.003517632353407242,
+      "actual_bh_fdr": 0.065,
+      "mean_wall_seconds": 0.7927
+    },
+    "micro_scale_aggregation_0.5": {
+      "n_cohorts_ok": 100,
+      "nominal_call_rate_p05": 0.0675,
+      "nominal_mc_se": 0.012740117976714583,
+      "bh_tpr_fdr05": 0.005,
+      "bh_tpr_mc_se": 0.003517632353407242,
+      "actual_bh_fdr": 0.01,
+      "mean_wall_seconds": 0.6778
+    },
+    "macro_to_boundary_0.5": {
+      "n_cohorts_ok": 100,
+      "nominal_call_rate_p05": 0.04,
+      "nominal_mc_se": 0.00987293003493631,
+      "bh_tpr_fdr05": 0.005,
+      "bh_tpr_mc_se": 0.0035176323534072415,
+      "actual_bh_fdr": 0.025,
+      "mean_wall_seconds": 0.5603
+    }
+  }
+}

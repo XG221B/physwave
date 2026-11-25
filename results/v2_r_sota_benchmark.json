@@ -1,0 +1,149 @@
+{
+  "r_version": "R version 4.6.2 (2026-10-29 ucrt)",
+  "bioconductor_version": "3.23",
+  "packages": {
+    "edgeR": "4.10.7",
+    "limma": "3.68.5",
+    "DESeq2": "1.52.0",
+    "DESpace": "2.4.1",
+    "nnSVG": "1.16.1",
+    "SpatialExperiment": "1.22.0"
+  },
+  "ad_gse220442": {
+    "edgeR_QLF": {
+      "version": "4.10.7",
+      "n_genes": 2512,
+      "n_fdr05": 0,
+      "n_p05": 149,
+      "wall_seconds": 0.56,
+      "vs_physwave": {
+        "n_common": 2512,
+        "spearman_rho": -0.014608556200033119,
+        "spearman_p": 0.4642580735323135
+      }
+    },
+    "DESeq2": {
+      "version": "1.52.0",
+      "n_genes": 2512,
+      "n_fdr05": 16,
+      "n_p05": 306,
+      "wall_seconds": 1.8,
+      "vs_physwave": {
+        "n_common": 2510,
+        "spearman_rho": -0.005065700414563133,
+        "spearman_p": 0.7997533762082563
+      }
+    },
+    "DESpace2_dsp_test": {
+      "version": "2.4.1",
+      "n_tested_genes": 2512,
+      "n_fdr05": 0,
+      "n_p05": 3,
+      "wall_seconds": 21.78,
+      "vs_physwave": {
+        "n_common": 2512,
+        "spearman_rho": -0.008893888666014229,
+        "spearman_p": 0.6559242368676829
+      }
+    },
+    "nnSVG_single_section": {
+      "version": "1.16.1",
+      "wall_seconds": 113.08,
+      "n_genes": 50,
+      "n_spots": 4225,
+      "seconds_per_gene": 2.2616,
+      "extrapolated_1000_genes_seconds": 2261.6,
+      "n_fdr05_svg": 50,
+      "median_lengthscale_l": {}
+    }
+  },
+  "stereoseq_stds0000056": {
+    "n_samples": 6,
+    "edgeR_QLF": {
+      "version": "4.10.7",
+      "n_fdr05": 1215,
+      "n_p05": 1303,
+      "wall_seconds": 0.72,
+      "n_genes": 2000
+    },
+    "DESeq2": {
+      "version": "1.52.0",
+      "n_fdr05": 1374,
+      "n_p05": 1420,
+      "wall_seconds": 1.53,
+      "n_genes": 2000
+    }
+  },
+  "sim_despace2_10v10_nb": {
+    "strict_null": {
+      "n_cohorts_ok": 25,
+      "nominal_call_rate_p05": 0.06333333333333332,
+      "bh_tpr_fdr05": 0.003333333333333333,
+      "actual_bh_fdr": null,
+      "mean_wall_seconds": 0.6012
+    },
+    "pure_mean_shift_1.25": {
+      "n_cohorts_ok": 25,
+      "nominal_call_rate_p05": 0.01,
+      "bh_tpr_fdr05": 0.01,
+      "actual_bh_fdr": 0.0,
+      "mean_wall_seconds": 0.5516000000000001
+    },
+    "micro_scale_aggregation_0.5": {
+      "n_cohorts_ok": 25,
+      "nominal_call_rate_p05": 0.05,
+      "bh_tpr_fdr05": 0.0,
+      "actual_bh_fdr": 0.04,
+      "mean_wall_seconds": 0.522
+    },
+    "macro_to_boundary_0.5": {
+      "n_cohorts_ok": 25,
+      "nominal_call_rate_p05": 0.02,
+      "bh_tpr_fdr05": 0.01,
+      "actual_bh_fdr": 0.02,
+      "mean_wall_seconds": 0.5372
+    }
+  },
+  "export_meta": {
+    "ad": {
+      "n_genes": 2512,
+      "n_spots": 25293,
+      "n_samples": 6
+    },
+    "stereoseq": {
+      "n_genes": 2000,
+      "n_samples": 6
+    },
+    "sim": {
+      "n_cohorts_per_scenario": 25,
+      "scenarios": [
+        "strict_null",
+        "pure_mean_shift_1.25",
+        "micro_scale_aggregation_0.5",
+        "macro_to_boundary_0.5"
+      ]
+    },
+    "xenium_full44": {
+      "n_genes": 5001,
+      "n_samples": 44
+    }
+  },
+  "total_wall_seconds": 234.16,
+  "xenium_gse348499_full44": {
+    "n_samples": 44,
+    "edgeR_QLF": {
+      "version": "4.10.7",
+      "n_fdr05": 7,
+      "n_p05": 430,
+      "wall_seconds": 4.11,
+      "n_genes": 5001
+    },
+    "DESeq2": {
+      "version": "1.52.0",
+      "n_fdr05": 13,
+      "n_p05": 410,
+      "wall_seconds": 5.4,
+      "n_genes": 5001
+    }
+  }
+}
