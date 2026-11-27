@@ -1,0 +1,868 @@
+{
+  "accession": "GSE307534",
+  "citation": "Peng F et al. Multimodal spatial-omics reveal co-evolution of alveolar progenitors and proinflammatory niches in progression of lung precursor lesions. Cancer Cell (2026). doi:10.1016/j.ccell.2025.10.004",
+  "pmid": "41202811",
+  "n_sections": 45,
+  "n_paired_patients": 20,
+  "n_preinvasive_sections": 25,
+  "n_luad_sections": 20,
+  "total_downloaded_bytes": 157689887,
+  "wall_seconds": 25.0,
+  "sections": [
+    {
+      "gsm": "GSM9226169",
+      "title": "Lung tissue with LUAD of patient 1 [ST]",
+      "patient_id": "P1",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226169/suppl/GSM9226169_P1_LUAD.tar.gz",
+      "filename": "GSM9226169_P1_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226168",
+      "title": "Lung tissue with AAH of patient 1 [ST]",
+      "patient_id": "P1",
+      "stage": "AAH",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226168/suppl/GSM9226168_P1_AAH.tar.gz",
+      "filename": "GSM9226168_P1_AAH.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226171",
+      "title": "Lung tissue with LUAD of patient 2 [ST]",
+      "patient_id": "P2",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226171/suppl/GSM9226171_P2_LUAD.tar.gz",
+      "filename": "GSM9226171_P2_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226170",
+      "title": "Lung tissue with AAH of patient 2 [ST]",
+      "patient_id": "P2",
+      "stage": "AAH",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226170/suppl/GSM9226170_P2_AAH.tar.gz",
+      "filename": "GSM9226170_P2_AAH.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226173",
+      "title": "Lung tissue with LUAD of patient 3 [ST]",
+      "patient_id": "P3",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226173/suppl/GSM9226173_P3_LUAD.tar.gz",
+      "filename": "GSM9226173_P3_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226172",
+      "title": "Lung tissue with AIS of patient 3 [ST]",
+      "patient_id": "P3",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226172/suppl/GSM9226172_P3_AIS.tar.gz",
+      "filename": "GSM9226172_P3_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226177",
+      "title": "Lung tissue with LUAD of patient 4 [ST]",
+      "patient_id": "P4",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226177/suppl/GSM9226177_P4_LUAD.tar.gz",
+      "filename": "GSM9226177_P4_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226175",
+      "title": "Lung tissue with AAH of patient 4 [ST]",
+      "patient_id": "P4",
+      "stage": "AAH",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226175/suppl/GSM9226175_P4_AAH.tar.gz",
+      "filename": "GSM9226175_P4_AAH.tar.gz",
+      "bytes": 157689887,
+      "sha256": "14d74a9c5f46c0e511eabefccc52ad2c7556d398fcd8feaa5a4c5d9f607bb356",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226176",
+      "title": "Lung tissue with second AAH of patient 4 [ST]",
+      "patient_id": "P4",
+      "stage": "AAH",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226176/suppl/GSM9226176_P4_AAH-1.tar.gz",
+      "filename": "GSM9226176_P4_AAH-1.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226179",
+      "title": "Lung tissue with LUAD of patient 5 [ST]",
+      "patient_id": "P5",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226179/suppl/GSM9226179_P5_LUAD.tar.gz",
+      "filename": "GSM9226179_P5_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226178",
+      "title": "Lung tissue with AIS of patient 5 [ST]",
+      "patient_id": "P5",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226178/suppl/GSM9226178_P5_AIS.tar.gz",
+      "filename": "GSM9226178_P5_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226181",
+      "title": "Lung tissue with LUAD of patient 6 [ST]",
+      "patient_id": "P6",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226181/suppl/GSM9226181_P6_LUAD.tar.gz",
+      "filename": "GSM9226181_P6_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226180",
+      "title": "Lung tissue with AAH of patient 6 [ST]",
+      "patient_id": "P6",
+      "stage": "AAH",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226180/suppl/GSM9226180_P6_AAH.tar.gz",
+      "filename": "GSM9226180_P6_AAH.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226185",
+      "title": "Lung tissue with LUAD of patient 8 [ST]",
+      "patient_id": "P8",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226185/suppl/GSM9226185_P8_LUAD.tar.gz",
+      "filename": "GSM9226185_P8_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226184",
+      "title": "Lung tissue with AIS of patient 8 [ST]",
+      "patient_id": "P8",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226184/suppl/GSM9226184_P8_AIS.tar.gz",
+      "filename": "GSM9226184_P8_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226188",
+      "title": "Lung tissue with LUAD of patient 9 [ST]",
+      "patient_id": "P9",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226188/suppl/GSM9226188_P9_LUAD.tar.gz",
+      "filename": "GSM9226188_P9_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226186",
+      "title": "Lung tissue with AAH of patient 9 [ST]",
+      "patient_id": "P9",
+      "stage": "AAH",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226186/suppl/GSM9226186_P9_AAH.tar.gz",
+      "filename": "GSM9226186_P9_AAH.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226187",
+      "title": "Lung tissue with AIS of patient 9 [ST]",
+      "patient_id": "P9",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226187/suppl/GSM9226187_P9_AIS.tar.gz",
+      "filename": "GSM9226187_P9_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226192",
+      "title": "Lung tissue with LUAD of patient 11 [ST]",
+      "patient_id": "P11",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226192/suppl/GSM9226192_P11_LUAD.tar.gz",
+      "filename": "GSM9226192_P11_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226191",
+      "title": "Lung tissue with AAH of patient 11 [ST]",
+      "patient_id": "P11",
+      "stage": "AAH",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226191/suppl/GSM9226191_P11_AAH.tar.gz",
+      "filename": "GSM9226191_P11_AAH.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226194",
+      "title": "Lung tissue with LUAD of patient 12 [ST]",
+      "patient_id": "P12",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226194/suppl/GSM9226194_P12_LUAD.tar.gz",
+      "filename": "GSM9226194_P12_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226193",
+      "title": "Lung tissue with AIS of patient 12 [ST]",
+      "patient_id": "P12",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226193/suppl/GSM9226193_P12_AIS.tar.gz",
+      "filename": "GSM9226193_P12_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226198",
+      "title": "Lung tissue with LUAD of patient 14 [ST]",
+      "patient_id": "P14",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226198/suppl/GSM9226198_P14_LUAD.tar.gz",
+      "filename": "GSM9226198_P14_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226197",
+      "title": "Lung tissue with AIS of patient 14 [ST]",
+      "patient_id": "P14",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226197/suppl/GSM9226197_P14_AIS.tar.gz",
+      "filename": "GSM9226197_P14_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226202",
+      "title": "Lung tissue with LUAD of patient 16 [ST]",
+      "patient_id": "P16",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226202/suppl/GSM9226202_P16_LUAD.tar.gz",
+      "filename": "GSM9226202_P16_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226201",
+      "title": "Lung tissue with AIS of patient 16 [ST]",
+      "patient_id": "P16",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226201/suppl/GSM9226201_P16_AIS.tar.gz",
+      "filename": "GSM9226201_P16_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226204",
+      "title": "Lung tissue with LUAD of patient 17 [ST]",
+      "patient_id": "P17",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226204/suppl/GSM9226204_P17_LUAD.tar.gz",
+      "filename": "GSM9226204_P17_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226203",
+      "title": "Lung tissue with AIS of patient 17 [ST]",
+      "patient_id": "P17",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226203/suppl/GSM9226203_P17_AIS.tar.gz",
+      "filename": "GSM9226203_P17_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226208",
+      "title": "Lung tissue with LUAD of patient 19 [ST]",
+      "patient_id": "P19",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226208/suppl/GSM9226208_P19_LUAD.tar.gz",
+      "filename": "GSM9226208_P19_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226207",
+      "title": "Lung tissue with AIS of patient 19 [ST]",
+      "patient_id": "P19",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226207/suppl/GSM9226207_P19_AIS.tar.gz",
+      "filename": "GSM9226207_P19_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226210",
+      "title": "Lung tissue with LUAD of patient 20 [ST]",
+      "patient_id": "P20",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226210/suppl/GSM9226210_P20_LUAD.tar.gz",
+      "filename": "GSM9226210_P20_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226209",
+      "title": "Lung tissue with AAH of patient 20 [ST]",
+      "patient_id": "P20",
+      "stage": "AAH",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226209/suppl/GSM9226209_P20_AAH.tar.gz",
+      "filename": "GSM9226209_P20_AAH.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226213",
+      "title": "Lung tissue with LUAD of patient 21 [ST]",
+      "patient_id": "P21",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226213/suppl/GSM9226213_P21_LUAD.tar.gz",
+      "filename": "GSM9226213_P21_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226211",
+      "title": "Lung tissue with AIS of patient 21 [ST]",
+      "patient_id": "P21",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226211/suppl/GSM9226211_P21_AIS.tar.gz",
+      "filename": "GSM9226211_P21_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226212",
+      "title": "Lung tissue with second AIS of patient 21 [ST]",
+      "patient_id": "P21",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226212/suppl/GSM9226212_P21_AIS-1.tar.gz",
+      "filename": "GSM9226212_P21_AIS-1.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226216",
+      "title": "Lung tissue with LUAD of patient 22 [ST]",
+      "patient_id": "P22",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226216/suppl/GSM9226216_P22_LUAD.tar.gz",
+      "filename": "GSM9226216_P22_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226214",
+      "title": "Lung tissue with AAH of patient 22 [ST]",
+      "patient_id": "P22",
+      "stage": "AAH",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226214/suppl/GSM9226214_P22_AAH.tar.gz",
+      "filename": "GSM9226214_P22_AAH.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226215",
+      "title": "Lung tissue with AIS of patient 22 [ST]",
+      "patient_id": "P22",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226215/suppl/GSM9226215_P22_AIS.tar.gz",
+      "filename": "GSM9226215_P22_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226219",
+      "title": "Lung tissue with LUAD of patient 23 [ST]",
+      "patient_id": "P23",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226219/suppl/GSM9226219_P23_LUAD.tar.gz",
+      "filename": "GSM9226219_P23_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226217",
+      "title": "Lung tissue with AIS of patient 23 [ST]",
+      "patient_id": "P23",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226217/suppl/GSM9226217_P23_AIS.tar.gz",
+      "filename": "GSM9226217_P23_AIS.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226218",
+      "title": "Lung tissue with second AIS of patient 23 [ST]",
+      "patient_id": "P23",
+      "stage": "AIS",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226218/suppl/GSM9226218_P23_AIS-1.tar.gz",
+      "filename": "GSM9226218_P23_AIS-1.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226221",
+      "title": "Lung tissue with LUAD of patient 24 [ST]",
+      "patient_id": "P24",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226221/suppl/GSM9226221_P24_LUAD.tar.gz",
+      "filename": "GSM9226221_P24_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226220",
+      "title": "Lung tissue with AAH of patient 24 [ST]",
+      "patient_id": "P24",
+      "stage": "AAH",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226220/suppl/GSM9226220_P24_AAH.tar.gz",
+      "filename": "GSM9226220_P24_AAH.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226223",
+      "title": "Lung tissue with LUAD of patient 25 [ST]",
+      "patient_id": "P25",
+      "stage": "LUAD",
+      "group": "LUAD",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226223/suppl/GSM9226223_P25_LUAD.tar.gz",
+      "filename": "GSM9226223_P25_LUAD.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    },
+    {
+      "gsm": "GSM9226222",
+      "title": "Lung tissue with AAH of patient 25 [ST]",
+      "patient_id": "P25",
+      "stage": "AAH",
+      "group": "Preinvasive",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226222/suppl/GSM9226222_P25_AAH.tar.gz",
+      "filename": "GSM9226222_P25_AAH.tar.gz",
+      "bytes": 0,
+      "sha256": "cached_extracted",
+      "extracted_files": [
+        "barcodes.tsv.gz",
+        "features.tsv.gz",
+        "matrix.mtx.gz",
+        "scalefactors_json.json",
+        "tissue_positions.csv",
+        "tissue_positions_list.csv"
+      ]
+    }
+  ]
+}

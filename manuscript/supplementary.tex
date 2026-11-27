@@ -76,16 +76,17 @@ Pseudobulk MeanDE & 4.88 & 97.88 & 100.00 & 21.13 / 21.13 & 0.25 (0.515) & --- &
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Four-platform real spatial cohort summary (3,362,799 total input cells and spots), deduplicated FDR $<0.05$ significant call counts (including official Bioconductor R \texttt{edgeR 4.10.7} and \texttt{DESeq2 1.52.0}), and measured PhysWave CPU footprint.} All runs executed on Intel Core i5-13500HX (15.7 GiB RAM). Spot Wilcoxon tests per-gene expression distributions on 150--300 HVGs (Xenium spot Wilcoxon and Moran $t$ evaluated on the 12-patient subset; PhysWave and R baselines on all 44 patients); PhysWave EB reports the union of per-wavelength BH $<0.05$ genes (Stereo-seq joint 6,000-test BH $=19$ unique genes / 23 pairs; exact omnibus BH $=0$ across all cohorts). $^{*}$CosMx uses 6 spatial FOV blocks (24 FOVs) with marker-inferred labels from an unannotated merged GEO slide.}
+\caption{\textbf{Five-cohort, four-platform real spatial summary (3,866,790 total input cells and spots), deduplicated FDR $<0.05$ significant call counts (including official Bioconductor R \texttt{edgeR 4.10.7} and \texttt{DESeq2 1.52.0}), and measured PhysWave CPU footprint.} All runs executed on Intel Core i5-13500HX (15.7 GiB RAM). Spot Wilcoxon tests per-gene expression distributions on 150--300 HVGs; PhysWave reports per-wavelength BH $<0.05$ union (for \texttt{GSE307534}: 88 paired-randomization union, 11 strict omnibus randomization, and 64 paired EB union including 22 non-DE genes; for Stereo-seq: 22 EB union / 19 joint 6,000-test BH). $^{*}$CosMx uses 6 spatial FOV blocks (24 FOVs) with marker-inferred labels from an unannotated merged GEO slide.}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lllrrrrrrr}
+\begin{tabular}{lllrrrrrr}
 \toprule
-Cohort & Platform & Replication Units & Input / Tiled & Spot Wilcoxon & edgeR / DESeq2 & PB eBayes & PhysWave EB & Wall / Peak RSS \\
+Cohort & Platform & Replication Units & Input / Tiled & Spot Wilcoxon & edgeR / DESeq2 & PhysWave (FDR<0.05) & Wall / Peak RSS \\
 \midrule
-\texttt{GSE220442} & 10x Visium & 3 AD / 3 Ctrl donors & 25,293 / 25,293 & 137/150 & 0 / 16 (of 2,512) & 689/22,864 & 0/2,512 & --- \\
-\texttt{GSE348499} & 10x Xenium 5K & 25 pCR / 19 RD patients & 3,251,882 / 3,250,599 & 261/300 & 7 / 13 (of 5,001) & 0/5,001 & 0/2,000 & 771.5 s / 0.98 GiB \\
-\texttt{STDS0000056} & Stereo-seq & 3 15DPI / 3 2DPI sections & 52,909 / 52,909 & 289/300 & 1,215 / 1,374 (of 2,000) & 9,086/18,804 & 22/2,000 & 85.1 s / 0.56 GiB \\
-\texttt{GSE346380}$^{*}$ & CosMx SMI & 3 LUAD / 3 Norm blocks$^{*}$ & 32,715 / 32,715 & 291/300 & --- & 1,246/6,519 & 0/1,500 & 16.5 s / 0.35 GiB \\
+\texttt{GSE220442} & 10x Visium & 3 AD / 3 Ctrl donors & 25,293 / 25,293 & 137/150 & 0 / 16 (of 2,512) & 0/2,512 & --- \\
+\texttt{GSE307534} & Visium CytAssist & 20 paired pts (45 secs) & 503,991 / 503,991 & 280/300 & 861 / 955 (of 2,021) & 88 rand (11 omni) / 64 EB & 2,241 s / 3.27 GiB \\
+\texttt{GSE348499} & 10x Xenium 5K & 25 pCR / 19 RD patients & 3,251,882 / 3,250,599 & 261/300 & 7 / 13 (of 5,001) & 0/2,000 & 771.5 s / 0.98 GiB \\
+\texttt{STDS0000056} & Stereo-seq & 3 15DPI / 3 2DPI sections & 52,909 / 52,909 & 289/300 & 1,215 / 1,374 (of 2,000) & 22 EB / 2,000 & 85.1 s / 0.56 GiB \\
+\texttt{GSE346380}$^{*}$ & CosMx SMI & 3 LUAD / 3 Norm blocks$^{*}$ & 32,715 / 32,715 & 291/300 & --- & 0/1,500 & 16.5 s / 0.35 GiB \\
 \bottomrule
 \end{tabular}%
 }

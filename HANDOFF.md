@@ -14,7 +14,7 @@
   - **Audit Status of Submitted v0.1.0**: Independent quantitative, code, JSON, and PDF audit passed **`7/7 PASS`** (65/65 `pytest`, 21/21 strict RFC-8259 JSONs, 0 TeX errors, 0.00 pt overfull across all 30 pages of Main + Supplementary + Cover Letter, 148-word Abstract <= 150 NCS limit, untitled Introduction, 22/22 verified references).
 - **Git Branch Isolation Rule (CRITICAL)**:
   - **`main` (frozen)**: Exact snapshot matching submitted `NATCOMPUTSCI-26-5100` (`v0.1.0`). **Do NOT overwrite or force-push `main` while under review.**
-  - **`v2-upgrade` (current checked-out branch)**: Now holds the **fully integrated v2.0 release** (`pyproject.toml` / `physwave 0.2.0`, updated `manuscript/main.tex` & `supplementary.tex` + compiled PDFs, updated portable `figures/` including Fig. 4 [44-patient Xenium], Fig. 6 [3.36M cells/spots], and Supplementary Fig. S2 [Bioconductor R SOTA + 1,000-cohort normalization ablation], plus all 27 strict JSON outputs).
+  - **`v2-upgrade` (current checked-out branch)**: Now holds the **fully integrated v2.1 release** (`pyproject.toml` / `physwave 0.2.0`, 5 real cohorts totaling **3.87 million** cells/spots including **Cohort 5 `GSE307534` [*Cancer Cell* 2026, 20 paired LUAD patients, 45 sections, 503,991 spots — 88 paired-randomization FDR<0.05 genes, 11 strict omnibus randomization genes including `MDK`, `SPP1`, `MX1` (250 µm non-DE), `ATF3` (1,400 µm non-DE), 11/11 missed by `DESpace2`]**, updated `manuscript/main.tex` & `supplementary.tex` + compiled PDFs, Figures 1–7 + Supplementary Figs. S1–S2, and strict RFC-8259 JSON outputs).
 
 ---
 
