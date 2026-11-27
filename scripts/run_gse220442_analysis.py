@@ -12,15 +12,15 @@ import numpy as np
 from scipy import sparse
 from scipy.spatial import cKDTree
 
-sys.path.insert(0, str(Path(r"D:\physwave_paper\src")))
+sys.path.insert(0, str((Path(__file__).resolve().parent.parent / r"src")))
 import physwave as pw
 
-RAW_PROC_DIR = Path(r"D:\physwave_paper\data\processed\GSE220442")
-READY_DIR = Path(r"D:\physwave_paper\data\derived\GSE220442_ready")
-OUT_JSON = Path(r"D:\physwave_paper\results\ad_gse220442_physwave.json")
-EXPLORER_JSON = Path(r"D:\physwave_paper\results\ad_gse220442_explorer.json")
-PATHWAY_JSON = Path(r"D:\physwave_paper\results\ad_gse220442_pathways.json")
-PY_EXE = Path(r"D:\physwave_paper\.venv\Scripts\python.exe")
+RAW_PROC_DIR = (Path(__file__).resolve().parent.parent / r"data\processed\GSE220442")
+READY_DIR = (Path(__file__).resolve().parent.parent / r"data\derived\GSE220442_ready")
+OUT_JSON = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_physwave.json")
+EXPLORER_JSON = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_explorer.json")
+PATHWAY_JSON = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_pathways.json")
+PY_EXE = (Path(__file__).resolve().parent.parent / r".venv\Scripts\python.exe")
 
 # Canonical AD neurobiology pathway gene sets (fixed external curated markers)
 AD_PATHWAYS: dict[str, dict[str, float]] = {

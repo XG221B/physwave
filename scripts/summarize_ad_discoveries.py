@@ -11,13 +11,13 @@ import pandas as pd
 from scipy import sparse
 from scipy.stats import ttest_ind
 
-sys.path.insert(0, str(Path(r"D:\physwave_paper\src")))
+sys.path.insert(0, str((Path(__file__).resolve().parent.parent / r"src")))
 import physwave as pw
 
-RES_PATH = Path(r"D:\physwave_paper\results\ad_gse220442_physwave.json")
-READY_DIR = Path(r"D:\physwave_paper\data\derived\GSE220442_ready")
-PB_DIR = Path(r"D:\physwave_paper\data\derived\baselines_GSE220442")
-SUMMARY_OUT = Path(r"D:\physwave_paper\results\ad_gse220442_summary.json")
+RES_PATH = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_physwave.json")
+READY_DIR = (Path(__file__).resolve().parent.parent / r"data\derived\GSE220442_ready")
+PB_DIR = (Path(__file__).resolve().parent.parent / r"data\derived\baselines_GSE220442")
+SUMMARY_OUT = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_summary.json")
 
 AD_PATHWAYS: dict[str, dict[str, float]] = {
     "Microglia_Neuroinflammation": {

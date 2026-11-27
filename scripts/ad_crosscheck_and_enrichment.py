@@ -7,11 +7,11 @@ import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu, spearmanr
 
-RES_PATH = Path(r"D:\physwave_paper\results\ad_gse220442_physwave.json")
-PB_PATH = Path(r"D:\physwave_paper\data\derived\baselines_GSE220442\pseudobulk_table.csv.gz")
-NAIVE_PATH = Path(r"D:\physwave_paper\data\derived\baselines_GSE220442\naive_table.csv.gz")
-MORAN_PATH = Path(r"D:\physwave_paper\data\derived\baselines_GSE220442\moran_table.csv.gz")
-OUT_JSON = Path(r"D:\physwave_paper\results\ad_gse220442_crosscheck.json")
+RES_PATH = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_physwave.json")
+PB_PATH = (Path(__file__).resolve().parent.parent / r"data\derived\baselines_GSE220442\pseudobulk_table.csv.gz")
+NAIVE_PATH = (Path(__file__).resolve().parent.parent / r"data\derived\baselines_GSE220442\naive_table.csv.gz")
+MORAN_PATH = (Path(__file__).resolve().parent.parent / r"data\derived\baselines_GSE220442\moran_table.csv.gz")
+OUT_JSON = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_crosscheck.json")
 
 
 def main() -> None:

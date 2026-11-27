@@ -17,8 +17,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226169/suppl/GSM9226169_P1_LUAD.tar.gz",
       "filename": "GSM9226169_P1_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 70001065,
+      "sha256": "a2d600253820d5275f80b81db1c633ee3cbf9edaadad28ca092c551c52e61ea8",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -26,7 +26,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 70001065,
+      "extracted_sha256": "a2d600253820d5275f80b81db1c633ee3cbf9edaadad28ca092c551c52e61ea8",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 35710,
+          "sha256": "9a36e796cbecb6718616d98f9ac91b70bec2b4c1e7b5861d97d51848aabd0cf1"
+        },
+        "features.tsv.gz": {
+          "bytes": 156435,
+          "sha256": "a2f34cb497670f27b46ed2f39e6463cbe8d2a78c782d44ef39225a8e4826e348"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 68673178,
+          "sha256": "253b5994674bb1e9360a4c14f51e66cf6731bb694e0dcd060fd37807a9bf84c8"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "01460b709766cdd65ea2b1fa5b6353f744db109cf6775f9b06ce1889d7ba8a7e"
+        },
+        "tissue_positions.csv": {
+          "bytes": 560639,
+          "sha256": "2ae5424f1028ead52a65067b9f0550d9d1e8110c5ade8cac871a3170db1a1a5c"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 574897,
+          "sha256": "947ea4c4d4a3fdad1f7b9707db2895214f39dd07ba7b35a6bae5a0004d2f0e4d"
+        }
+      }
     },
     {
       "gsm": "GSM9226168",
@@ -36,8 +64,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226168/suppl/GSM9226168_P1_AAH.tar.gz",
       "filename": "GSM9226168_P1_AAH.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 104909231,
+      "sha256": "e401b0c3da7e0572d482320d70a89860f25515801ef832632674b1c37d6a021f",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -45,7 +73,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 104909231,
+      "extracted_sha256": "e401b0c3da7e0572d482320d70a89860f25515801ef832632674b1c37d6a021f",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 53725,
+          "sha256": "8cf6f7f167ddcc47d2958e80bceb2642500babecc2fcf0856839a5525d99cdb7"
+        },
+        "features.tsv.gz": {
+          "bytes": 156435,
+          "sha256": "8147a70370cd3b9ba3d9f16e5548582b81d46f5fb9d92ba4a9613231fe748173"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 103577584,
+          "sha256": "b4c6d5ad6733ffa137187e06dc430e8c0b611535c5fea62c6776772443b73c2e"
+        },
+        "scalefactors_json.json": {
+          "bytes": 207,
+          "sha256": "8ff264ecde6b97a72d4041cafce4cd54427556acca2d2c5fb0c47dd04a6da429"
+        },
+        "tissue_positions.csv": {
+          "bytes": 560678,
+          "sha256": "d1bbb5f324e54c7e5da833b710f958fe2147f22266f62dd2fa935999854811c5"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 560602,
+          "sha256": "abca5a5a29c1a9ee4bbc48905511b0007cbb76362e53421cbffcffdc7d7e1800"
+        }
+      }
     },
     {
       "gsm": "GSM9226171",
@@ -55,8 +111,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226171/suppl/GSM9226171_P2_LUAD.tar.gz",
       "filename": "GSM9226171_P2_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 69888480,
+      "sha256": "d0963e8bf17b51ceb59540a83ba5a76d4d9cba85212540ad39219cf0c3ff77b6",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -64,7 +120,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 69888480,
+      "extracted_sha256": "d0963e8bf17b51ceb59540a83ba5a76d4d9cba85212540ad39219cf0c3ff77b6",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 58215,
+          "sha256": "364f0f966e59c034967356e718c86a46c2c13ab190a00ba10f44460869a9a856"
+        },
+        "features.tsv.gz": {
+          "bytes": 156435,
+          "sha256": "1dfccaa07609306c1329e5722697d03714375882c0699b8f7d58de92d9d582a1"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 68533338,
+          "sha256": "09b78132aac68ba02086043608b3179af03876744cd6f578c4b3665d8b7858fe"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "6856f8d9b501e8c5a91c7d2d94dbecbb7d3da1a01788fecfe5ab7484e6733ade"
+        },
+        "tissue_positions.csv": {
+          "bytes": 563014,
+          "sha256": "c1ffbba939f20508f7617a3bb6ebc45be3a04cd8ffd19b0b6b86e86f4eb70a40"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 577272,
+          "sha256": "28a304ad14a6bf3197ae0ebdef8b5b98d20e3c1c58f3484751bc81343ad7f6e9"
+        }
+      }
     },
     {
       "gsm": "GSM9226170",
@@ -74,8 +158,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226170/suppl/GSM9226170_P2_AAH.tar.gz",
       "filename": "GSM9226170_P2_AAH.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 83608729,
+      "sha256": "1ee92423766da9256f7d9a5153de41c7da21735b2941e7a0b2d06c6103b88589",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -83,7 +167,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 83608729,
+      "extracted_sha256": "1ee92423766da9256f7d9a5153de41c7da21735b2941e7a0b2d06c6103b88589",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 62117,
+          "sha256": "95bcd53f594048ad5f649b20bbb6048d2443fc60ea34d9eebde6b7f1e4106b1a"
+        },
+        "features.tsv.gz": {
+          "bytes": 156435,
+          "sha256": "f1a3435fff69eeef05ce721236996c2e959a6dba53c6941aa057dda75cdbb8a9"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 82250065,
+          "sha256": "fd4fa900f00539621dbc00381df0b66b87a78939725e4f2370601390d9a1789d"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "314d3f3ab941b816277fdf5232425f98d4946b485ff3d3af48c2bfad69ec2e76"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562824,
+          "sha256": "4f624e73b7ce81bc7a8a0994416b2e6b6c0c3456fb2bfe1df58b8fd12b930938"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 577082,
+          "sha256": "d5c73d255fa5ea35a9f16bf5838eb6ea71f95ca6180012da1985de5211cffa90"
+        }
+      }
     },
     {
       "gsm": "GSM9226173",
@@ -93,8 +205,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226173/suppl/GSM9226173_P3_LUAD.tar.gz",
       "filename": "GSM9226173_P3_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 274488572,
+      "sha256": "e0d8e936f2c3d4be0861f7d3ca92ca249c07b97c7faad8a519d8afa12943c68c",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -102,7 +214,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 274488572,
+      "extracted_sha256": "e0d8e936f2c3d4be0861f7d3ca92ca249c07b97c7faad8a519d8afa12943c68c",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 74874,
+          "sha256": "3d69b8dd4352e2167b2642c192f1e5f40ce5a1918ca99a0654ea876daa675cc7"
+        },
+        "features.tsv.gz": {
+          "bytes": 156435,
+          "sha256": "98e3d63f3b72371313bff601d8286189f0319be8552d4679d55f7146ac174b40"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 273127490,
+          "sha256": "554d3f0a01a40fb045ed4e124e804483e94826d298978855b0a19d8ec97ecb5f"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "722c813069344bea7187f1492e97011c4231da85ef5f62cb7b500d718a37e993"
+        },
+        "tissue_positions.csv": {
+          "bytes": 564822,
+          "sha256": "3a876f06fefe8b9823ae9a643ef30ab00ee50cb058cbaf511fbbd8bf17926c35"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 564746,
+          "sha256": "90766611bb4bdb81937256739382c8e2d0a407d163fb5bcae1563be3f36aee23"
+        }
+      }
     },
     {
       "gsm": "GSM9226172",
@@ -112,8 +252,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226172/suppl/GSM9226172_P3_AIS.tar.gz",
       "filename": "GSM9226172_P3_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 199682582,
+      "sha256": "eb3931ecd34c5a507c51fb46f1ba8604124f7e7e4961b72efbb924c7a73320db",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -121,7 +261,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 199682582,
+      "extracted_sha256": "eb3931ecd34c5a507c51fb46f1ba8604124f7e7e4961b72efbb924c7a73320db",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 52886,
+          "sha256": "2dcaf23606a9673eaa1f609a47363238d8122826110633607689e5f73acc8082"
+        },
+        "features.tsv.gz": {
+          "bytes": 156435,
+          "sha256": "85000fa30010edd46ab4df149f11ce7a06a6e26c02e41b29789ada96d3fde494"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 198347323,
+          "sha256": "dc68383b279694e4074cf2ce7b4176a414355c4a14131d04478aaf672789368f"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "b5fe74943f98641337d1a4c8bee116752082b5b7d5799a69291edfd07c628d64"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562904,
+          "sha256": "f8d3141364829ef2b62bbac724f3599b7b4f145e3486d959bc40bb9ebd9531fd"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 562828,
+          "sha256": "2e31a728c6dc01753baafc25def4efa7c5b9edb0478abb754af0a45e11890658"
+        }
+      }
     },
     {
       "gsm": "GSM9226177",
@@ -131,8 +299,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226177/suppl/GSM9226177_P4_LUAD.tar.gz",
       "filename": "GSM9226177_P4_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 257460744,
+      "sha256": "845203136991ad11669936cbfe636d2f44f009d5f3239b5656e16e85abf01b71",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -140,7 +308,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 257460744,
+      "extracted_sha256": "845203136991ad11669936cbfe636d2f44f009d5f3239b5656e16e85abf01b71",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 68176,
+          "sha256": "852c4f3270b37afd3fd8d9b812cfcefb5b0c495d390320f674ccb33f7d3cec1c"
+        },
+        "features.tsv.gz": {
+          "bytes": 156435,
+          "sha256": "da64b3ecb0461b5f271ef54b05ec1fd396f1a6d99dda2f2f879eaf884f2efe63"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 256104138,
+          "sha256": "2e43a2ecde2dcfcc2321f6adfc716e3a54a984cbe8038692525e2403987abd23"
+        },
+        "scalefactors_json.json": {
+          "bytes": 207,
+          "sha256": "81de7dc6b9b97b2c98f5e6be011737fdf7ddfc181849bb9aeb72d58e36b183a3"
+        },
+        "tissue_positions.csv": {
+          "bytes": 565932,
+          "sha256": "71f78e3638d098f732ebc8631052d4cd6342974d86ccdd5b4f2290edbd5c361f"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 565856,
+          "sha256": "c5c5ec5b2098412b607f23158df3636457d4c3344f43009a4458b3ec1a79a83d"
+        }
+      }
     },
     {
       "gsm": "GSM9226175",
@@ -159,7 +355,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 121489836,
+      "extracted_sha256": "a2939351dc2ac919f05c47269f41c8861c2351d876f7b4b443f7e5a6a73bccbe",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 65495,
+          "sha256": "633a77ab04ea2c97a40960172f65799f20cca112cbb2ed820e998dfa5a3eeee8"
+        },
+        "features.tsv.gz": {
+          "bytes": 156435,
+          "sha256": "b745e0ff31846c155c182e2b5e90ca08d35426e06ae66586c83bf7a8f0af52ab"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 120137873,
+          "sha256": "3828de248911f5ddf71521e015784564d465351ab9af0820768c6b9ab70b04c2"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "c537bda3b2bd41f57029796e7806328ec00dfde94192da74fa9879123748bb20"
+        },
+        "tissue_positions.csv": {
+          "bytes": 564952,
+          "sha256": "44421ba757305ef7b362244f36945bfee53344e3b9fdb5c1bcbecfdd5127e0cd"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 564876,
+          "sha256": "37b5ce9cda66be1092d511f113c9c37ece48b108e64f6fd84dbaed1abef12e2f"
+        }
+      }
     },
     {
       "gsm": "GSM9226176",
@@ -169,8 +393,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226176/suppl/GSM9226176_P4_AAH-1.tar.gz",
       "filename": "GSM9226176_P4_AAH-1.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 55925479,
+      "sha256": "8adeef3b5d9022d2f4ab58275b9e3e82f4dbebb9e77424ead9bfd932b0f1862d",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -178,7 +402,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 55925479,
+      "extracted_sha256": "8adeef3b5d9022d2f4ab58275b9e3e82f4dbebb9e77424ead9bfd932b0f1862d",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 64659,
+          "sha256": "7c052d14a69d4251340b1bfd16a644d0c4a5fdb7f157c298880bf0505542a906"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "8c2122d47d85aa09566125f13f832fe21a88e04e69bc443ca393bce8ae466827"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 54564900,
+          "sha256": "94a62d6177cb8045b4354bdea26da0160a7eb1ea9049fc09c6020b5d19b4afd3"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "2e89b71ac400030fd093e017ffeca8fc966e6f6f77ac4c636eeeb77c8c40a6fe"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562337,
+          "sha256": "22abbf3f21de217ff2e63184351fc354de3077db4396c144902e02e0dcfd31c8"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 576595,
+          "sha256": "c0429ede7b9caf684fa778d09cdb97d1b346143dc8aa24fe9f73aed3dd86e948"
+        }
+      }
     },
     {
       "gsm": "GSM9226179",
@@ -188,8 +440,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226179/suppl/GSM9226179_P5_LUAD.tar.gz",
       "filename": "GSM9226179_P5_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 312111526,
+      "sha256": "cd02551f02a9265a240304f649dcfecb9bbf943320bf30da61e52e60d5df00bb",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -197,7 +449,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 312111526,
+      "extracted_sha256": "cd02551f02a9265a240304f649dcfecb9bbf943320bf30da61e52e60d5df00bb",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 63724,
+          "sha256": "5d2cb43b708d510f34bdb2ca4e16e7780cff357aa75c4d290d6318c6b48a26e4"
+        },
+        "features.tsv.gz": {
+          "bytes": 156435,
+          "sha256": "66bb75fd06fed00329aa18942844073b89861484ec105c1cce3e891ecf76d1e5"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 310762526,
+          "sha256": "35001dd492020d82c639c57129d4974f97521c4dcc971f15b0523850037d62db"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "660621030b706c4f6372b4141ca535cb2cbff9851e53cd969e3f6870c20753b1"
+        },
+        "tissue_positions.csv": {
+          "bytes": 564356,
+          "sha256": "c2e2081c4bd3d4810b40384f76c75a30dc05671d558131fede9ff44ec1e5686e"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 564280,
+          "sha256": "f873cea1c8ea05e1f1bb1dc73a51b5642a7f3e34056456f482e646d666c564af"
+        }
+      }
     },
     {
       "gsm": "GSM9226178",
@@ -207,8 +487,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226178/suppl/GSM9226178_P5_AIS.tar.gz",
       "filename": "GSM9226178_P5_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 84694596,
+      "sha256": "c81d388fcb359f529a9355384e5436efae29d268854fd17323578e365e19a73f",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -216,7 +496,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 84694596,
+      "extracted_sha256": "c81d388fcb359f529a9355384e5436efae29d268854fd17323578e365e19a73f",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 55607,
+          "sha256": "3c49606bdada7421abc8db52891bf6bdc283f63b8b10bbc81fb4a202edc9b2d5"
+        },
+        "features.tsv.gz": {
+          "bytes": 156435,
+          "sha256": "6dacc296de6ff2a421654b402401cfa4168f5c855cab7d847b44c92d05ce42eb"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 83358421,
+          "sha256": "1b874e481b0771b0f40104c1da735028f88385f1c448cd57d6beaa14f869c941"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "e2c986a78b1b0274e4564171cd9da8c4f223c93a05c04f72ce34b1ac1dab3445"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562002,
+          "sha256": "6c7a234ea4482569b0bbc45f8cb619edb2a6fb9e79586996272acd643a726013"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 561926,
+          "sha256": "992b320ec50c62a048a0710e353641d02ee11cbd2254caf736b958b4d6c70524"
+        }
+      }
     },
     {
       "gsm": "GSM9226181",
@@ -226,8 +534,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226181/suppl/GSM9226181_P6_LUAD.tar.gz",
       "filename": "GSM9226181_P6_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 222431883,
+      "sha256": "b8ce0061b88cb033d550dbc7a28fdcfff28b7ac53439e6aa75a6331fbea27aa7",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -235,7 +543,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 222431883,
+      "extracted_sha256": "b8ce0061b88cb033d550dbc7a28fdcfff28b7ac53439e6aa75a6331fbea27aa7",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 61928,
+          "sha256": "528b9128fd0c7b589e8669a83b2d06742e5bd131db2ffb6c08c051bcca1bf60e"
+        },
+        "features.tsv.gz": {
+          "bytes": 156435,
+          "sha256": "8a9bf806f9d05b081f5f31465e1a89f4099e2537d203c8ad25db9c911da5806c"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 221082526,
+          "sha256": "aaced318495a184f0cad5be5f96babde6c702d98fae0990ab1deab03799ce902"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "d5ad0bc7699f873bcf905098b86c40b4f942a3253947deeb6c4e14d42714ad21"
+        },
+        "tissue_positions.csv": {
+          "bytes": 565432,
+          "sha256": "64002a1078fc0ad20eefdd30a340db1322e030afffd451737d69fb90de74de63"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 565356,
+          "sha256": "97624291914d9cb5ae49d3779bbf5c7c51cbb7002e255168c159333c791cf16d"
+        }
+      }
     },
     {
       "gsm": "GSM9226180",
@@ -245,8 +581,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226180/suppl/GSM9226180_P6_AAH.tar.gz",
       "filename": "GSM9226180_P6_AAH.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 71455399,
+      "sha256": "1a4a87a88e625df4b380a7ca9bb9323a0a3bb914a2ee41c9e776ad8a9ed8e4cc",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -254,7 +590,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 71455399,
+      "extracted_sha256": "1a4a87a88e625df4b380a7ca9bb9323a0a3bb914a2ee41c9e776ad8a9ed8e4cc",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 59413,
+          "sha256": "6b40ff93e064e391725dd6616e8ab5d4b97347145260e1895425d335720a3b00"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "deab277f8b63cace361461f2de1b88638e96cc071d031de11f607e700744854e"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 70115599,
+          "sha256": "f56d4ab5f3efb93b5af7a227de1b4561cc50a7f5eea5d823a60105ad7fef0322"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "c95107dfa4e635cb73dae7336ac695cc54c510694af2a4056859ac7664b0fc43"
+        },
+        "tissue_positions.csv": {
+          "bytes": 561738,
+          "sha256": "4ed2447787d00d02fdf7fd59d9d77d32ea1d27e5dee7751397b23bee50c98b2f"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 561662,
+          "sha256": "a2a5329edeadf508b92f14649d9ce7ff484b2bd2e5519da58991bc8939dfc6b3"
+        }
+      }
     },
     {
       "gsm": "GSM9226185",
@@ -264,8 +628,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226185/suppl/GSM9226185_P8_LUAD.tar.gz",
       "filename": "GSM9226185_P8_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 81521602,
+      "sha256": "d8480e0c5b600b053bcdb16576f356a4c4339f69320646346ba379fa6223dc86",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -273,7 +637,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 81521602,
+      "extracted_sha256": "d8480e0c5b600b053bcdb16576f356a4c4339f69320646346ba379fa6223dc86",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 66556,
+          "sha256": "4c64c32c0910ca8e2254365667a955ecd46eb035636a6b602806bcd1525b0ba5"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "95afa8de2770ed0422c6ba0b7c54f714f91a3e97bf640c8c5f0cee201fc4773a"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 80169646,
+          "sha256": "a97d792389dad9fa9f045d2af513ae705e588ac61be8fc3a0049e8dec5c923ad"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "d53739a8c27c13f82984a0354beb5f562559f8cb3904698ab339e0b113f0dbc0"
+        },
+        "tissue_positions.csv": {
+          "bytes": 564244,
+          "sha256": "b0ab2dd5fa18ef3c5a27c1693a8c122d2214868777558af77abd7b1467fea138"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 564168,
+          "sha256": "578986ca3b9458dd8fe70490420eca3bbfddfa5d634d8c6e184f80cb6679952a"
+        }
+      }
     },
     {
       "gsm": "GSM9226184",
@@ -283,8 +675,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226184/suppl/GSM9226184_P8_AIS.tar.gz",
       "filename": "GSM9226184_P8_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 27790506,
+      "sha256": "29990c8469135564f9f382bf0f37413437e22e991784bfed245b5c0896cfeff3",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -292,7 +684,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 27790506,
+      "extracted_sha256": "29990c8469135564f9f382bf0f37413437e22e991784bfed245b5c0896cfeff3",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 27941,
+          "sha256": "434c31422ac54fc745173a725e5eaf2cb66f7589108316a002bbf7ccdb8a1a12"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "50092a6f18ce68cfbda514ef1806f6ecc675b81bf6e770c9208ca79eeab29cf4"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 26464752,
+          "sha256": "fa4855c6035170200af6167f5e8e7adaec47396e6462aa0e8145fe725ff87335"
+        },
+        "scalefactors_json.json": {
+          "bytes": 207,
+          "sha256": "28ea6fab924c2b6675b55922e4b2283ea2cc514f4fd818f6a30cad1647df4c17"
+        },
+        "tissue_positions.csv": {
+          "bytes": 563283,
+          "sha256": "ca73ed9a7b632ca95273cbe185c85a2ec1c89dbdf8212ac53bdf741dc3c72385"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 577541,
+          "sha256": "c97f3d84f52a7c93092c9d6634c2e272a0f00493b21a321f9ba8905240dcace0"
+        }
+      }
     },
     {
       "gsm": "GSM9226188",
@@ -302,8 +722,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226188/suppl/GSM9226188_P9_LUAD.tar.gz",
       "filename": "GSM9226188_P9_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 111423288,
+      "sha256": "cf08ad771de0eb5eaf3add284838d3b7bca7ed73fa3b623b660e01542db3e237",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -311,7 +731,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 111423288,
+      "extracted_sha256": "cf08ad771de0eb5eaf3add284838d3b7bca7ed73fa3b623b660e01542db3e237",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 63881,
+          "sha256": "d8b86df9f7ca0f5537ab07032a56da1a5b9c198f8297e16d0c176188c2536785"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "a73575cf8fd05a3aa54f6e2204b2551e231bcbe8f0fcc4376772c5283a32de42"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 110077513,
+          "sha256": "558b42a1d98299927e5b71dbe132833773006d889298025757bba85fb0823f3e"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "26a8f97f0a2a3a0eb5af8974b3bfc74187cd177747234db1725476add2f569e6"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562491,
+          "sha256": "9e299e786f4c8cf2c7922579962321b2d3f68839eef20e60d483efa8265d0672"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 562415,
+          "sha256": "3cd6f21b7dc7928be584925bc960b60c143ad800609dfcd59336b164d22fdab5"
+        }
+      }
     },
     {
       "gsm": "GSM9226186",
@@ -321,8 +769,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226186/suppl/GSM9226186_P9_AAH.tar.gz",
       "filename": "GSM9226186_P9_AAH.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 56347744,
+      "sha256": "e1e5a30a2ae68d595a7a1cf352e85da7ca037b46a563ee3519ecc9b3caf1689a",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -330,7 +778,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 56347744,
+      "extracted_sha256": "e1e5a30a2ae68d595a7a1cf352e85da7ca037b46a563ee3519ecc9b3caf1689a",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 58162,
+          "sha256": "eab2295d46a485690c60a904c4e409f88df3922c08df32c8691d65ca8e224d5f"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "fb86d74b8a08833cb9ec49b32d964a3c9b57f5d3ac0e04fa98ce0d3595c334b6"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 55007783,
+          "sha256": "1c7b47e73d94a9b7cf79416fb7e55954f311c69bea47d32e489ab8a694a91f04"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "7cba415eb4463876c70b6a1c8ea4ce12db706d28553683c9796c65e2277b62bb"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562444,
+          "sha256": "fcb95ed03e2f5c9adc52babb58830775230ef364a903d66fbf9e1545b6ab20b9"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 562368,
+          "sha256": "308240793f44960bc1e40b540f791819c86b86e5218a9a02e1875cb38d76f329"
+        }
+      }
     },
     {
       "gsm": "GSM9226187",
@@ -340,8 +816,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226187/suppl/GSM9226187_P9_AIS.tar.gz",
       "filename": "GSM9226187_P9_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 67916382,
+      "sha256": "275dcbc470a3094ad54a937e30732ebdeb2a75610b1601f2b943b7fd2a73dd5c",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -349,7 +825,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 67916382,
+      "extracted_sha256": "275dcbc470a3094ad54a937e30732ebdeb2a75610b1601f2b943b7fd2a73dd5c",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 58445,
+          "sha256": "18e3c8baa30cbf2b9e355f8fc9113551b8bde41c47d5ed9b2efc91eddc73fc17"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "5c81cd18dc2ad1e31ebedce28afd5198d2a22b8442c91ca81c12e5e169277b60"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 66576879,
+          "sha256": "d3d443431f252e0cd3d757dd1a2e30753e44795e7422bb0badb16dc8090294b7"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "7b891b06a6ed210044d9400f7b84e4dad647c8fa1b759665343b4c39e1fbb141"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562073,
+          "sha256": "de70936e9d8039fb43eb5f9c69a1bbcd1aba6684cba7a8637345b8138ebc84f5"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 561997,
+          "sha256": "aea6e2e6fa7c738de256210c575fc3dc1fbea909b9a5465c662f4a5dad5c6ac9"
+        }
+      }
     },
     {
       "gsm": "GSM9226192",
@@ -359,8 +863,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226192/suppl/GSM9226192_P11_LUAD.tar.gz",
       "filename": "GSM9226192_P11_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 172933294,
+      "sha256": "e4fd1f4e27c5e3be9ce4384e28a1c2b7eda987d8985343764ea07c0ca2d79267",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -368,7 +872,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 172933294,
+      "extracted_sha256": "e4fd1f4e27c5e3be9ce4384e28a1c2b7eda987d8985343764ea07c0ca2d79267",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 62244,
+          "sha256": "9a3f1a8bdba44162b05bf78315b1c1252acac669bdd6c198304df64185cff632"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "2f1a502bf7a69acf8018215d94202c0557c469a74c05c19dfbe573dfa26f26c5"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 171590003,
+          "sha256": "8e83ffbe28d5c0c909bcc9650a0a218e82c707c8f5ff905ae4823e4de05744b2"
+        },
+        "scalefactors_json.json": {
+          "bytes": 203,
+          "sha256": "c0ac36451983adb4a7404113d0e3bb365bfb5f6756178c7694e9e75de30766f5"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562069,
+          "sha256": "4684f49a35f81a6bfd75e5bc4782e172551fd90fa66024c3a5dee8a4923da45c"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 561993,
+          "sha256": "d5de82c15a3242d9996dc1a740e87a6c297f5d6f22524ed5e3308b810b936433"
+        }
+      }
     },
     {
       "gsm": "GSM9226191",
@@ -378,8 +910,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226191/suppl/GSM9226191_P11_AAH.tar.gz",
       "filename": "GSM9226191_P11_AAH.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 90462926,
+      "sha256": "e59723f41bd6e7489a1a58d1899acb4fa6a9ee631f2e4b09f3c8ba312195acaa",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -387,7 +919,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 90462926,
+      "extracted_sha256": "e59723f41bd6e7489a1a58d1899acb4fa6a9ee631f2e4b09f3c8ba312195acaa",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 57854,
+          "sha256": "74e1e83c2dfe12422e79b0dfcc77889c3c36ef917abc468c2c1d2b23ff90535d"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "ce7acb0350cd58dc50e209a3fe5bee9f417cd0b852f3c5a8ad252a173c035ae6"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 89122379,
+          "sha256": "f3563d371ca2e7da48628b371ae4ba00ebbe5b47fe05c4dc6574e4cbb0a25d7a"
+        },
+        "scalefactors_json.json": {
+          "bytes": 207,
+          "sha256": "b0cb55e6ac78f66ca4471d7910633d819350784aea2330a5e484b756e2d68b8b"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562890,
+          "sha256": "c86c0e574107e37eadd39fabf410ba0347d6603a52e41813acc95aa1d264fed9"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 562814,
+          "sha256": "84b32065036086bb5ce91c6e6b17c20e990a03e960b38be29fc22e5793eed8e9"
+        }
+      }
     },
     {
       "gsm": "GSM9226194",
@@ -397,8 +957,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226194/suppl/GSM9226194_P12_LUAD.tar.gz",
       "filename": "GSM9226194_P12_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 147708401,
+      "sha256": "db88f4da085ecf3136b39c68422446d1ab3617f2c63261a27ab7c0a04ca156ab",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -406,7 +966,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 147708401,
+      "extracted_sha256": "db88f4da085ecf3136b39c68422446d1ab3617f2c63261a27ab7c0a04ca156ab",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 74094,
+          "sha256": "ce56d5b9c85bda45fc4d6e34c8081d084bc63fe59131a314dc26a7360a16b0e6"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "b47834015649ddbe40bf34b6f04ac5891373edd87f87eb61671f166c649814dd"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 146339268,
+          "sha256": "30fc6f449bec71a7e9c870272dfd84ddc343b311820bdc304b954264daa3bf89"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "517a9b58475065bf7b9544087f09ecbf1019bd9e2cdc1c17cbf0bfbc8073888a"
+        },
+        "tissue_positions.csv": {
+          "bytes": 561897,
+          "sha256": "56acb4a6312318e653ef81737fe599c687be665e7c7faba6b5a2922e41d5dc3f"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 576155,
+          "sha256": "b83d8f7bd18792149efb6988eeb25b0f6c4314d7c81090bacf5231788c6cd410"
+        }
+      }
     },
     {
       "gsm": "GSM9226193",
@@ -416,8 +1004,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226193/suppl/GSM9226193_P12_AIS.tar.gz",
       "filename": "GSM9226193_P12_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 122415622,
+      "sha256": "0a95a2e882b4c00316560284b8c250260010af26534c6a7b871f8ed928a7bf13",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -425,7 +1013,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 122415622,
+      "extracted_sha256": "0a95a2e882b4c00316560284b8c250260010af26534c6a7b871f8ed928a7bf13",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 65483,
+          "sha256": "a4819c875ae85075f343b78bce637d8811c0287561d9667236b8ec41e56ac52a"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "cb12c41704450095d9cbaa267e5071c065babafdf00e825d64cfb6f644dbf231"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 121054925,
+          "sha256": "4dd9aee40e65f84b132d56fbc87a2d3f1b23aea0bfa733066a2c7dddcced1e60"
+        },
+        "scalefactors_json.json": {
+          "bytes": 204,
+          "sha256": "eb2ada18ebebf0f247bd7fb4c321b6d324f25510be93cc7a3e429607d691ce26"
+        },
+        "tissue_positions.csv": {
+          "bytes": 561985,
+          "sha256": "3a8eccdfe312e56362b62a68d90736ca12103d522ca234b385ae6f5be8c64fc1"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 576243,
+          "sha256": "ca0c71a58aa6e4f05a48cc549acab001b19f54477d509fbc3a6e9c9205875b70"
+        }
+      }
     },
     {
       "gsm": "GSM9226198",
@@ -435,8 +1051,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226198/suppl/GSM9226198_P14_LUAD.tar.gz",
       "filename": "GSM9226198_P14_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 125730422,
+      "sha256": "4cb24810f85c07c36540f72331fdd975d8a211a6a89841960d92bb8c300c87d8",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -444,7 +1060,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 125730422,
+      "extracted_sha256": "4cb24810f85c07c36540f72331fdd975d8a211a6a89841960d92bb8c300c87d8",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 60719,
+          "sha256": "c9fb2d33fc1b3f56d495b85ccfca9ef3a1222df7b36c5b911286ce5ec2e69747"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "eaee1296d9f1df320f54c6766e0aa7fbc2a33b8fe19b9fddba52ac6c25e24e6e"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 124372304,
+          "sha256": "7c24f4a0de84b30f9e834463df8454e81f7e0a26041f4a9a0f7ca6a0dad2167e"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "580f965267a8f911f29f8a86ab79f9bcbbf275c66c208da26fa11393ca989592"
+        },
+        "tissue_positions.csv": {
+          "bytes": 563077,
+          "sha256": "ec3ad8a1aa3d5376a39e705adcc61a39ca1e9d3e502e584e28b34378f231ea51"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 577335,
+          "sha256": "f96a218f4ba150d81e70db5aaa814210114d36248d42f3d380462c27b44fef80"
+        }
+      }
     },
     {
       "gsm": "GSM9226197",
@@ -454,8 +1098,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226197/suppl/GSM9226197_P14_AIS.tar.gz",
       "filename": "GSM9226197_P14_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 97708388,
+      "sha256": "b5fc66f5c98e4aacf8aa3cef089e595238a58f2659939eb90563ebe896153137",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -463,7 +1107,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 97708388,
+      "extracted_sha256": "b5fc66f5c98e4aacf8aa3cef089e595238a58f2659939eb90563ebe896153137",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 64923,
+          "sha256": "19280aa1af172bd96ff4916902120270467baf3fb86ef1bcb3cf9abb3deeb2b4"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "23587bd48006fbe9b2808dd97e9ce9259b0371dfb4c60316a2666f7607ea4e3f"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 96341737,
+          "sha256": "428ee6790ab835c5ab8751f0218702f7748eea5d095c8505480a9ec1e0f154c6"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "521eb2e4efdb4ea23dc0afb3f86b20f6f6006584f2f21c3aaa4bd2c004f0f13a"
+        },
+        "tissue_positions.csv": {
+          "bytes": 565241,
+          "sha256": "0e198638a994947cb39a612563d55cc7ffe39b1f16c369b995fec0f5f73b0ecd"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 579499,
+          "sha256": "f5105d3f5c285287484c8ccf37001ea0b34600a8d18d8d43a3a3e3826dff7170"
+        }
+      }
     },
     {
       "gsm": "GSM9226202",
@@ -473,8 +1145,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226202/suppl/GSM9226202_P16_LUAD.tar.gz",
       "filename": "GSM9226202_P16_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 106932529,
+      "sha256": "bf470ea1c5c9505f2c45069d55c3468d50e0edbad9edd66b9aa81ca80b7ab971",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -482,7 +1154,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 106932529,
+      "extracted_sha256": "bf470ea1c5c9505f2c45069d55c3468d50e0edbad9edd66b9aa81ca80b7ab971",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 41636,
+          "sha256": "ab753f97b554de2e18a6098bc65d561af451731dc5bfaadc36d3d6c8493a4b24"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "0bcfbafbe8f3495f762e366b37f70ca6d780a1b62240458872844e8b2fc247ad"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 105592326,
+          "sha256": "0c8187610eb8d6f13d9234afacdc362b54b79c70aa197e1bc8e32ffc12d35bbf"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "d9a3d319af8f734bb0aca2497906f5ecf837a93e6e55f9ef4c982d99fd66ded6"
+        },
+        "tissue_positions.csv": {
+          "bytes": 563661,
+          "sha256": "e3c0648a2b11029a15b7f466df4868e2df2e2eb56f635a780f08ab83d1b7f853"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 577919,
+          "sha256": "bd3794ced10709be621620334099112728144f7d6f6ad238decfc2d6b7f306fd"
+        }
+      }
     },
     {
       "gsm": "GSM9226201",
@@ -492,8 +1192,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226201/suppl/GSM9226201_P16_AIS.tar.gz",
       "filename": "GSM9226201_P16_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 71230693,
+      "sha256": "e4bf8a6fd5d7aa36f49d23aee1b285c3a9c9ecf21aaa7bf9a765f36126d5fd52",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -501,7 +1201,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 71230693,
+      "extracted_sha256": "e4bf8a6fd5d7aa36f49d23aee1b285c3a9c9ecf21aaa7bf9a765f36126d5fd52",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 70590,
+          "sha256": "d9d50abdae62abc9be0b62a41ddccd52e6e502601fdc787376535250bc04b96f"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "64d9ade6fa6a888fcfccbd88e36d31aa82688017c66f3afc283ed2fd7c56fe27"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 69859678,
+          "sha256": "964ef8b32407df57275998c970646a548704b1bff4a2f3449c0ece41c04187df"
+        },
+        "scalefactors_json.json": {
+          "bytes": 207,
+          "sha256": "c98eb1a860c82e35c5263cea7ead6f03f672a0d04410cd377c2c7a8e322d8b10"
+        },
+        "tissue_positions.csv": {
+          "bytes": 564589,
+          "sha256": "c94238674ed427cbc09417dbb2ab2187730aa4962cd55e1f8b9558ebd4add514"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 578847,
+          "sha256": "e75d9685d9a4513c51ad42b4478e3a853179773141806dba26667979214c4a36"
+        }
+      }
     },
     {
       "gsm": "GSM9226204",
@@ -511,8 +1239,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226204/suppl/GSM9226204_P17_LUAD.tar.gz",
       "filename": "GSM9226204_P17_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 174926474,
+      "sha256": "01b45dbcdbc0b8fd81f5dd294a71dc365ccfb322925015a256272167759c5888",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -520,7 +1248,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 174926474,
+      "extracted_sha256": "01b45dbcdbc0b8fd81f5dd294a71dc365ccfb322925015a256272167759c5888",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 70888,
+          "sha256": "7fe9b245cc630993d5cecd200452d49b84fab0d5c49594a966b591c59aefe322"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "bd196be6675936e3988357417511854e4539f126bbd18dea0f0a49597025a2ba"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 173551694,
+          "sha256": "976045985e1d1f0be9723d8bcb485aefe0cf87eac39ef3d5187ec974d498dc36"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "42ca32a9049e4a9c246ca2a611bba13b8e8175b5896ed683e313eaf39587d1d6"
+        },
+        "tissue_positions.csv": {
+          "bytes": 566323,
+          "sha256": "f8987ee27ab255e6b7723e03549ed2b6604446ec2c5a6ae6fa3c44e8a21ba884"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 580581,
+          "sha256": "5ade90a4b3b4efeceb74c9096b33fa8967673e382faa85e1c44040ed7fc29939"
+        }
+      }
     },
     {
       "gsm": "GSM9226203",
@@ -530,8 +1286,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226203/suppl/GSM9226203_P17_AIS.tar.gz",
       "filename": "GSM9226203_P17_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 82424634,
+      "sha256": "9fccfaebfd1dc7265bff736ec60ce5ae9d60e51e33c24ddc7caab24ff95a7ae9",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -539,7 +1295,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 82424634,
+      "extracted_sha256": "9fccfaebfd1dc7265bff736ec60ce5ae9d60e51e33c24ddc7caab24ff95a7ae9",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 74874,
+          "sha256": "7850f7f0c61b911e8a19a1e8b703ce47a69c8662a504aa46f300c965de9b8545"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "74ceac37fea192f132a2afd5558557581b3c6bd66d25e56d6ef2cc1337be1553"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 81050377,
+          "sha256": "d8033d5d0a8d62cee519355a198e5037836f4b15a6ba8dad11fdcdb2893686a5"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "d894d2d21165f60e089613766ad564f08efaaa2abe0f15246d10b1d5ab0d3d64"
+        },
+        "tissue_positions.csv": {
+          "bytes": 564069,
+          "sha256": "12d8c9743de15a63d041ca6bc01cf495c6fe5ff8bcc265957a2ec474d9ebd997"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 578327,
+          "sha256": "fd68eab2c5cefae77730b13df80bbf63944666c7ddd00b1d6f0040da0d2adc65"
+        }
+      }
     },
     {
       "gsm": "GSM9226208",
@@ -549,8 +1333,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226208/suppl/GSM9226208_P19_LUAD.tar.gz",
       "filename": "GSM9226208_P19_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 196885172,
+      "sha256": "ba7590986f52a4fca0d1c74a4ff91a2fd56bf4c8e05690ec88e90341dd4a795f",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -558,7 +1342,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 196885172,
+      "extracted_sha256": "ba7590986f52a4fca0d1c74a4ff91a2fd56bf4c8e05690ec88e90341dd4a795f",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 66199,
+          "sha256": "6e4a30fdb0db5469242beb3a4bf6e84f8b463637ad7fb283a8ccc2a1a16baeea"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "138c3eaf447eb12cdc4e3c4ae7f35f0426b8a64f09fa71aebc3e2301ed6fa204"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 195521234,
+          "sha256": "29d416dc015a3dea4508ca1166f29ccbc699b41e2ab7c9a6e4f4489821e89e66"
+        },
+        "scalefactors_json.json": {
+          "bytes": 207,
+          "sha256": "1bdbc4d0edc1fe60537cd35792291a05b1037c7930507bf3d7ef8f8bd9453480"
+        },
+        "tissue_positions.csv": {
+          "bytes": 563246,
+          "sha256": "47bfe63738e4278a932bb04804f6a340ac3768dae8cdcb3eae72ece6fcd8fdea"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 577504,
+          "sha256": "4011a422f7e3d45aa74e99205b32c20e830ee0a4ea9101f6cf49901bf32c4aa4"
+        }
+      }
     },
     {
       "gsm": "GSM9226207",
@@ -568,8 +1380,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226207/suppl/GSM9226207_P19_AIS.tar.gz",
       "filename": "GSM9226207_P19_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 175079269,
+      "sha256": "c3281ae18cdca9ff870d98c441dc9fcfac0fa1ee655a1fc2d68839f693b0affd",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -577,7 +1389,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 175079269,
+      "extracted_sha256": "c3281ae18cdca9ff870d98c441dc9fcfac0fa1ee655a1fc2d68839f693b0affd",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 72705,
+          "sha256": "8d23765deb3dcc33d3ce17d66397fabaa9000e4696ed5a4f65190662c0b8084b"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "8bdc5cdb32fddd3d7dde5db803b985bbbb67f9d3690a948b14593f1f05774fa5"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 173706090,
+          "sha256": "0390694cdff0281133b34980c8186b00726faa3103d5b0eacf2233f69910038d"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "ff59d775710197adb850004f8d4f6d099d1e044f0bd68de1a1a5a80c5d298974"
+        },
+        "tissue_positions.csv": {
+          "bytes": 564614,
+          "sha256": "942e0c382db22057c62484c6b52d488ccf8e47eae1f97b5bb96293d65410e5a9"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 578872,
+          "sha256": "3a9b0679889d7975b37fd84f30fb7f9e0bcbf145c3c1a65507e0d9b4cee9c079"
+        }
+      }
     },
     {
       "gsm": "GSM9226210",
@@ -587,8 +1427,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226210/suppl/GSM9226210_P20_LUAD.tar.gz",
       "filename": "GSM9226210_P20_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 305980295,
+      "sha256": "66b247de941d07b64f2733c05072dbc0fa8c99f09f7eb13e31c748615a064cbe",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -596,7 +1436,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 305980295,
+      "extracted_sha256": "66b247de941d07b64f2733c05072dbc0fa8c99f09f7eb13e31c748615a064cbe",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 71319,
+          "sha256": "f9c7291f333c659b80cc955195ad6fa34723cf557243e33b4045bb09acfed9b5"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "83255aec76131e5a99167227fa8588c460929eba3d2a4f9b32bd64de6295dc76"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 304609641,
+          "sha256": "00f1094ae738d0ef0591f983788af2d8c9617a1abae1b9b8d057f8ed71495128"
+        },
+        "scalefactors_json.json": {
+          "bytes": 203,
+          "sha256": "9dc274c103f649dbda714f6dd35c6c77129dc1b48f6708f04676e79f706b3b4d"
+        },
+        "tissue_positions.csv": {
+          "bytes": 564046,
+          "sha256": "1839bff3c3b814a4815f747446cea121b9573c51bb105b3732e9290a4b196a51"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 578304,
+          "sha256": "18c85a42510c9c74471770e9649cce931f0f12bb1f685ceac52f602eb8c9cdf1"
+        }
+      }
     },
     {
       "gsm": "GSM9226209",
@@ -606,8 +1474,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226209/suppl/GSM9226209_P20_AAH.tar.gz",
       "filename": "GSM9226209_P20_AAH.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 246750035,
+      "sha256": "03ee8e581192e7699ab96f1b44758dc6f4554c9d9a1a5a707f95cfd093e822cd",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -615,7 +1483,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 246750035,
+      "extracted_sha256": "03ee8e581192e7699ab96f1b44758dc6f4554c9d9a1a5a707f95cfd093e822cd",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 64848,
+          "sha256": "6b13d6994f4646e7d51c96933c516a9a57e4210198d1e9b011371b6c74fc7058"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "842d70ad05658efae31379acb56b1974355f787fc1b870b6da780addd599f1b9"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 245387231,
+          "sha256": "21f904b70aa5c792b6c0dba3293d797ea478d0c510f7e590b8bbb15cf275becc"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "f9de33914bcba526f913af94dd4bf6bcd7bbb2625915e3fef6b3fa6d04e75337"
+        },
+        "tissue_positions.csv": {
+          "bytes": 563355,
+          "sha256": "85b84775624e176a2c45e83aeae3f8c0ca00b991571576a6fc5724628eb7bd8d"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 577613,
+          "sha256": "f8a4dd92ac29b08d347af3efe3bb33b027575f3222a0ca9aa7104928cc0bc894"
+        }
+      }
     },
     {
       "gsm": "GSM9226213",
@@ -625,8 +1521,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226213/suppl/GSM9226213_P21_LUAD.tar.gz",
       "filename": "GSM9226213_P21_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 241706238,
+      "sha256": "b1694f13660b5b6270ee88d2ec83accb06fb20b5e0e414ae8da738fe5f9bea74",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -634,7 +1530,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 241706238,
+      "extracted_sha256": "b1694f13660b5b6270ee88d2ec83accb06fb20b5e0e414ae8da738fe5f9bea74",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 69987,
+          "sha256": "54391993456c4fdb5682676c6357a8ea9d2156e969fd9bcf858b7f11a95becd6"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "3a8014a13644f5704492b55fc163aa2b61b1ac417ad507931b0678d89d5a4450"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 240334573,
+          "sha256": "d936ea8e1dceee888293e2097742b6a66f24fa8721ea1257f7522581877bfbba"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "0624faf2ea9d5ac6d9eb33c12a629d534d95669f24426ed8eb083b3927328f4d"
+        },
+        "tissue_positions.csv": {
+          "bytes": 565216,
+          "sha256": "688af447e8cc0d791d29d31ff3ae5ec1eb0e0d25e409fd8d7a9c4714ea65ab96"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 579474,
+          "sha256": "ee14a9805ca679601c52d3790a53a42a653fc25ff8e23ecff1d6cbf64b98c294"
+        }
+      }
     },
     {
       "gsm": "GSM9226211",
@@ -644,8 +1568,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226211/suppl/GSM9226211_P21_AIS.tar.gz",
       "filename": "GSM9226211_P21_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 219584327,
+      "sha256": "ff8c2e82f32c2fff9c1e44eaf9eb3a08f25262da13ff33a8bf67a8a1446aea9f",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -653,7 +1577,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 219584327,
+      "extracted_sha256": "ff8c2e82f32c2fff9c1e44eaf9eb3a08f25262da13ff33a8bf67a8a1446aea9f",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 70071,
+          "sha256": "70151a8e5e68e74f73e1fda28818b65d08e4728882aefbe5a7e4e40df55eb6c1"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "ff196d3db86043cba4309fe1df8df78afe7551b60797ea6b521688067ea256f9"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 218215242,
+          "sha256": "d3987ea62f51e7df0f2aeb507133949a2ad464634c85ae23a3e1956a70384b08"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "8a1201e64c478c99c77a579d65a6510d4a5602ab9201d0f00d5f8125ddc6d1ad"
+        },
+        "tissue_positions.csv": {
+          "bytes": 563884,
+          "sha256": "50ddae2ccdbc8d2e9760a3e71d2659e482ae5f9402679e627ad8247a8e1a12c8"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 578142,
+          "sha256": "def9c72ef73b56b674ea5bf9248e056d647fde5562ca8ba21c97e74d7b327fd5"
+        }
+      }
     },
     {
       "gsm": "GSM9226212",
@@ -663,8 +1615,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226212/suppl/GSM9226212_P21_AIS-1.tar.gz",
       "filename": "GSM9226212_P21_AIS-1.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 190642173,
+      "sha256": "2a67a912010204e49acc4d30f9d7015dd9a1d3707a898896438bccb29ca7104d",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -672,7 +1624,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 190642173,
+      "extracted_sha256": "2a67a912010204e49acc4d30f9d7015dd9a1d3707a898896438bccb29ca7104d",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 67886,
+          "sha256": "d155e4dbf96f2053e181d5b89b576bd691b0e85da9433ab9dbb676e1936081e0"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "b04d3d623c76697cfea540a93f2956c75ad311edf796b16de7d9d640cefa2376"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 189277806,
+          "sha256": "9fa558ba6218880f8499dd251494b50420087410e4309b9d51f3f8cacb2d1928"
+        },
+        "scalefactors_json.json": {
+          "bytes": 207,
+          "sha256": "4637bf3c1ea039ccb3e7b03e2f0c01b743872c8d0634ebfb9e4f97bfc097a720"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562617,
+          "sha256": "69ebeb8664b94d64655fbb498d194c252525c8adde4ea246c8d8ac6c5f21a7f4"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 576875,
+          "sha256": "276118051422b8dbd50e18d21734bf8687c62972e702de56f62f0a877afa713c"
+        }
+      }
     },
     {
       "gsm": "GSM9226216",
@@ -682,8 +1662,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226216/suppl/GSM9226216_P22_LUAD.tar.gz",
       "filename": "GSM9226216_P22_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 191500722,
+      "sha256": "cfc46201537ccb827915bc838b1317482f4d3d55a00c35ee43556973d60fcddb",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -691,7 +1671,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 191500722,
+      "extracted_sha256": "cfc46201537ccb827915bc838b1317482f4d3d55a00c35ee43556973d60fcddb",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 64459,
+          "sha256": "a47b62836e18a13b52fe98873f8e304ad8e43f45d46fdac5a323478f130d7cda"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "dca233c72f8d8740a4095df0fa8718fa93d02a13790d8b68f886b058e99a0d23"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 190138176,
+          "sha256": "bb0c05b308bae3ebf02300e6c1548d7695bef82c354f9ff0e089cee7120eca0f"
+        },
+        "scalefactors_json.json": {
+          "bytes": 207,
+          "sha256": "4599a3b47978fca4068a509d946fea3df0861192dfe4fa0f23e3a17b037224d8"
+        },
+        "tissue_positions.csv": {
+          "bytes": 563420,
+          "sha256": "c32fd22134eaf4635895911eb042d9a24d3fc520913250ccd6ced00f110a6b1c"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 577678,
+          "sha256": "c06dd1ebafd1423db4591ae1f43d7cd3d2a54a6c50050d0cebe0740f796b5cc4"
+        }
+      }
     },
     {
       "gsm": "GSM9226214",
@@ -701,8 +1709,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226214/suppl/GSM9226214_P22_AAH.tar.gz",
       "filename": "GSM9226214_P22_AAH.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 90290537,
+      "sha256": "b6621554dc48b008097d9520d75cd8e00a2641a640deb10a2286a1c070ba0cf9",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -710,7 +1718,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 90290537,
+      "extracted_sha256": "b6621554dc48b008097d9520d75cd8e00a2641a640deb10a2286a1c070ba0cf9",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 42542,
+          "sha256": "7852a434fdf5651fa823999d58cb4e1890b3287cb8ab28fa4b2e770d7f4e21a8"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "d3614916e70aceb894414fdb3712a581515e38372937b18abf086602d2624290"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 88954831,
+          "sha256": "2bfa9714cc20e00fa45a30f884e449f60c43302116e88772d68ade80c9a81cae"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "d1f235e6355991e98fff52dd33bd8b3e05989fbc2128d8ac72b06142de1ff62a"
+        },
+        "tissue_positions.csv": {
+          "bytes": 560959,
+          "sha256": "d65f27c39bee1cce01fe480f83436f4f3c4f7fb740e5d1da260ec8cf6d3d331e"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 575217,
+          "sha256": "b3005138b58588b1f7bf557212710fc2dc45689ed4b6fc06c5024053650eb121"
+        }
+      }
     },
     {
       "gsm": "GSM9226215",
@@ -720,8 +1756,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226215/suppl/GSM9226215_P22_AIS.tar.gz",
       "filename": "GSM9226215_P22_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 156667950,
+      "sha256": "e95a77961749deaf8c6c05b07c080033b82628a7be5c274370c38d80f9c7b393",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -729,7 +1765,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 156667950,
+      "extracted_sha256": "e95a77961749deaf8c6c05b07c080033b82628a7be5c274370c38d80f9c7b393",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 67683,
+          "sha256": "86e77ecd13f906f5af027616761596e93d9da86293c1342a92d76a3601c5b50b"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "f5220a5f3dc1003bb62a360e81322edf48d2ac74f7b5fcfae9925a7ce98d1659"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 155300818,
+          "sha256": "f854c3f2076c508256145d25a35144bfef9fb8e651b9473d9e90532c71a04fbe"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "a15fb1ceeae51bf8d5c9fdadb8fb79aa0a8f75fb6c94ebf3e98de0b29511d252"
+        },
+        "tissue_positions.csv": {
+          "bytes": 564102,
+          "sha256": "be64d8beb7d41c0e2235df19cedce69ba54b3880e5ef4c2e6cedffcc8cfd0804"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 578360,
+          "sha256": "2fa1a7cb2b9588f8e061bbb407d8dca4b44f54ba5c8c81508020618327133eb1"
+        }
+      }
     },
     {
       "gsm": "GSM9226219",
@@ -739,8 +1803,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226219/suppl/GSM9226219_P23_LUAD.tar.gz",
       "filename": "GSM9226219_P23_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 135741205,
+      "sha256": "819f6ff0d69c90e4d4367a60d8ad97ed88c361f12c47388c75e4417d29938f2a",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -748,7 +1812,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 135741205,
+      "extracted_sha256": "819f6ff0d69c90e4d4367a60d8ad97ed88c361f12c47388c75e4417d29938f2a",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 57726,
+          "sha256": "8dd423c70b8b3f997255e27429cdb957d05bf97fded5eb99b99dc4167b465c4d"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "5eabca86c32c0abe41cf7aaa2562410c667962e0f101f343f6babaa63cefea5d"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 134389816,
+          "sha256": "5cf5406604d57ce7e2d1698f20b2b4a3f0cbfbe097d80516e51777e5cde8cc4c"
+        },
+        "scalefactors_json.json": {
+          "bytes": 205,
+          "sha256": "a767723de933b0f4eb1d0d9c5d0eaebe6ef8695f2b8a954bf6b514912c86535c"
+        },
+        "tissue_positions.csv": {
+          "bytes": 561209,
+          "sha256": "ff71fafe490bebcb9ae7e89a26e58d7bb6a89b1a7a9e0ea58cc9113453b7d945"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 575467,
+          "sha256": "b9d385c6fb57b9d073a9f5b960cad58353c0863c4613eef915f938b16db9d123"
+        }
+      }
     },
     {
       "gsm": "GSM9226217",
@@ -758,8 +1850,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226217/suppl/GSM9226217_P23_AIS.tar.gz",
       "filename": "GSM9226217_P23_AIS.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 90581306,
+      "sha256": "2feb87a412a54ed33190de4f0696efc6a2099a6f7002c2baf658754dae4da393",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -767,7 +1859,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 90581306,
+      "extracted_sha256": "2feb87a412a54ed33190de4f0696efc6a2099a6f7002c2baf658754dae4da393",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 53111,
+          "sha256": "aafb161cdefeef0dafeb4fbb54123d83dd7f050a6425a9b583aade1c62c1f8df"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "58ee61670fcd11f2f31240ebb594181e29ba2603c6df90886802994dfa430c65"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 89235538,
+          "sha256": "2f4e600461b9fad9cdbe71a5d082f2c2850ccb057e66f8395da9f33aa62d4973"
+        },
+        "scalefactors_json.json": {
+          "bytes": 207,
+          "sha256": "2a8978095520c3eb82d2272a57567309cdb4720035dd50ac0a2803eb5e78b63d"
+        },
+        "tissue_positions.csv": {
+          "bytes": 560705,
+          "sha256": "37d1da8c51a5b92efea28668bdcd4cd708df2530a50811946991b6fd75355893"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 574963,
+          "sha256": "3cefed79eddf7ed3f42d5399e61c5d10358fc9b9d4336e811b2c12109019602b"
+        }
+      }
     },
     {
       "gsm": "GSM9226218",
@@ -777,8 +1897,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226218/suppl/GSM9226218_P23_AIS-1.tar.gz",
       "filename": "GSM9226218_P23_AIS-1.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 108677419,
+      "sha256": "73ccd51574f90016ee4644cf1be1e1c6ef25017ac1037f4acc0d7ba40f89be9b",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -786,7 +1906,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 108677419,
+      "extracted_sha256": "73ccd51574f90016ee4644cf1be1e1c6ef25017ac1037f4acc0d7ba40f89be9b",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 57300,
+          "sha256": "701281ff437c96f0e537d3e2499338a4a5ef3a46126f8a9b84724f7b2f721d59"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "6e1479e19be1fdb70adb78c60a8e8989e6b5d3bf242158697e3e5dbaeeaefa9d"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 107325336,
+          "sha256": "825b126c81792dac4c7352416363b0f6dfd6078820603ec67cdda01d76ad6ca7"
+        },
+        "scalefactors_json.json": {
+          "bytes": 203,
+          "sha256": "7d5f21f44c114232ef5e4335854dce3093ff87ae44025e217e6a69bec93886ea"
+        },
+        "tissue_positions.csv": {
+          "bytes": 561770,
+          "sha256": "5cd0486b14ef076416fc8c90b27a5b338dc7501c88f3458d4b9ef83d90fbcd66"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 576028,
+          "sha256": "25dbbd77cc342f0ba775f32d37f7211927f080fe5170e75e5df12a2020c28022"
+        }
+      }
     },
     {
       "gsm": "GSM9226221",
@@ -796,8 +1944,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226221/suppl/GSM9226221_P24_LUAD.tar.gz",
       "filename": "GSM9226221_P24_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 140373176,
+      "sha256": "82bef5b5305d85a0697aed907be7040db6ed557ed75dba6ad6b81397f5220ce6",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -805,7 +1953,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 140373176,
+      "extracted_sha256": "82bef5b5305d85a0697aed907be7040db6ed557ed75dba6ad6b81397f5220ce6",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 33965,
+          "sha256": "a50c02ff70aeed4bdb5de521cb7f3c2c8fd42563da5efc50f9a4f9714d866c6c"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "51c0d061ed40b14cab08d83894cd2ddc6a817705a085973819279e8e3318854e"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 139043441,
+          "sha256": "167ab3af5f13c70f156c8a398f6d09d9b3a12ddffe216cfe30317bd6780bd90c"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "9fd1cb4ebc8201ec0d08afa8f7f7b94a1aeecdab4110b719bf64b96402d3885c"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562262,
+          "sha256": "119a8aeb7938b7c816f0663286bb9f31f0cd78fc50b6898ca3ace854e69810ed"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 576520,
+          "sha256": "55ac9ec44863ebc41d65867f183995acf69814631b70a15fb37b82e84b7ef900"
+        }
+      }
     },
     {
       "gsm": "GSM9226220",
@@ -815,8 +1991,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226220/suppl/GSM9226220_P24_AAH.tar.gz",
       "filename": "GSM9226220_P24_AAH.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 82493586,
+      "sha256": "7535f041c2421e9c2759b1834a52da1907ed43583608727f4e99f1103696732f",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -824,7 +2000,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 82493586,
+      "extracted_sha256": "7535f041c2421e9c2759b1834a52da1907ed43583608727f4e99f1103696732f",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 36448,
+          "sha256": "ccee26736950d41fe347979446767d9d1e823bbc71803ec83dc44d7c2e3e1c83"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "16af1bfaa902693c47cf4c358d6ff03d19591e689017b84a908b538d2c5aec64"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 81161516,
+          "sha256": "82da4f41fc5ce5d1d2a17eb0bbe45536368571c1464ddc34d7b38af5ad950ec7"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "28c45bf5323d83a71f78bc294d56ed93cf0e1b7dac9b60cd5dfa8d1b2ce95111"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562188,
+          "sha256": "047633a66901e585edf33722a5408ebae38273190150e51198f8fe07546b9507"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 576446,
+          "sha256": "627acf233723626c84460dbcd7cdbc4da2072b30f24fa8d87b4b7ecd4a6b36f5"
+        }
+      }
     },
     {
       "gsm": "GSM9226223",
@@ -834,8 +2038,8 @@
       "group": "LUAD",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226223/suppl/GSM9226223_P25_LUAD.tar.gz",
       "filename": "GSM9226223_P25_LUAD.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 78516546,
+      "sha256": "dce1f482256b5502404f4d33f6854b9d6d243b126379ffbf6378d176a6425a0a",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -843,7 +2047,35 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 78516546,
+      "extracted_sha256": "dce1f482256b5502404f4d33f6854b9d6d243b126379ffbf6378d176a6425a0a",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 20954,
+          "sha256": "a7a4f67561a448370cc839f0095dd761404075eaaba338f9e93d2abd93bdd92c"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "7d6568ac3b332574dff6b2e4057dde8c91f559fcdf12006897a4021ce72f39b5"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 77201854,
+          "sha256": "ad77f5c1e89be933e6f432381b0c525fde3d40372f93f41dc6bff453e3e95317"
+        },
+        "scalefactors_json.json": {
+          "bytes": 206,
+          "sha256": "a507353752fe9ae92e00a996e8e37690f374c63caec1d14c34e365ed9059de41"
+        },
+        "tissue_positions.csv": {
+          "bytes": 561246,
+          "sha256": "19e518f769874d6b28dfd84c99ff0fac97aa9d5110e4a54d777445f0ad0ae9e2"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 575504,
+          "sha256": "73b02d99314abd680ebb74b6b78ddd5e81cb118c3b28de1be061b2527a45808a"
+        }
+      }
     },
     {
       "gsm": "GSM9226222",
@@ -853,8 +2085,8 @@
       "group": "Preinvasive",
       "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226222/suppl/GSM9226222_P25_AAH.tar.gz",
       "filename": "GSM9226222_P25_AAH.tar.gz",
-      "bytes": 0,
-      "sha256": "cached_extracted",
+      "bytes": 87300662,
+      "sha256": "bdd1df42a6c268cb184f88078ed6dd6959e3771e3cb5a4da2ac8e1b6a60509da",
       "extracted_files": [
         "barcodes.tsv.gz",
         "features.tsv.gz",
@@ -862,7 +2094,36 @@
         "scalefactors_json.json",
         "tissue_positions.csv",
         "tissue_positions_list.csv"
-      ]
+      ],
+      "extracted_bytes": 87300662,
+      "extracted_sha256": "bdd1df42a6c268cb184f88078ed6dd6959e3771e3cb5a4da2ac8e1b6a60509da",
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 49559,
+          "sha256": "1cc5adcfe1b533233ceaf0de51f2a2be41668b6be67b97d00c3e6679c6a93e0b"
+        },
+        "features.tsv.gz": {
+          "bytes": 156782,
+          "sha256": "2c6c7ddde4259f3fa3b77cfec8183fbf35e80245d43cd1f7e3b3606381c3d591"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 85953954,
+          "sha256": "8481739412a27a594a87c02d0d1cc4b5152864a44f38b96ae97a3b60fabd95e3"
+        },
+        "scalefactors_json.json": {
+          "bytes": 207,
+          "sha256": "600f5d8acef09c76bc1fa817d5435aa12c05ee425f776aad65dbea22af5f5429"
+        },
+        "tissue_positions.csv": {
+          "bytes": 562951,
+          "sha256": "9b5eb80a4087213805c1f7bcaa1adf9425a93fcae0b3e9d81c2bb8e8571d95ee"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 577209,
+          "sha256": "29a9525bfc49e22aec08f4b683e3c10b334091853a8b1e0bcad04dab79c5c067"
+        }
+      }
     }
-  ]
+  ],
+  "total_extracted_bytes": 6204391645
 }

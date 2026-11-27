@@ -1,4 +1,4 @@
-# PhysWave (v0.1.0)
+# PhysWave (v0.2.0)
 
 **Alignment-free multi-scale inference of differential spatial remodeling in tissue cohorts**
 
@@ -9,7 +9,7 @@
 
 ## Overview
 
-`PhysWave` is a lightweight, alignment-free, clustering-free, CPU-efficient Python framework for patient-replicated statistical inference of **multi-scale differential spatial remodeling** across unaligned, geometrically heterogeneous spatial transcriptomics cohorts.
+`PhysWave` is a lightweight, alignment-free, clustering-free, CPU-efficient Python framework for patient-replicated statistical inference of **multi-scale differential spatial remodeling** across unaligned, geometrically heterogeneous spatial transcriptomics cohorts. Benchmarked across simulated cohorts, official Bioconductor R comparators (`DESpace2`, `nnSVG`, `edgeR`, `DESeq2`), and five public cohorts totaling **3.87 million** cells and spots across four platforms (10x Visium, Visium CytAssist, 10x Xenium 5K [44 patients / 3.25M cells under 0.99 GiB RAM], Stereo-seq, and CosMx SMI).
 
 ### Key Methodological Advances
 1. **Physical-Unit Finite-Volume Diffusion Operator** ($L = M^{-1/2} S M^{-1/2}$, units $\mu\mathrm{m}^{-2}$) with no-flux tissue/hole boundaries and wavelength-indexed bandpass wavelets ($h_m(\lambda) = e t_m \lambda e^{-t_m \lambda}$) evaluated via a shared Chebyshev polynomial recurrence ($O(K|E|)$, no eigendecomposition).

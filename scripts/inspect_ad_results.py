@@ -3,9 +3,9 @@ import json
 from pathlib import Path
 import pandas as pd
 
-res_path = Path(r"D:\physwave_paper\results\ad_gse220442_physwave.json")
-exp_path = Path(r"D:\physwave_paper\results\ad_gse220442_explorer.json")
-pb_path = Path(r"D:\physwave_paper\data\derived\baselines_GSE220442\pseudobulk_ebayes.csv")
+res_path = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_physwave.json")
+exp_path = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_explorer.json")
+pb_path = (Path(__file__).resolve().parent.parent / r"data\derived\baselines_GSE220442\pseudobulk_ebayes.csv")
 
 d = json.loads(res_path.read_text(encoding="utf-8"))
 e = json.loads(exp_path.read_text(encoding="utf-8"))

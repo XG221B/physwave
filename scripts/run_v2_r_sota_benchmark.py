@@ -17,7 +17,7 @@ from scipy import io as sio
 from scipy import sparse
 from scipy.stats import spearmanr
 
-ROOT = Path(r"D:\physwave_paper")
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 

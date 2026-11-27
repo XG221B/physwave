@@ -90,7 +90,7 @@ def main() -> None:
     label_offsets = {
         "MX1": (0.45, 0.35),
         "ATF3": (0.45, -0.45),
-        "PLTP": (-1.6, 0.25),
+        "PLTP": (-1.15, -0.05),
         "MDK": (0.30, 0.30),
         "SPP1": (0.30, -0.45),
         "TOP2A": (0.30, 0.15),
@@ -110,8 +110,9 @@ def main() -> None:
               bbox=dict(boxstyle="round,pad=0.25", fc="#F8FAFC", ec="#CBD5E1", alpha=0.92))
     ax_a.set_xlabel(r"Paired edgeR mean DE ($-\log_{10} p$)")
     ax_a.set_ylabel(r"PhysWave spatial ($-\log_{10} \min_m p_{\mathrm{EB}}$)")
+    ax_a.set_ylim(-0.2, 6.75)
     ax_a.set_title("a   Spatial remodeling vs. mean DE (20 paired pts)", loc="left", fontsize=8.1)
-    ax_a.legend(loc="upper right", fontsize=5.0, frameon=True, facecolor="white", edgecolor="#E5E7EB", framealpha=0.92)
+    ax_a.legend(loc="upper left", fontsize=4.9, frameon=True, facecolor="white", edgecolor="#E5E7EB", framealpha=0.92)
 
     # --- Panel B: All 11 Strict Omnibus Randomization BH-FDR < 0.05 Genes ---
     ax_b = fig.add_subplot(gs[0, 1])
