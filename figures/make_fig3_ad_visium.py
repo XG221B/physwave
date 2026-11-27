@@ -13,9 +13,10 @@ from scipy import sparse
 
 from plot_style import PALETTE, apply_pub_style, save_figure
 
-RES_DIR = Path(r"D:\physwave_paper\results")
-READY_DIR = Path(r"D:\physwave_paper\data\derived\GSE220442_ready")
-OUT_DIR = Path(r"D:\physwave_paper\figures")
+ROOT = Path(__file__).resolve().parent.parent
+RES_DIR = ROOT / "results"
+READY_DIR = ROOT / "data" / "derived" / "GSE220442_ready"
+OUT_DIR = ROOT / "figures"
 
 
 def _norm_cp10k_gene(adata: ad.AnnData, gene: str) -> np.ndarray:

@@ -16,7 +16,7 @@ from .cohort import (analyze_cohort, aggregate_patients, patient_randomization, 
 from .simulate import simulate_cohort, SCENARIOS
 from .pathways import signed_field, common_gene_universe
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 
 def _grid_for(adata, section):

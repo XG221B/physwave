@@ -26,6 +26,16 @@
 
 \clearpage
 
+\section*{Supplementary Figure S2}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/figs2_v2_benchmarks.pdf}
+  \caption{\textbf{Official Bioconductor R SOTA benchmarks and 1,000-cohort measured-library / VST normalization ablation.} \textbf{a}, Head-to-head 10v10 NB simulation comparing official \texttt{DESpace2} (\texttt{DESpace 2.4.1::dsp\_test} QLF, 100 cohorts/scenario, 4 spatial domains) against clustering-free PhysWave HF-nugget ($p=2$) on known-exposure linear counts and realistic measured \texttt{log1p(CP10K)} counts. \textbf{b}, 1,000-cohort measured-library (200 genes, $\sim 10{,}204$ counts/site, $76.1\%$ background) and Anscombe VST normalization ablation showing pure mean-shift FPR ($p\le 0.05$), micro-scale $40\,\mu\mathrm{m}$ BH-FDR TPR, and boundary $D_\partial$ BH-FDR TPR. \textbf{c}, Single-thread CPU speed comparison between PhysWave (4,000 nodes $\times$ 1,000 genes, $1.62\,\mathrm{s}$) and official \texttt{nnSVG 1.16.1} on Visium slide \texttt{1\_1} (4,225 spots; $113.08\,\mathrm{s}$ measured for 50 HVGs, extrapolated to $2{,}262\,\mathrm{s}$ for 1,000 genes; $>1{,}390\times$ speedup).}
+\end{figure}
+
+\clearpage
+
 \section*{Supplementary Tables}
 
 \begin{table}[htbp]
@@ -66,16 +76,16 @@ Pseudobulk MeanDE & 4.88 & 97.88 & 100.00 & 21.13 / 21.13 & 0.25 (0.515) & --- &
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Four-platform real spatial cohort summary, deduplicated FDR $<0.05$ significant call counts, and measured PhysWave CPU footprint.} All runs executed on Intel Core i5-13500HX (15.7 GiB RAM). Spot Wilcoxon tests per-gene expression distributions on 150--300 HVGs (using 25,293, 60,000, 52,909, and 30,000 spots/cells respectively); Moran $t$ counts gene$\times$radius pairs (BH per radius); PB eBayes tests full common genes; PhysWave EB reports the union of per-wavelength BH $<0.05$ genes (Stereo-seq joint 6,000-test BH $=19$ unique genes / 23 pairs; exact omnibus BH $=0$ across all cohorts). Visium retains all 25,293 \texttt{in\_tissue=1} spots (including 245 \texttt{Noise} spots) and historical Visium wall/RSS was not archived. $^{*}$CosMx uses 6 spatial FOV blocks (24 FOVs) with marker-inferred labels from an unannotated merged GEO slide.}
+\caption{\textbf{Four-platform real spatial cohort summary (3,362,799 total input cells and spots), deduplicated FDR $<0.05$ significant call counts (including official Bioconductor R \texttt{edgeR 4.10.7} and \texttt{DESeq2 1.52.0}), and measured PhysWave CPU footprint.} All runs executed on Intel Core i5-13500HX (15.7 GiB RAM). Spot Wilcoxon tests per-gene expression distributions on 150--300 HVGs (Xenium spot Wilcoxon and Moran $t$ evaluated on the 12-patient subset; PhysWave and R baselines on all 44 patients); PhysWave EB reports the union of per-wavelength BH $<0.05$ genes (Stereo-seq joint 6,000-test BH $=19$ unique genes / 23 pairs; exact omnibus BH $=0$ across all cohorts). $^{*}$CosMx uses 6 spatial FOV blocks (24 FOVs) with marker-inferred labels from an unannotated merged GEO slide.}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllrrrrrrr}
 \toprule
-Cohort & Platform & Replication Units & Input / Tiled & Spot Wilcoxon & Moran $t$ & PB eBayes & PhysWave EB & Wall / Peak RSS \\
+Cohort & Platform & Replication Units & Input / Tiled & Spot Wilcoxon & edgeR / DESeq2 & PB eBayes & PhysWave EB & Wall / Peak RSS \\
 \midrule
-\texttt{GSE220442} & 10x Visium & 3 AD / 3 Ctrl donors & 25,293 / 25,293 & 137/150 & 0/450 & 689/22,864 & 0/2,512 & --- \\
-\texttt{GSE348499} & 10x Xenium 5K & 6 pCR / 6 RD patients & 678,815 / 678,513 & 261/300 & 0/900 & 18/5,001 & 0/2,000 & 252.6 s / 0.88 GiB \\
-\texttt{STDS0000056} & Stereo-seq & 3 15DPI / 3 2DPI sections & 52,909 / 52,909 & 289/300 & 2/900 & 9,086/18,804 & 22/2,000 & 85.1 s / 0.56 GiB \\
-\texttt{GSE346380}$^{*}$ & CosMx SMI & 3 LUAD / 3 Norm blocks$^{*}$ & 32,715 / 32,715 & 291/300 & 6/900 & 1,246/6,519 & 0/1,500 & 16.5 s / 0.35 GiB \\
+\texttt{GSE220442} & 10x Visium & 3 AD / 3 Ctrl donors & 25,293 / 25,293 & 137/150 & 0 / 16 (of 2,512) & 689/22,864 & 0/2,512 & --- \\
+\texttt{GSE348499} & 10x Xenium 5K & 25 pCR / 19 RD patients & 3,251,882 / 3,250,599 & 261/300 & 7 / 13 (of 5,001) & 0/5,001 & 0/2,000 & 771.5 s / 0.98 GiB \\
+\texttt{STDS0000056} & Stereo-seq & 3 15DPI / 3 2DPI sections & 52,909 / 52,909 & 289/300 & 1,215 / 1,374 (of 2,000) & 9,086/18,804 & 22/2,000 & 85.1 s / 0.56 GiB \\
+\texttt{GSE346380}$^{*}$ & CosMx SMI & 3 LUAD / 3 Norm blocks$^{*}$ & 32,715 / 32,715 & 291/300 & --- & 1,246/6,519 & 0/1,500 & 16.5 s / 0.35 GiB \\
 \bottomrule
 \end{tabular}%
 }
@@ -83,16 +93,36 @@ Cohort & Platform & Replication Units & Input / Tiled & Spot Wilcoxon & Moran $t
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Strictly nested leave-one-patient-out (LOPO) pCR response classification in the 12-patient Xenium TNBC subset (\texttt{GSE348499}, 6 pCR vs.\ 6 RD).} Exact one-sided permutation $p$-values test each model against random labels across all 924 balanced assignments with in-fold feature reranking and refitting; Holm-adjusted $p=0.234$ across all six configurations.}
-\small
-\begin{tabular}{lccc}
+\caption{\textbf{Strictly nested leave-one-patient-out (LOPO) pCR response classification across all 44 Xenium TNBC patients (\texttt{GSE348499}, 25 pCR vs.\ 19 RD; 3,251,882 input cells).} Permutation $p$-values use 1,999 in-fold label permutations (+1 correction; all Holm $p\ge 0.96$). Paired $\Delta\mathrm{AUC}$ (Combined $-$ Pseudobulk) reports 10,000-replicate stratified patient bootstrap 95\% CIs and two-sided 19,999-swap $p$-values.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
 \toprule
-Feature budget & PhysWave $150\,\mu\mathrm{m}$ & Pseudobulk Mean DE & Combined (PhysWave + PB) \\
+Feature budget & PhysWave $150\,\mu\mathrm{m}$ & Pseudobulk Mean DE & Combined (PhysWave + PB) & Paired $\Delta\mathrm{AUC}$ (95\% CI; $p$) \\
 \midrule
-$k=10$ per modality & 0.8056 ($p=0.0541$) & 0.7500 ($p=0.1061$) & \textbf{0.8333 ($p=0.0390$)} \\
-$k=20$ per modality & 0.8056 ($p=0.0455$) & 0.7222 ($p=0.0996$) & \textbf{0.8333 ($p=0.0433$)} \\
+$k=10$ per modality & 0.4316 ($p=0.6080$) & 0.6105 ($p=0.1975$) & 0.5663 ($p=0.2705$) & $-0.0442$ ($[-0.215, +0.124]$; $p=0.618$) \\
+$k=20$ per modality & 0.6042 ($p=0.1600$) & 0.5979 ($p=0.2175$) & 0.5789 ($p=0.2380$) & $-0.0189$ ($[-0.185, +0.147]$; $p=0.822$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Official Bioconductor R \texttt{DESpace2} (500 cohorts) and 1,000-cohort measured-library / VST normalization ablation (10v10 NB counts).} Null, mean-shift, and composition columns report nominal $p\le 0.05$ call rates (\%); micro-scale ($40\,\mu\mathrm{m}$, eff $=0.5$) and boundary ($D_\partial$, eff $=0.5$) report BH-FDR $\le 0.05$ TPR (\%) and localization accuracy (\%).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Method / Pipeline & Strict null & Mean 1.25 & Comp 0\% / 5\% & Micro TPR (40 $\mu$m loc.) & Boundary TPR (loc.) \\
+\midrule
+Official \texttt{DESpace2} (R 4.6.2, 4 domains) & 5.08 & 4.25 & 5.25 / --- & 0.50 (---) & 0.50 (---) \\
+PhysWave $p=2$ (known-exposure linear) & 4.79 & 5.13 & 4.00 / 5.25 & 29.63 (92.38) & 45.63 (99.88) \\
+PhysWave $p=2$ (measured CP10K linear) & 4.75 & 5.13 & 4.38 / 4.63 & 27.00 (92.50) & 43.38 (99.75) \\
+\textbf{PhysWave $p=2$ (measured \texttt{log1p(CP10K)})} & \textbf{4.63} & \textbf{5.88} & \textbf{4.88 / 4.50} & \textbf{28.88 (93.25)} & \textbf{48.38 (100.00)} \\
+PhysWave $p=2$ (measured Anscombe VST) & 4.67 & 5.63 & 5.00 / 4.75 & 28.25 (92.88) & 48.88 (99.88) \\
+Measured \texttt{log1p(CP10K)} (raw $E_{\mathrm{adj}}$) & 4.83 & 9.75 & 4.25 / 3.75 & 69.25 (98.63) & 48.50 (100.00) \\
+\bottomrule
+\end{tabular}%
+}
 \end{table}
 
 \end{document}

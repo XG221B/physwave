@@ -11,8 +11,9 @@ import matplotlib.pyplot as plt
 
 from plot_style import PALETTE, apply_pub_style, save_figure
 
-RES_DIR = Path(r"D:\physwave_paper\results")
-OUT_DIR = Path(r"D:\physwave_paper\figures")
+ROOT = Path(__file__).resolve().parent.parent
+RES_DIR = ROOT / "results"
+OUT_DIR = ROOT / "figures"
 
 
 def _short_gene(name: str) -> str:

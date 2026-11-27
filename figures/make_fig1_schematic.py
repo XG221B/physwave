@@ -8,7 +8,8 @@ from matplotlib.patches import FancyBboxPatch
 
 from plot_style import PALETTE, apply_pub_style, save_figure
 
-OUT_DIR = Path(r"D:\physwave_paper\figures")
+ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = ROOT / "figures"
 
 
 def main() -> None:

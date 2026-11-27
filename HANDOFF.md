@@ -14,7 +14,7 @@
   - **Audit Status of Submitted v0.1.0**: Independent quantitative, code, JSON, and PDF audit passed **`7/7 PASS`** (65/65 `pytest`, 21/21 strict RFC-8259 JSONs, 0 TeX errors, 0.00 pt overfull across all 30 pages of Main + Supplementary + Cover Letter, 148-word Abstract <= 150 NCS limit, untitled Introduction, 22/22 verified references).
 - **Git Branch Isolation Rule (CRITICAL)**:
   - **`main` (frozen)**: Exact snapshot matching submitted `NATCOMPUTSCI-26-5100` (`v0.1.0`). **Do NOT overwrite or force-push `main` while under review.**
-  - **`v2-upgrade` (current checked-out branch)**: Holds all post-submission v2.0 experimental upgrades ready for revision or transfer.
+  - **`v2-upgrade` (current checked-out branch)**: Now holds the **fully integrated v2.0 release** (`pyproject.toml` / `physwave 0.2.0`, updated `manuscript/main.tex` & `supplementary.tex` + compiled PDFs, updated portable `figures/` including Fig. 4 [44-patient Xenium], Fig. 6 [3.36M cells/spots], and Supplementary Fig. S2 [Bioconductor R SOTA + 1,000-cohort normalization ablation], plus all 27 strict JSON outputs).
 
 ---
 
