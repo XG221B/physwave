@@ -1,0 +1,2 @@
+# Preserve the published bytes used to verify the MSigDB download.
+data/reference/*.gmt -text

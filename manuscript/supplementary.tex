@@ -126,4 +126,52 @@ Measured \texttt{log1p(CP10K)} (raw $E_{\mathrm{adj}}$) & 4.83 & 9.75 & 4.25 / 3
 }
 \end{table}
 
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Hallmark pathways associated with spatial remodeling in
+\texttt{GSE307534}.} All tests use the 2,021 tested genes as background.
+Panel A shows the five smallest two-sided Mann--Whitney $p$-values among
+43 Hallmarks with at least ten tested members (MSigDB 2024.1.Hs).
+$M$ counts tested pathway members. Positive rank-biserial $r$ indicates
+larger $-\log_{10}\min_m p_{\mathrm{EB}}$ among members than among the
+remaining genes. Panel B shows the top pathway by one-sided exact
+hypergeometric test for each screen. $k$ counts selected members.
+BH correction covers all 43 sets in A and all 50 sets separately per
+screen in B. Genes shown have the three smallest minimum EB $p$-values
+among pathway members in A or overlapping hits in B.}
+\label{tab:hallmark}
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+\multicolumn{6}{l}{\textbf{A. Ranked analysis across all genes}}\\
+Hallmark & $M$ & $U$ & $r$ & BH $q$ & Leading genes\\
+\midrule
+Epithelial--mesenchymal transition & 90 & 120,964 & 0.392 & $1.32\times10^{-8}$ & HTRA1, ITGB5, VCAN\\
+Interferon $\gamma$ response & 62 & 86,019 & 0.416 & $4.88\times10^{-7}$ & MX1, PSMB9, ISG15\\
+Interferon $\alpha$ response & 29 & 41,567 & 0.439 & 0.000688 & MX1, PSMB9, ISG15\\
+Hypoxia & 69 & 85,536 & 0.270 & 0.00144 & SERPINE1, ATF3, TGM2\\
+Glycolysis & 32 & 44,059 & 0.384 & 0.00161 & VCAN, SDC1, CXCR4\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{llrrrl}
+\toprule
+\multicolumn{6}{l}{\textbf{B. Over-representation in selected gene lists}}\\
+Screen (size) & Hallmark & $M$ & $k$ & BH $q$ & Leading hits\\
+\midrule
+EB (79) & EMT & 90 & 15 & $4.42\times10^{-5}$ & HTRA1, ITGB5, VCAN\\
+Joint nominal (123) & IFN-$\alpha$ & 29 & 11 & $1.85\times10^{-5}$ & MX1, PSMB9, ISG15\\
+EB, non-DE (25) & IFN-$\gamma$ & 62 & 5 & 0.0382 & MX1, PSMB9, UBE2L6\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{0.96\textwidth}\small
+The EB screen applies BH to 2,021 minimum EB $p$-values without correcting
+for wavelength selection. The joint nominal screen requires omnibus
+$p_{\mathrm{rand}}<0.01$ and $\min_m p_{\mathrm{EB}}<0.005$.
+Non-DE requires both paired edgeR and DESeq2 FDRs $\geq0.05$.
+EMT denotes epithelial--mesenchymal transition and IFN denotes interferon response.
+\end{minipage}
+\end{table}
+
 \end{document}

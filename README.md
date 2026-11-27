@@ -21,9 +21,11 @@
 
 ```bash
 pip install -e ".[viz,dev]"
+python examples/quickstart_physwave.py
 pytest -v
 ```
 
+- The [runnable example](examples/quickstart_physwave.py) simulates eight patients, analyzes two sections per patient, and prints gene-level omnibus randomization tests with BH-adjusted q-values.
 - **Automated Verification**: 65 unit, algebraic, invariance, and calibration tests (`tests/`).
 - **HF-Nugget Ablation Reproduction**: `python scripts/run_nugget_debias_ablation.py`
 - **Primary Simulation & CPU Scaling Suite**: `python scripts/run_sim_benchmark.py`
