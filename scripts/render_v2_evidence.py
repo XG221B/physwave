@@ -107,6 +107,8 @@ def fields():
     calibration = []
     methods = ("physwave", "despace4", "despace16")
     results["PWnullSixteenAny"] = followup["despace16"]["cohorts_with_any_bh_call"]
+    lo, hi = followup["despace16"]["cohort_fraction_wilson95"]
+    results["PWnullSixteenCI"] = f"{100*lo:.1f}--{100*hi:.1f}"
     results["PWnullFourAny"] = followup["despace4"]["cohorts_with_any_bh_call"]
     results["PWnullPhysAny"] = followup["physwave"]["cohorts_with_any_bh_call"]
     for sc, label, metric, field in [

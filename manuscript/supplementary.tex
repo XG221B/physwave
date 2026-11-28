@@ -114,7 +114,7 @@ $k=20$ per modality & 0.6042 ($p=0.1600$) & 0.5979 ($p=0.2175$) & 0.5789 ($p=0.2
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Detection, false discoveries and sensitivity to normalization.} A and B use 100 cohorts per scenario, with ten patients per arm and two sections per patient. In A, the first three rows give nominal calls for all 12 genes under the strict null and for four altered genes under nuisance shifts. A composition shift can induce a genuine domain-by-condition mean interaction. The next three rows give BH detection rates for four planted genes. D4 and D16 denote DESpace2 with four or 16 domains. Differences are in percentage points with paired 95\% bootstrap intervals (5,000 cohort resamples). Dashes indicate fits outside the primary design. B includes a follow-up D16 fit on each original strict-null matrix. Mean false discovery proportion (FDP) averages the fraction of BH discoveries that are unchanged genes, using zero when no gene is called. Null-gene rates use all 12 strict-null genes or the eight unchanged genes per alternative. All rates are percentages. C uses 200 cohorts per scenario, with pooled background counts and underlying seeds shared with A.}
+\caption{\textbf{Detection, false discoveries and sensitivity to normalization.} A and B use 100 cohorts per scenario, with ten patients per arm and two sections per patient. In A, the first three rows give nominal calls for all 12 genes under the strict null and for four altered genes under nuisance shifts. A composition shift can induce a genuine domain-by-condition mean interaction. The next three rows give BH detection rates for four planted genes. D4 and D16 denote DESpace2 with four or 16 domains. Differences are in percentage points with paired 95\% bootstrap intervals (5,000 cohort resamples). Dashes indicate fits outside the primary design. In the D16 follow-up in B, \PWnullSixteenAny{} of the original 100 strict-null cohorts had at least one BH discovery (95\% Wilson interval \PWnullSixteenCI{}\%). Mean false discovery proportion (FDP) averages the fraction of BH discoveries that are unchanged genes, using zero when no gene is called. Null-gene rates use all 12 strict-null genes or the eight unchanged genes per alternative. All rates are percentages. C uses 200 cohorts per scenario, with pooled background counts and underlying seeds shared with A.}
 \small
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
@@ -131,6 +131,7 @@ Scenario & PhysWave & D4 & D16 & Difference vs D4 [95\% CI] & Difference vs D16 
 \toprule
 \multicolumn{7}{l}{\textbf{B. False discoveries after BH and nominal calls among unchanged genes}}\\
 \multicolumn{1}{l}{} & \multicolumn{3}{c}{Mean FDP (\%)} & \multicolumn{3}{c}{Null-gene nominal calls (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
 Scenario & PhysWave & D4 & D16 & PhysWave & D4 & D16\\
 \midrule
 \PWsimCalibrationRows
