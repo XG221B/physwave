@@ -1,6 +1,9 @@
 """Publication-grade figure styling for PhysWave (Nature / Genome Research standards)."""
 from __future__ import annotations
 
+from pathlib import Path
+import re
+
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 
@@ -52,3 +55,6 @@ def apply_pub_style() -> None:
 def save_figure(fig: plt.Figure, stem: str) -> None:
     for ext in ("pdf", "svg", "png"):
         fig.savefig(f"{stem}.{ext}", bbox_inches="tight", dpi=300)
+    # The SVG backend leaves spaces before line breaks in multiline path data.
+    svg = Path(f"{stem}.svg")
+    svg.write_bytes(re.sub(rb"[ \t]+(\r?\n)", rb"\1", svg.read_bytes()))

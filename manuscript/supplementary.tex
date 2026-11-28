@@ -13,6 +13,7 @@
 \author{Chaohao Liu (Independent Researcher, Suzhou, China; ORCID: \href{https://orcid.org/0009-0003-4341-2494}{0009-0003-4341-2494})}
 \date{}
 
+\input{v2_results.tex}
 \begin{document}
 \maketitle
 
@@ -31,7 +32,7 @@
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{../figures/figs2_v2_benchmarks.pdf}
-  \caption{\textbf{Official Bioconductor R SOTA benchmarks and 1,000-cohort measured-library / VST normalization ablation.} \textbf{a}, Head-to-head 10v10 NB simulation comparing official \texttt{DESpace2} (\texttt{DESpace 2.4.1::dsp\_test} QLF, 100 cohorts/scenario, 4 spatial domains) against clustering-free PhysWave HF-nugget ($p=2$) on known-exposure linear counts and realistic measured \texttt{log1p(CP10K)} counts. \textbf{b}, 1,000-cohort measured-library (200 genes, $\sim 10{,}204$ counts/site, $76.1\%$ background) and Anscombe VST normalization ablation showing pure mean-shift FPR ($p\le 0.05$), micro-scale $40\,\mu\mathrm{m}$ BH-FDR TPR, and boundary $D_\partial$ BH-FDR TPR. \textbf{c}, Single-thread CPU speed comparison between PhysWave (4,000 nodes $\times$ 1,000 genes, $1.62\,\mathrm{s}$) and official \texttt{nnSVG 1.16.1} on Visium slide \texttt{1\_1} (4,225 spots; $113.08\,\mathrm{s}$ measured for 50 HVGs, extrapolated to $2{,}262\,\mathrm{s}$ for 1,000 genes; $>1{,}390\times$ speedup).}
+  \caption{\textbf{Matched count simulations, normalization and runtime.} \textbf{a}, Nominal calls at $p\le0.05$ under the strict null, a mean shift and a composition shift. Points are means across 100 paired cohorts per scenario and bars are one Monte Carlo standard error. The dashed line marks 5\%. \textbf{b}, Percentage of planted genes detected at BH $q\le0.05$ within each 12-gene family for three spatial alternatives. All methods use the same 200-gene integer matrices. DESpace2 uses four or 16 shared domains. PhysWave uses the supplied composition basis and, in the boundary scenario, the supplied interface. \textbf{c}, Separate 1,000-cohort normalization ablation (200 per scenario), using the matched underlying field and test-gene streams where scenarios overlap. \textbf{d}, Three single-thread wall times per method and their medians (horizontal lines), starting from the same 50 genes and \PWtimingSpots{} spots of GSE220442 slide \texttt{1\_1}. PhysWave computed a mesh and three band endpoints in \PWTimeRange{} s. nnSVG fitted single-slide spatial variability in \PWnnTimeRange{} s.}
 \end{figure}
 
 \clearpage
@@ -76,25 +77,29 @@ Pseudobulk MeanDE & 4.88 & 97.88 & 100.00 & 21.13 / 21.13 & 0.25 (0.515) & --- &
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Five-cohort, four-platform real spatial summary (3,866,790 total input cells and spots), deduplicated FDR $<0.05$ significant call counts (including official Bioconductor R \texttt{edgeR 4.10.7} and \texttt{DESeq2 1.52.0}), and measured PhysWave CPU footprint.} All runs executed on Intel Core i5-13500HX (15.7 GiB RAM). Spot Wilcoxon tests per-gene expression distributions on 150--300 HVGs; PhysWave reports per-wavelength BH $<0.05$ union (for \texttt{GSE307534}: 88 paired-randomization union, 11 strict omnibus randomization, and 64 paired EB union including 22 non-DE genes; for Stereo-seq: 22 EB union / 19 joint 6,000-test BH). $^{*}$CosMx uses 6 spatial FOV blocks (24 FOVs) with marker-inferred labels from an unannotated merged GEO slide.}
+\caption{\textbf{Replicate structure, tested panels and discoveries.} Entries show observed gene counts at adjusted $p<0.05$. The PhysWave column uses the across-wavelength gene-wise omnibus. The Wilcoxon column uses 150 or 300 selected genes, including the first 300 alphabetically ordered tested genes and up to 600 spots per section in LUAD. TNBC Wilcoxon uses a 12-patient subset. All other TNBC entries use 44 patients. CosMx labels are expression-inferred and donor identities are unknown.}
+\small
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lllrrrrrr}
+\begin{tabular}{lllll}
 \toprule
-Cohort & Platform & Replication Units & Input / Tiled & Spot Wilcoxon & edgeR / DESeq2 & PhysWave (FDR<0.05) & Wall / Peak RSS \\
+Cohort & Replicate units & Site Wilcoxon & Mean edgeR / DESeq2 & Spatial omnibus\\
 \midrule
-\texttt{GSE220442} & 10x Visium & 3 AD / 3 Ctrl donors & 25,293 / 25,293 & 137/150 & 0 / 16 (of 2,512) & 0/2,512 & --- \\
-\texttt{GSE307534} & Visium CytAssist & 20 paired pts (45 secs) & 503,991 / 503,991 & 280/300 & 861 / 955 (of 2,021) & 88 rand (11 omni) / 64 EB & 2,241 s / 3.27 GiB \\
-\texttt{GSE348499} & 10x Xenium 5K & 25 pCR / 19 RD patients & 3,251,882 / 3,250,599 & 261/300 & 7 / 13 (of 5,001) & 0/2,000 & 771.5 s / 0.98 GiB \\
-\texttt{STDS0000056} & Stereo-seq & 3 15DPI / 3 2DPI sections & 52,909 / 52,909 & 289/300 & 1,215 / 1,374 (of 2,000) & 22 EB / 2,000 & 85.1 s / 0.56 GiB \\
-\texttt{GSE346380}$^{*}$ & CosMx SMI & 3 LUAD / 3 Norm blocks$^{*}$ & 32,715 / 32,715 & 291/300 & --- & 0/1,500 & 16.5 s / 0.35 GiB \\
+Visium AD & 3 AD / 3 control donors & 137/150 & \PWadEdge{} / \PWadDeseq{} of 2,512 & 0/2,512\\
+Visium LUAD & 20 paired patients & \PWwilcox{}/300 & \PWluEdge{} / \PWluDeseq{} of 2,021 & \PWnOmni{}/2,021\\
+Xenium TNBC & 25 pCR / 19 RD patients & 261/300 (12 patients) & \PWtnEdge{} / \PWtnDeseq{} of 5,001 & 0/2,000\\
+Stereo-seq & 3 / 3 sections & 289/300 & \PWstEdge{} / \PWstDeseq{} of 2,000 & 0/2,000\\
+CosMx lung & 3 / 3 spatial blocks & 291/300 & --- & 0/1,500 (descriptive)\\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}}
+\par\medskip
+\begin{minipage}{0.97\textwidth}\small
+LUAD comprised 45 sections and 503,991 positive-library spots. The paired PhysWave stage-analysis pass took \PWluWall{} s with \PWluMem{} GiB peak Python process memory (including initial selection in the memory high-water mark). Separate band-level EB analyses identified 22 unique genes in Stereo-seq (19 with BH across all 6,000 gene--band pairs). Xenium comprised 3,251,882 cells, including 3,250,599 in positive-library tiles. Figure~7d reports the single-cell cohort timings.
+\end{minipage}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Strictly nested leave-one-patient-out (LOPO) pCR response classification across all 44 Xenium TNBC patients (\texttt{GSE348499}, 25 pCR vs.\ 19 RD; 3,251,882 input cells).} Permutation $p$-values use 1,999 in-fold label permutations (+1 correction; all Holm $p\ge 0.96$). Paired $\Delta\mathrm{AUC}$ (Combined $-$ Pseudobulk) reports 10,000-replicate stratified patient bootstrap 95\% CIs and two-sided 19,999-swap $p$-values.}
+\caption{\textbf{Strictly nested leave-one-patient-out (LOPO) pCR response classification across all 44 Xenium TNBC patients (\texttt{GSE348499}, 25 pCR vs.\ 19 RD; 3,251,882 input cells).} Permutation $p$-values use 1,999 patient-label permutations with refitting (+1 correction; all Holm $p\ge 0.96$). Paired $\Delta\mathrm{AUC}$ (Combined $-$ Pseudobulk) reports 10,000-replicate stratified patient bootstrap 95\% CIs conditional on the out-of-fold scores and two-sided 19,999-swap $p$-values.}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
@@ -109,68 +114,58 @@ $k=20$ per modality & 0.6042 ($p=0.1600$) & 0.5979 ($p=0.2175$) & 0.5789 ($p=0.2
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Official Bioconductor R \texttt{DESpace2} (500 cohorts) and 1,000-cohort measured-library / VST normalization ablation (10v10 NB counts).} Null, mean-shift, and composition columns report nominal $p\le 0.05$ call rates (\%); micro-scale ($40\,\mu\mathrm{m}$, eff $=0.5$) and boundary ($D_\partial$, eff $=0.5$) report BH-FDR $\le 0.05$ TPR (\%) and localization accuracy (\%).}
+\caption{\textbf{Detection in matched negative-binomial cohorts and sensitivity to normalization.} Panel A uses 100 independent cohorts per scenario, each with ten patients per arm and two sections per patient. The first three rows give nominal call rates (\%) on all genes under the strict null or the four perturbed genes under a nuisance shift. A composition change can induce a genuine domain-by-condition mean interaction. The final three rows give BH detection rates on four planted genes (\%). D4 and D16 indicate DESpace2 on four or 16 domains. Differences are PhysWave minus DESpace2 in percentage points with paired 95\% percentile bootstrap intervals (5,000 cohort resamples). Dashes mark configurations that were not run. Panel B uses 200 cohorts per scenario. It shares underlying seeds with A and uses pooled background counts.}
+\small
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccc}
+\begin{tabular}{lrrrrr}
 \toprule
-Method / Pipeline & Strict null & Mean 1.25 & Comp 0\% / 5\% & Micro TPR (40 $\mu$m loc.) & Boundary TPR (loc.) \\
+\multicolumn{6}{l}{\textbf{A. Both methods read identical integer count matrices}}\\
+Scenario & PhysWave & D4 & D16 & Difference vs D4 [95\% CI] & Difference vs D16 [95\% CI]\\
 \midrule
-Official \texttt{DESpace2} (R 4.6.2, 4 domains) & 5.08 & 4.25 & 5.25 / --- & 0.50 (---) & 0.50 (---) \\
-PhysWave $p=2$ (known-exposure linear) & 4.79 & 5.13 & 4.00 / 5.25 & 29.63 (92.38) & 45.63 (99.88) \\
-PhysWave $p=2$ (measured CP10K linear) & 4.75 & 5.13 & 4.38 / 4.63 & 27.00 (92.50) & 43.38 (99.75) \\
-\textbf{PhysWave $p=2$ (measured \texttt{log1p(CP10K)})} & \textbf{4.63} & \textbf{5.88} & \textbf{4.88 / 4.50} & \textbf{28.88 (93.25)} & \textbf{48.38 (100.00)} \\
-PhysWave $p=2$ (measured Anscombe VST) & 4.67 & 5.63 & 5.00 / 4.75 & 28.25 (92.88) & 48.88 (99.88) \\
-Measured \texttt{log1p(CP10K)} (raw $E_{\mathrm{adj}}$) & 4.83 & 9.75 & 4.25 / 3.75 & 69.25 (98.63) & 48.50 (100.00) \\
+\PWsimRows
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}}
+\par\medskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{\textbf{B. Separate PhysWave normalization study}}\\
+Pipeline & Null & Mean shift & Composition (0 / 5\% error) & Fine-scale BH & Boundary BH\\
+\midrule
+Known exposure, linear & 4.79 & 5.13 & 4.00 / 5.25 & 29.63 & 45.63\\
+Measured CP10K, linear & 4.75 & 5.13 & 4.38 / 4.63 & 27.00 & 43.38\\
+Measured log1p(CP10K) & 4.63 & 5.88 & 4.88 / 4.50 & 28.88 & 48.38\\
+Measured Anscombe VST & 4.67 & 5.63 & 5.00 / 4.75 & 28.25 & 48.88\\
+Measured log1p(CP10K), raw energy & 4.83 & 9.75 & 4.25 / 3.75 & 69.25 & 48.50\\
+\bottomrule
+\end{tabular}}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Hallmark pathways associated with spatial remodeling in
-\texttt{GSE307534}.} All tests use the 2,021 tested genes as background.
-Panel A shows the five smallest two-sided Mann--Whitney $p$-values among
-43 Hallmarks with at least ten tested members (MSigDB 2024.1.Hs).
-$M$ counts tested pathway members. Positive rank-biserial $r$ indicates
-larger $-\log_{10}\min_m p_{\mathrm{EB}}$ among members than among the
-remaining genes. Panel B shows the top pathway by one-sided exact
-hypergeometric test for each screen. $k$ counts selected members.
-BH correction covers all 43 sets in A and all 50 sets separately per
-screen in B. Genes shown have the three smallest minimum EB $p$-values
-among pathway members in A or overlapping hits in B.}
+\caption{\textbf{Hallmark gene sets in the 20-patient paired lung cohort.} Both panels cover the \PWnSets{} Hallmarks with at least ten members among 2,021 tested genes. $M$ is the number of tested members. Each panel lists its five smallest $p$-values, with ties ordered by pathway name and BH across all eligible sets.}
 \label{tab:hallmark}
 \small
-\begin{tabular}{lrrrrl}
+\begin{tabular}{lrrrr}
 \toprule
-\multicolumn{6}{l}{\textbf{A. Ranked analysis across all genes}}\\
-Hallmark & $M$ & $U$ & $r$ & BH $q$ & Leading genes\\
+\multicolumn{5}{l}{\textbf{A. Stage association within each gene set}}\\
+Hallmark & $M$ & Mean squared score & Exact $p$ & BH $q$\\
 \midrule
-Epithelial--mesenchymal transition & 90 & 120,964 & 0.392 & $1.32\times10^{-8}$ & HTRA1, ITGB5, VCAN\\
-Interferon $\gamma$ response & 62 & 86,019 & 0.416 & $4.88\times10^{-7}$ & MX1, PSMB9, ISG15\\
-Interferon $\alpha$ response & 29 & 41,567 & 0.439 & 0.000688 & MX1, PSMB9, ISG15\\
-Hypoxia & 69 & 85,536 & 0.270 & 0.00144 & SERPINE1, ATF3, TGM2\\
-Glycolysis & 32 & 44,059 & 0.384 & 0.00161 & VCAN, SDC1, CXCR4\\
+\PWpathRows
 \bottomrule
 \end{tabular}
 \par\medskip
-\begin{tabular}{llrrrl}
+\begin{tabular}{lrrrr}
 \toprule
-\multicolumn{6}{l}{\textbf{B. Over-representation in selected gene lists}}\\
-Screen (size) & Hallmark & $M$ & $k$ & BH $q$ & Leading hits\\
+\multicolumn{5}{l}{\textbf{B. Exploratory ranks relative to other tested genes}}\\
+Hallmark & $M$ & Rank-biserial $r$ & Nominal $p$ & BH $q$\\
 \midrule
-EB (79) & EMT & 90 & 15 & $4.42\times10^{-5}$ & HTRA1, ITGB5, VCAN\\
-Joint nominal (123) & IFN-$\alpha$ & 29 & 11 & $1.85\times10^{-5}$ & MX1, PSMB9, ISG15\\
-EB, non-DE (25) & IFN-$\gamma$ & 62 & 5 & 0.0382 & MX1, PSMB9, UBE2L6\\
+\PWrankRows
 \bottomrule
 \end{tabular}
 \par\medskip
 \begin{minipage}{0.96\textwidth}\small
-The EB screen applies BH to 2,021 minimum EB $p$-values without correcting
-for wavelength selection. The joint nominal screen requires omnibus
-$p_{\mathrm{rand}}<0.01$ and $\min_m p_{\mathrm{EB}}<0.005$.
-Non-DE requires both paired edgeR and DESeq2 FDRs $\geq0.05$.
-EMT denotes epithelial--mesenchymal transition and IFN denotes interferon response.
+A uses common patient signs for every gene and wavelength. Its upper-tail statistic measures the strength of stage-related changes in a set while allowing mixed directions. This self-contained null differs from testing specificity against other genes. B compares the ranks of $-\log_{10}\min_m p_{\rm EB}$ inside and outside the set with a two-sided Mann--Whitney test. This exploratory ranking does not account for intergene correlation. All tests, overlapping members and screen-specific results are available in the enrichment JSON and the versioned Hallmark GMT.
 \end{minipage}
 \end{table}
 

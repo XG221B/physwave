@@ -1,48 +1,38 @@
-# PhysWave v2.0 Upgrade Summary (`v2-upgrade` Branch)
+# PhysWave 投稿后修订证据摘要
 
-Generated: 2026-11-25 (kept strictly isolated on branch `v2-upgrade`; submitted v0.1.0 `NATCOMPUTSCI-26-5100` on `main` is untouched).
+截至 2026-11-29。本地修订位于 v2-upgrade。NCS 原始投稿快照对应 main 的 56ba3b7。
 
-## 1. Real Bioconductor R 4.6.2 SOTA External Comparator Benchmarks
-Installed R 4.6.2 (`D:\R\R-4.6.2\bin\x64\Rscript.exe`) with Bioconductor 3.23 binary packages (`edgeR 4.10.7`, `limma 3.68.5`, `DESeq2 1.52.0`, `DESpace 2.4.1`, `nnSVG 1.16.1`, `SpatialExperiment 1.22.0`).
-- Scripts: `scripts/run_v2_r_sota_benchmark.py`, `scripts/run_v2_r_sota_baselines.R`
-- Strict RFC-8259 JSON Output: `results/v2_r_sota_benchmark.json`
+## 相同模拟数据上的直接比较
 
-### Head-to-Head NB Simulation (`DESpace2` [`DESpace::dsp_test` QLF, 100 cohorts/scenario = 500 cohorts] vs. `PhysWave HF-nugget p=2`, 10v10, matched RNG streams)
-- Full 500-cohort script & output: `scripts/run_v2_despace2_full_ablation.py`, `results/v2_despace2_full_ablation.json`
+每个场景使用 100 个独立队列，每组十位患者，每人两张切片。Python 和 R 分别读取同一份 200 基因原始计数并核对 SHA-256。两种方法的 BH 校正都只覆盖事先选定的 12 个测试基因。检验直接比较排序后的 p 值与 r/(20m)，保留恰好位于 5% 门槛的离散 p 值。细尺度场景有一个基因落在这一边界。严格零假设使用全部 12 个基因，其余场景报告四个被改变基因的结果。前三行是未经多重校正的名义检出率，后三行是 BH 校正后找回植入信号的比例。组织组成变化本身可能使各组织域的平均表达发生不同变化。
 
-| Scenario | Official `DESpace2` (100 cohorts, 4 spatial domains) | `PhysWave HF-nugget p=2` (200 cohorts, clustering-free) |
-|---|---|---|
-| Strict Null (nominal $p\le 0.05$) | 5.08% ± 0.61% | 4.79% (linear) / 4.63% (measured `log1p`) |
-| Pure Mean Shift (eff=1.25, nominal $p\le 0.05$) | 4.25% ± 1.07% | 5.13% (linear) / 5.88% (measured `log1p`) |
-| Pure Composition Shift (eff=1.25, nominal $p\le 0.05$) | 5.25% ± 1.08% | 4.00% (linear) / 4.88% (measured `log1p`) |
-| Micro-Scale Aggregation (40 µm, eff=0.5, BH-FDR $\le 0.05$ TPR) | **0.50% ± 0.35%** (nominal 6.75%) | **29.63%** (linear) / **28.88%** (measured `log1p`; AUROC 0.883) |
-| Macro-to-Boundary Redistribution (eff=0.5, BH-FDR $\le 0.05$ TPR) | **0.50% ± 0.35%** (nominal 4.00%) | **45.63%** (linear) / **48.38%** (measured `log1p`; loc. 100.0%) |
+| 场景 | PhysWave | DESpace2 四域 | DESpace2 十六域 | PhysWave 减四域，百分点 [95% 区间] |
+|---|---:|---:|---:|---:|
+| 严格零假设 | 3.75% | 4.75% | — | -1.0 [-2.7, +0.7] |
+| 仅均值改变 | 7.25% | 6.25% | — | +1.0 [-2.5, +4.8] |
+| 仅组成改变 | 4.75% | 63.00% | — | -58.2 [-63.7, -52.8] |
+| 细尺度聚集 | 30.50% | 1.50% | 5.25% | +29.0 [+23.8, +34.5] |
+| 边界再分布 | 48.25% | 1.25% | 8.00% | +47.0 [+40.8, +53.2] |
+| 组织域内均值改变 | 12.00% | 100.00% | 100.00% | -88.0 [-91.2, -84.5] |
 
-## 3. Measured-Library & Variance-Stabilizing Normalization Ablation (1,000 NB Cohorts)
-- Script & strict JSON output: `scripts/run_v2_normalization_ablation.py`, `results/v2_normalization_ablation.json`
-- Design: 10v10 patients (2 serial sections/patient, 200 cohorts × 5 scenarios, 200-gene realistic library with ~10,204 mean counts/site and 76.1% background genes).
-- **Key Findings**:
-  - Real-cohort `measured log1p(CP10K) + HF-nugget (p=2)` maintains strict-null calibration (`4.63%`), suppresses strong NB mean shift (`5.88%` vs. `9.75%` for raw `E_adj`), controls pure composition shift (`4.88%` / `4.50%` at SD 0% / 5%), retains strong micro-scale power (`28.88%` BH TPR, AUROC `0.883`, 40 µm loc. `93.25%`) and boundary power (`48.38%` BH TPR, AUROC `0.934`, `100.00%` loc. vs. `0.25%` acquisition-edge control), and reduces 40 µm local heteroscedastic RMS bias by **~88%** relative to linear CP10K (`~54%` reduction with Anscombe VST at equivalent power: `28.25%` micro TPR, `48.88%` boundary TPR).
+区间通过按完整队列配对重抽样 5,000 次计算。PhysWave 使用已知组成，在边界场景还使用已知界面。DESpace2 使用固定空间域。六个场景对应 600 个计数矩阵及 900 个官方 R 模型拟合。独立复核脚本可重建每份计数和全部 PhysWave 概率，并通过改变点位顺序的文本接口复算每个场景一例的官方 R 概率。[模拟结果](../results/v2_despace2_full_ablation.json) · [复核脚本](../scripts/verify_v2_evidence.py)
 
-### Real-Cohort Bioconductor R Benchmarks
-- **Human AD Visium (`GSE220442`, 6 donors, 25,293 spots, 2,512 genes)**:
-  - `DESpace2` (`dsp_test`, author cortical layers): `21.78 s`, `0` FDR<0.05 (`3` nominal `p<0.05`), Spearman vs. PhysWave $\rho = -0.0089$ ($p = 0.656$).
-  - `DESeq2 1.52.0`: `1.80 s`, `16` FDR<0.05, Spearman vs. PhysWave $\rho = -0.0051$ ($p = 0.800$).
-  - `edgeR 4.10.7` (QLF): `0.56 s`, `0` FDR<0.05, Spearman vs. PhysWave $\rho = -0.0146$ ($p = 0.464$).
-  - `nnSVG 1.16.1` (single-slice `1_1`, 4,225 spots, 50 HVGs, 1 CPU thread): `113.08 s` (`2.262 s/gene`, ~`2,262 s` = 37.7 min for 1,000 genes; 50/50 SVGs), compared to PhysWave's `1.62 s` for 4,000 nodes × 1,000 genes on 1 CPU thread (**>1,390× speedup**).
-- **Stereo-seq Axolotl Regeneration (`STDS0000056`, exact 6 sections, 2,000 genes)**:
-  - `edgeR 4.10.7` (QLF): `1,215 / 2,000` (60.75%) FDR<0.05 (`0.72 s`).
-  - `DESeq2 1.52.0`: `1,374 / 2,000` (68.70%) FDR<0.05 (`1.53 s`).
-- **Full 44-Patient Xenium TNBC (`GSE348499`, 25 pCR vs 19 RD, 5,001 genes)**:
-  - `edgeR 4.10.7` (QLF): `7 / 5,001` FDR<0.05 (`4.11 s`).
-  - `DESeq2 1.52.0`: `13 / 5,001` FDR<0.05 (`5.40 s`).
+旧比较曾对线性表达率再次截断并取指数。复核原 500 组种子时，34,560,000 个表达率的最小值为 5.0172，全部越过截断上限 5，变换后的表达率全为 148.4132。原来的效能倍数比较失效。另一个 1,000 队列的归一化实验保留独立分析，部分底层种子共用，不能与这 600 个队列相加当作独立重复。[归一化消融](../results/v2_normalization_ablation.json)
 
-## 2. Full 44-Patient Xenium 5K TNBC Cohort (3,251,882 Single Cells)
-- Staging script & manifest: `scripts/stage_gse348499_full44.py`, `results/v2_gse348499_full44_manifest.json`
-- Analysis script & outputs: `scripts/run_v2_xenium_full44.py`, `results/v2_xenium_full44_summary.json`, `results/v2_xenium_full44_physwave.json`
-- **Scale & Memory**: **3,251,882 input cells** (`3,250,599` in `161,924` positive-library `50 µm` tiles; `968,848,560` transcripts) across **44 patients (25 pCR vs 19 RD)** processed end-to-end on laptop CPU in **`771.54 s`** (12.9 min) with peak RSS **`0.984 GiB`** (`< 1 GiB`).
-- **Composition Proxy Invariance (`N=44`)**: Rank-6 NMF vs. 6-compartment (13-gene) marker concordance Spearman $\rho = 0.9959 / 0.9895 / 0.9842$ (energy at 150/400/1,000 µm) and $0.9979 / 0.9894 / 0.9498$ (boundary). Four-marker epithelial subset (`37` slides: 20 pCR, 17 RD) boundary concordance $\rho = 0.9285 / 0.9256 / 0.9265$.
-- **Calibration & Full-Cohort LOPO Reality Check**:
-  - `0 / 2,000` BH-FDR < 0.05 genes in both PhysWave (energy & boundary, randomization & EB) and in-script pseudobulk eBayes.
-  - Strictly nested 44-patient LOPO ROC-AUC (1,999 in-fold permutations): `pseudobulk_k10 = 0.6105` ($p=0.1975$), `spatial_k20 = 0.6042` ($p=0.1600$), `combined_k20 = 0.5789` ($p=0.2380$, paired $\Delta\mathrm{AUC} = -0.0189$, 95% CI $[-0.1853, +0.1474]$, two-sided $p=0.8222$).
-  - **Key Scientific Takeaway for v2.0 / Revision**: Demonstrates sub-1 GiB scalability to **3.25 million single cells**, confirms strict false-discovery control on a real weak-signal clinical cohort, and transparently documents that the 12-patient subset's numerical LOPO AUC (`0.833`, Holm $p=0.234$) reflects small-sample variance rather than generalizable single-modality pCR prediction across all 44 biopsies.
+## 20 位患者的配对肺癌结果
+
+- 45 张切片共 503,991 个点。18,082 个共有基因中按检出率、平均表达和预设标记基因选出 2,021 个。每位患者在每个阶段贡献一个切片平均值。
+- 整体检验询问三个物理尺度中是否有阶段相关变化。双侧检验穷举 1,048,576 个符号分配，利用整体取反的对称性实际评估 524,288 个不同模式。BH 校正后有 **12/2,021** 个基因。三个单独尺度依次为 **0、13、88** 个，其并集为 89。细尺度减粗尺度的直接对比有 1 个基因通过校正。
+- MX1 的整体 q 值为 0.0427，两种平均表达检验的调整值分别为 0.1438 和 0.1055。图 6b 展示 20 位患者在全部尺度的实际差值。最低的单尺度经验贝叶斯 p 值不能给出经过校正的定位。
+- 使用六组固定标记给切片分配可比较的组织域。每个患者与域的组合须在两个阶段各有至少十个点，域须覆盖至少十对患者。最终 4 个域进入配对 edgeR 交互模型，共检出 1222 个基因，与整体空间检验重合 11 个。该对照使用自建配对设计。所用标签来自表达，标记基因的比较可能受到自身参与分域的影响。
+- 以同一患者符号同时翻转所有基因和波长，43 个可检验 Hallmark 集合中有 2 个通过 BH。其中是血管生成与干扰素 α 应答，两者 q 值均为 0.0344。这个次要分析检验集合内是否存在阶段关联。集合共享基因，且背景取自经过筛选的基因面板。补表 S6 同时列出依赖基因可交换假设的探索性排序。
+
+[肺癌逐基因结果](../results/v2_cohort5_gse307534_summary.json) · [20 位患者的原始配对差值](../results/v2_cohort5_paired_effects.npz) · [通路结果](../results/v2_cohort5_gse307534_enrichment.json)
+
+## 可复核的耗时和临床结果
+
+- 在 GSE220442 的同一张 1_1 切片上，两种实现从相同的 3,742 个点、相同坐标和 50 个实测基因开始。按原始 36,601 个基因的逐点文库总量归一化。单线程运行三次，PhysWave 构网及计算三个频带的中位耗时为 6.97 秒（范围 6.91–7.26），nnSVG 单片空间变异模型为 84.13 秒（范围 81.73–84.36）。原先的千基因耗时外推已被同输入实测取代。[真实对照](../results/v2_r_sota_benchmark.json)
+- 44 位 TNBC 患者、3,251,882 个细胞，既有分析的峰值进程内存为 0.984 GiB。每类选 20 个特征时，加入空间特征的留一患者预测 AUC 为 0.579，平均表达模型为 0.598，差值为 −0.019，按现有折外预测作配对自助法的 95% 区间为 [−0.185, +0.147]。真实队列没有假发现率的逐基因真值。[44 人结果](../results/v2_xenium_full44_summary.json)
+- CosMx 的六个空间块缺少独立供体身份，作为描述性分析。跨平台图内的 Xenium 组成曲线和细胞水平 Wilcoxon 使用 12 人子集，图内的计时和组成代理敏感性使用全部 44 人。
+
+复算命令和图表生成顺序见 [README](../README.md)。正文和补充材料共用一个由实测 JSON 生成的 [数值文件](../manuscript/v2_results.tex)。

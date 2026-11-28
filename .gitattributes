@@ -1,2 +1,5 @@
 # Preserve the published bytes used to verify the MSigDB download.
 data/reference/*.gmt -text
+# The Hallmark result records the SHA-256 of the exact lung summary bytes.
+results/v2_cohort5_gse307534_summary.json text eol=lf
+results/v2_cohort5_gse307534_enrichment.json text eol=lf

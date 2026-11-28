@@ -1,0 +1,206 @@
+"""Rebuild the matched counts and verify the lung-cohort and runtime source data."""
+import hashlib
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+import tempfile
+
+import numpy as np
+from scipy.stats import false_discovery_control
+from threadpoolctl import threadpool_limits
+
+from _sim_comparators import NGENES, SCENARIOS, assignments, geometry, patients, randomize, simulate
+from _r_runtime import run_r
+from run_nugget_debias_ablation import ARM, NUG, score_sections
+from run_sim_benchmark import EFFECTS, SEED, assay_fields, streams
+from run_v2_normalization_ablation import BACKGROUND
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results"
+
+
+def read(name):
+    return json.loads((RESULTS / name).read_bytes())
+
+
+def verify_simulations(audit_dir):
+    data = read("v2_despace2_full_ablation.json")
+    assert data["cohorts_per_scenario"] == 100 and len(data["cohorts"]) == 6
+    effect_sizes = dict(zip(SCENARIOS, (1.25, 1.25, .5, .5)))
+    verified_hashes = set()
+    r_fits = 0
+    np.savetxt(audit_dir / "sites.csv", geometry()[0].coordinates, delimiter=",", header="x,y", comments="")
+    r_check = {}
+    for scenario, cohorts in data["cohorts"].items():
+        positive_control = scenario == "domain_interaction_control"
+        signal = scenario in SCENARIOS[2:] or positive_control
+        assert sorted(c["replicate"] for c in cohorts) == list(range(100))
+        target = np.arange(NGENES) < (NGENES if scenario == "strict_null" else NGENES // 3)
+        measures = {}
+        for cohort in cohorts:
+            rep = cohort["replicate"]
+            if scenario == "strict_null" or positive_control:
+                keys = (8 if positive_control else 1, ARM, rep)
+            else:
+                keys = (2, ARM, SCENARIOS.index(scenario), EFFECTS.index(effect_sizes[scenario]), rep)
+            field, nb, poisson, exp_rng, _, labels, _ = streams(*keys)
+            rates, mix, _ = simulate(field, ARM, "strict_null" if positive_control else scenario,
+                                     effect_sizes.get(scenario, 0))
+            if positive_control:
+                xy = geometry()[0].coordinates
+                mask = np.all(xy >= np.median(xy, axis=0), axis=1)
+                delta = np.full(len(xy), -2 * mask.sum() / sum(~mask))
+                delta[mask] = 2
+                for g in np.flatnonzero(target):
+                    rates[:, 2*ARM:, g] += delta[:, None]
+            normalized = next(v for assay, v, _ in assay_fields(rates, nb, poisson, exp_rng, False)
+                              if assay == "nb_count")
+            exposure = 20 * streams(*keys)[3].lognormal(0, .15, rates.shape[:2])
+            counts = np.rint(normalized * exposure[:, :, None]).astype("<i4")
+            bg_rng = np.random.default_rng(np.random.SeedSequence([SEED, *keys], spawn_key=(7,)))
+            exposures = exposure[:, :, None] * np.repeat([r for _, r in BACKGROUND], [n for n, _ in BACKGROUND])
+            bg = bg_rng.poisson(bg_rng.gamma(30, exposures / 30)).astype("<i4")
+            matrix = np.concatenate((counts, bg), axis=2)
+            digest = hashlib.sha256(matrix.transpose(1, 0, 2).tobytes()).hexdigest()
+            assert digest == cohort["sha256"] == cohort["r_sha256"] and digest not in verified_hashes
+            verified_hashes.add(digest)
+            np.testing.assert_array_equal(np.flatnonzero(target), cohort["target"])
+            norm = np.log1p(counts * (10000 / matrix.sum(axis=2))[:, :, None])
+            boundary = scenario == SCENARIOS[3]
+            sections = score_sections(norm, mix, boundary, fixture=True)[0]
+            band = sections["biological" if boundary else "energy"][NUG[0]]
+            p, _ = randomize(patients(band), assignments(2*ARM, labels))
+            np.testing.assert_array_equal(p, cohort["physwave_p"])
+            r_p = cohort["despace_p"]
+            if rep == 0:
+                # A second route crosses the language boundary in plain text with
+                # a different row order and independently constructed R metadata.
+                np.savetxt(audit_dir / (scenario + ".tsv"), matrix.reshape(-1,200), fmt="%d", delimiter="\t")
+                r_check[scenario] = r_p
+            assert set(r_p) == ({"4", "16"} if signal else {"4"})
+            r_fits += len(r_p)
+            for name, pv in {"physwave": p, **{"despace"+k:v for k,v in r_p.items()}}.items():
+                pv = np.asarray(pv)
+                assert pv.shape == (NGENES,) and np.all((pv >= 0) & (pv <= 1))
+                hit = false_discovery_control(pv) <= .05
+                false = hit & ~target if signal else hit
+                measures.setdefault(name, []).append([np.mean(pv[target]<=.05), hit[target].mean(),
+                                                       false.sum()/max(1, hit.sum())])
+        rates_summary = data["summary"][scenario]
+        metric_index = 1 if signal else 0
+        boot = np.random.default_rng(SEED).integers(0,100,size=(5000,100))
+        for method, values in measures.items():
+            values = np.asarray(values)
+            for k, metric in enumerate(("nominal", "bh", "fdp")):
+                report = rates_summary[method][metric]
+                np.testing.assert_allclose([report["mean"], report["mc_se"]],
+                                           [values[:,k].mean(), values[:,k].std(ddof=1)/10], atol=1e-12)
+            if method != "physwave":
+                delta = np.array(measures["physwave"])[:,metric_index] - values[:,metric_index]
+                paired = rates_summary["paired_differences"][method]
+                assert paired["metric"] == ("bh" if signal else "nominal")
+                np.testing.assert_allclose(paired["mean"], delta.mean(), atol=1e-12)
+                np.testing.assert_allclose(paired["ci95"], np.percentile(delta[boot].mean(axis=1), [2.5,97.5]))
+        print(f"{scenario}: checked both input hashes, every PhysWave p-value and all paired summaries", flush=True)
+    assert len(verified_hashes) == 600 and r_fits == 900
+    run_r(ROOT / "scripts/verify_matched_despace.R", audit_dir, single_thread=True)
+    audited = json.loads((audit_dir / "audit.json").read_bytes())
+    assert set(audited) == set(r_check)
+    for scenario, fits in r_check.items():
+        assert set(fits) == set(audited[scenario])
+        for grid, p in fits.items():
+            np.testing.assert_allclose(p, audited[scenario][grid], rtol=1e-7, atol=1e-10)
+    print("600 original count matrices and 900 official R fit records verified", flush=True)
+    print("Nine independent official R refits reproduced through a reordered text export", flush=True)
+
+
+def verify_lung():
+    lu = read("v2_cohort5_gse307534_summary.json")
+    table = lu["per_gene_table"]
+    with np.load(RESULTS / "v2_cohort5_paired_effects.npz") as source:
+        np.testing.assert_array_equal(source["genes"], [r["gene"] for r in table])
+        d = source["differences"]
+        waves = source["wavelengths_um"]
+    n, g, b = d.shape
+    assert (n, g, b) == (20, 2021, 3)
+    x = d.reshape(n,-1)
+    norm2 = (x*x).sum(axis=0)
+    def studentized(sums):
+        denominator = np.sqrt(np.maximum(n*norm2 - sums*sums, 0))
+        with np.errstate(divide="ignore", invalid="ignore"):
+            value = np.abs(sums) * np.sqrt(n-1) / denominator
+        return np.where(norm2 > 0, value, 0)
+    observed = studentized(x.sum(axis=0)).reshape(g,b)
+    hits = np.zeros((g,b),dtype=int)
+    omni = np.zeros(g,dtype=int)
+    total = 2**(n-1)
+    for start in range(0,total,256):
+        mask = np.arange(start,start+256)[:,None]
+        signs = np.c_[np.ones(256), 1 - 2*((mask >> np.arange(n-1)) & 1)]
+        scores = studentized(signs @ x).reshape(-1,g,b)
+        hits += (scores >= observed-1e-10).sum(axis=0)
+        omni += (scores.max(axis=2) >= observed.max(axis=1)-1e-10).sum(axis=0)
+    np.testing.assert_array_equal(omni/total, [r["p_rand"] for r in table])
+    q = false_discovery_control(omni/total)
+    np.testing.assert_allclose(q, [r["q_rand"] for r in table], atol=1e-12)
+    band = false_discovery_control(hits/total,axis=0) < .05
+    disc = lu["discoveries"]
+    assert int(band.any(axis=1).sum()) == disc["physwave_exact_rand_union"]
+    np.testing.assert_array_equal(band.sum(axis=0),
+                                  [disc["physwave_exact_rand_by_wl"][str(int(w))] for w in waves])
+    assert int((q < .05).sum()) == disc["physwave_exact_rand_omnibus"]
+    joint = (q < .05) & np.array([r["domain_qlf_fdr"] >= .05 for r in table])
+    assert joint.sum() == disc["physwave_rand_omni_not_in_domain_qlf"]
+    domain = lu["domain_assignment"]
+    assert sum(domain["counts_per_patient_stage_domain"].values()) + domain["unassigned_ties_or_no_signal"] == lu["total_spots"]
+    stages = defaultdict(dict)
+    for key, spots in domain["counts_per_patient_stage_domain"].items():
+        patient, stage, compartment = key.split("__")
+        stages[patient,compartment][stage] = spots
+    pairs = [key for key, counts in stages.items()
+             if set(counts) == {"LUAD","Preinvasive"} and min(counts.values()) >= 10]
+    support = {k:n for k,n in Counter(k for _,k in pairs).items() if n >= 10}
+    fit = disc["r_sota"]["shared_domain_QLF"]
+    assert support == fit["patients_per_domain"]
+    pairs = sorted((p,c) for p,c in pairs if c in support)
+    donors = sorted({p for p,c in pairs})
+    nonreference = sorted(support)[1:]
+    design = []
+    for pair in pairs:
+        p,c = pair
+        for invasive in (False, True):
+            design.append([v == pair for v in pairs] + [invasive and v == p for v in donors]
+                          + [invasive and v == c for v in nonreference])
+    rank = np.linalg.matrix_rank(design)
+    assert rank == len(design[0]) and len(design)-rank == fit["residual_df"]
+    path = read("v2_cohort5_gse307534_enrichment.json")
+    for k,f in [("summary_sha256","v2_cohort5_gse307534_summary.json"),
+                ("paired_effects_sha256","v2_cohort5_paired_effects.npz")]:
+        assert path[k] == hashlib.sha256((RESULTS/f).read_bytes()).hexdigest()
+    sets = path["paired_self_contained"]
+    np.testing.assert_allclose(false_discovery_control([r["p"] for r in sets]), [r["q"] for r in sets])
+    print("All 2,021 direct paired t omnibus probabilities, band counts and pathway provenance verified",flush=True)
+
+
+def verify_timing():
+    real = read("v2_r_sota_benchmark.json")
+    ad = real["ad_gse220442"]
+    a,b = ad["physwave_single_section"],ad["nnSVG_single_section"]
+    assert a["genes"] == b["genes"] and len(a["genes"]) == 50
+    assert a["section"] == b["section"] == "GSE220442_1_1"
+    assert a["n_spots"] == b["n_spots"]
+    assert a["input_sha256"] == b["input_sha256"] and len(a["input_sha256"]) == 3
+    for t in (a,b):
+        times = t["repetitions_seconds"]
+        assert len(times) == 3 and np.all(np.asarray(times)>0)
+        np.testing.assert_allclose(np.median(times),t["wall_seconds"])
+    assert real["xenium_gse348499_full44"]["n_samples"] == 44
+    print("Identical timing section and 50 genes, median of three measured runs each; 44 TNBC donors", flush=True)
+
+
+if __name__ == "__main__":
+    with threadpool_limits(limits=1):
+        with tempfile.TemporaryDirectory(prefix="physwave-audit-") as temp:
+            verify_simulations(Path(temp))
+        verify_lung()
+        verify_timing()

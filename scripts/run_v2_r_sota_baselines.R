@@ -1,9 +1,8 @@
 #!/usr/bin/env Rscript
 # Real Bioconductor R SOTA Comparator Benchmark for PhysWave v2.0
 # Runs official DESpace 2.4.1 (DESpace2 dsp_test), edgeR 4.10.7 (QLF),
-# DESeq2 1.52.0, and nnSVG 1.16.1 on exported real cohorts & matched NB simulations.
+# DESeq2 1.52.0, and nnSVG 1.16.1 on exported real cohorts.
 
-.libPaths(c("D:/physwave_paper/.r_lib", .libPaths()))
 suppressPackageStartupMessages({
   library(Matrix)
   library(data.table)
@@ -148,40 +147,25 @@ run_despace2_cohort <- function(dir_path, min_counts = 20, min_non_zero = 10) {
 }
 
 run_nnsvg_section <- function(dir_path) {
-  t0 <- proc.time()[["elapsed"]]
-  counts <- read_sparse_counts(dir_path)
+  logc <- read_sparse_counts(dir_path)
   obs <- fread(file.path(dir_path, "obs.csv"))
-  obs <- obs[match(colnames(counts), obs$spot_id), ]
-  coords <- as.matrix(obs[, .(x, y)])
+  obs <- obs[match(colnames(logc),obs$spot_id), ]
+  coords <- as.matrix(obs[, .(x,y)])
   rownames(coords) <- obs$spot_id
-
-  # log1p(CP10K) logcounts matching PhysWave/standard pipeline
-  lib <- Matrix::colSums(counts)
-  lib[lib <= 0] <- 1
-  norm_mat <- Matrix::t(Matrix::t(counts) / lib) * 1e4
-  logc <- log1p(norm_mat)
-
-  spe <- SpatialExperiment(
-    assays = list(counts = counts, logcounts = logc),
-    colData = DataFrame(row.names = obs$spot_id),
-    spatialCoords = coords
-  )
-
-  res_spe <- suppressWarnings(suppressMessages(
-    nnSVG::nnSVG(spe, assay_name = "logcounts", n_threads = 1, verbose = FALSE)
-  ))
-  wall <- proc.time()[["elapsed"]] - t0
-  rd <- as.data.frame(rowData(res_spe))
-  list(
-    version = as.character(packageVersion("nnSVG")),
-    wall_seconds = round(wall, 4),
-    n_genes = nrow(counts),
-    n_spots = ncol(counts),
-    seconds_per_gene = round(wall / max(nrow(counts), 1), 4),
-    extrapolated_1000_genes_seconds = round((wall / max(nrow(counts), 1)) * 1000, 2),
-    n_fdr05_svg = sum(!is.na(rd$padj) & rd$padj < 0.05),
-    median_lengthscale_l = median(rd$l, na.rm = TRUE)
-  )
+  spe <- SpatialExperiment(assays=list(logcounts=logc),colData=DataFrame(row.names=obs$spot_id),spatialCoords=coords)
+  elapsed <- numeric(3)
+  for (i in seq_along(elapsed)) {
+    set.seed(20261129)
+    t0 <- proc.time()[["elapsed"]]
+    fit <- suppressMessages(nnSVG::nnSVG(spe, assay_name="logcounts", n_threads=1, verbose=FALSE))
+    elapsed[i] <- proc.time()[["elapsed"]] - t0
+    stopifnot(nrow(fit)==50)
+  }
+  files <- c("counts.mtx", "genes.tsv", "obs.csv")
+  hashes <- setNames(lapply(files, function(f) digest::digest(file=file.path(dir_path,f), algo="sha256")), files)
+  list(version=as.character(packageVersion("nnSVG")), section="GSE220442_1_1", input_sha256=hashes,
+       n_genes=nrow(logc),n_spots=ncol(logc),genes=rownames(logc), repetitions_seconds=elapsed,
+       wall_seconds=median(elapsed), scope="One thread, single-section nnSVG from common logcounts and coordinates")
 }
 
 cat("[R] Running GSE220442 pseudobulk edgeR + DESeq2...\n")
@@ -211,31 +195,8 @@ cat(sprintf("[R] AD DESpace2 tested=%d, p<0.05=%d, FDR<0.05=%d (%.2fs)\n",
 
 cat("[R] Running nnSVG (single-slice, 1 thread) on GSE220442_1_1 (50 HVGs)...\n")
 ad_nnsvg <- run_nnsvg_section(file.path(tmp_dir, "ad_nnsvg_sec"))
-cat(sprintf("[R] nnSVG 50 genes on %d spots: %.2fs (%.3fs/gene, ~%.0fs for 1000 genes), SVG FDR<0.05=%d/50\n",
-            ad_nnsvg$n_spots, ad_nnsvg$wall_seconds, ad_nnsvg$seconds_per_gene,
-            ad_nnsvg$extrapolated_1000_genes_seconds, ad_nnsvg$n_fdr05_svg))
-
-cat("[R] Running DESpace2 on matched 10v10 NB simulated cohorts...\n")
-sim_root <- file.path(tmp_dir, "sim_despace")
-sim_manifest <- fromJSON(file.path(sim_root, "sim_manifest.json"), simplifyVector = FALSE)
-sim_results <- list()
-for (sc in names(sim_manifest)) {
-  cohorts <- sim_manifest[[sc]]
-  cat(sprintf("  [DESpace2 sim] scenario=%s (%d cohorts)\n", sc, length(cohorts)))
-  sc_rows <- list()
-  for (item in cohorts) {
-    cdir <- file.path(sim_root, item$subdir)
-    res <- tryCatch(
-      run_despace2_cohort(cdir, min_counts = 1, min_non_zero = 1),
-      error = function(e) list(error = conditionMessage(e))
-    )
-    res$cohort_idx <- item$cohort_idx
-    res$affected_genes <- item$affected_genes
-    sc_rows[[length(sc_rows) + 1]] <- res
-  }
-  sim_results[[sc]] <- sc_rows
-}
-
+tnbc <- run_pseudobulk_edger_deseq2(file.path(tmp_dir,"tnbc_counts.csv"),
+                                  file.path(tmp_dir,"tnbc_meta.csv"), "RD", "pCR")
 payload <- list(
   r_version = R.version.string,
   bioconductor_version = as.character(BiocManager::version()),
@@ -255,8 +216,8 @@ payload <- list(
   stereoseq_stds0000056 = list(
     pseudobulk = st_pb
   ),
-  sim_despace2 = sim_results
+  xenium_gse348499_full44 = tnbc
 )
 
-writeLines(toJSON(payload, auto_unbox = TRUE, pretty = TRUE, na = "null"), out_json)
+writeLines(toJSON(payload, auto_unbox = TRUE, pretty = TRUE, na = "null", digits=NA), out_json)
 cat("[R] SAVED:", out_json, "\n")

@@ -15,11 +15,11 @@
       "n_genes": 2512,
       "n_fdr05": 0,
       "n_p05": 149,
-      "wall_seconds": 0.56,
+      "wall_seconds": 0.46,
       "vs_physwave": {
         "n_common": 2512,
-        "spearman_rho": -0.014608556200033119,
-        "spearman_p": 0.4642580735323135
+        "spearman_rho": -0.014621263375307579,
+        "spearman_p": 0.46386952526863384
       }
     },
     "DESeq2": {
@@ -27,11 +27,11 @@
       "n_genes": 2512,
       "n_fdr05": 16,
       "n_p05": 306,
-      "wall_seconds": 1.8,
+      "wall_seconds": 1.72,
       "vs_physwave": {
         "n_common": 2510,
-        "spearman_rho": -0.005065700414563133,
-        "spearman_p": 0.7997533762082563
+        "spearman_rho": -0.005058536710568063,
+        "spearman_p": 0.8000305509060093
       }
     },
     "DESpace2_dsp_test": {
@@ -39,23 +39,157 @@
       "n_tested_genes": 2512,
       "n_fdr05": 0,
       "n_p05": 3,
-      "wall_seconds": 21.78,
+      "wall_seconds": 20.64,
       "vs_physwave": {
         "n_common": 2512,
-        "spearman_rho": -0.008893888666014229,
-        "spearman_p": 0.6559242368676829
+        "spearman_rho": -0.008777610540205883,
+        "spearman_p": 0.6601384058360508
       }
     },
     "nnSVG_single_section": {
       "version": "1.16.1",
-      "wall_seconds": 113.08,
+      "section": "GSE220442_1_1",
+      "input_sha256": {
+        "counts.mtx": "60207e008c1481b1053885f9c7b6c80c6df0e63b5082c142cd1b961aeddd41ab",
+        "genes.tsv": "6de694d7d9a16e04cece3a519a4e4e50e7d165dc2f3038648fce2de1c8e07495",
+        "obs.csv": "b4b1ca3b673a8f455ac0c1a8535ae42a99462f6a6000a66f9b945ce83d1318e4"
+      },
       "n_genes": 50,
-      "n_spots": 4225,
-      "seconds_per_gene": 2.2616,
-      "extrapolated_1000_genes_seconds": 2261.6,
-      "n_fdr05_svg": 50,
-      "median_lengthscale_l": {}
-    }
+      "n_spots": 3742,
+      "genes": [
+        "PLP1",
+        "CRYAB",
+        "MBP",
+        "CNP",
+        "DBNDD2",
+        "MOBP",
+        "HBB",
+        "TF",
+        "PPP1R14A",
+        "LINC00844",
+        "S100B",
+        "GFAP",
+        "SPP1",
+        "SEPTIN4",
+        "SCD",
+        "ENC1",
+        "CCK",
+        "RNASE1",
+        "APOD",
+        "LINC00632",
+        "MARCKSL1",
+        "MAG",
+        "BCAS1",
+        "CLDND1",
+        "NEFL",
+        "PAQR6",
+        "SOX2-OT",
+        "PLEKHB1",
+        "QKI",
+        "SNAP25",
+        "AQP4",
+        "QDPR",
+        "HBA2",
+        "VSNL1",
+        "GAP43",
+        "TUBB2A",
+        "ATP1A1",
+        "STMN2",
+        "OLFM1",
+        "NPTX1",
+        "NEFM",
+        "MAL",
+        "OPALIN",
+        "SYT1",
+        "GPRC5B",
+        "MDH1",
+        "ERMN",
+        "TSC22D4",
+        "NSF",
+        "CHN1"
+      ],
+      "repetitions_seconds": [
+        84.13,
+        81.73,
+        84.36
+      ],
+      "wall_seconds": 84.13,
+      "scope": "One thread, single-section nnSVG from common logcounts and coordinates"
+    },
+    "physwave_single_section": {
+      "wall_seconds": 6.970704500003194,
+      "repetitions_seconds": [
+        6.91379930000403,
+        6.970704500003194,
+        7.26133370000025
+      ],
+      "input_sha256": {
+        "counts.mtx": "60207e008c1481b1053885f9c7b6c80c6df0e63b5082c142cd1b961aeddd41ab",
+        "genes.tsv": "6de694d7d9a16e04cece3a519a4e4e50e7d165dc2f3038648fce2de1c8e07495",
+        "obs.csv": "b4b1ca3b673a8f455ac0c1a8535ae42a99462f6a6000a66f9b945ce83d1318e4"
+      },
+      "physical_wavelengths_um": [
+        250,
+        600,
+        1400
+      ],
+      "genes": [
+        "PLP1",
+        "CRYAB",
+        "MBP",
+        "CNP",
+        "DBNDD2",
+        "MOBP",
+        "HBB",
+        "TF",
+        "PPP1R14A",
+        "LINC00844",
+        "S100B",
+        "GFAP",
+        "SPP1",
+        "SEPTIN4",
+        "SCD",
+        "ENC1",
+        "CCK",
+        "RNASE1",
+        "APOD",
+        "LINC00632",
+        "MARCKSL1",
+        "MAG",
+        "BCAS1",
+        "CLDND1",
+        "NEFL",
+        "PAQR6",
+        "SOX2-OT",
+        "PLEKHB1",
+        "QKI",
+        "SNAP25",
+        "AQP4",
+        "QDPR",
+        "HBA2",
+        "VSNL1",
+        "GAP43",
+        "TUBB2A",
+        "ATP1A1",
+        "STMN2",
+        "OLFM1",
+        "NPTX1",
+        "NEFM",
+        "MAL",
+        "OPALIN",
+        "SYT1",
+        "GPRC5B",
+        "MDH1",
+        "ERMN",
+        "TSC22D4",
+        "NSF",
+        "CHN1"
+      ],
+      "n_spots": 3742,
+      "section": "GSE220442_1_1",
+      "scope": "One thread, mesh construction and three band endpoints with reference moments"
+    },
+    "timing_input": "50 highest-variance genes in the common 2,512-gene panel, normalized by pre-selection full-library site totals (log1p CP10K). Identical coordinate rows and normalized values for both methods. Coordinate and input reading and shared normalization excluded."
   },
   "stereoseq_stds0000056": {
     "n_samples": 6,
@@ -63,45 +197,32 @@
       "version": "4.10.7",
       "n_fdr05": 1215,
       "n_p05": 1303,
-      "wall_seconds": 0.72,
+      "wall_seconds": 0.36,
       "n_genes": 2000
     },
     "DESeq2": {
       "version": "1.52.0",
       "n_fdr05": 1374,
       "n_p05": 1420,
-      "wall_seconds": 1.53,
+      "wall_seconds": 1.31,
       "n_genes": 2000
     }
   },
-  "sim_despace2_10v10_nb": {
-    "strict_null": {
-      "n_cohorts_ok": 25,
-      "nominal_call_rate_p05": 0.06333333333333332,
-      "bh_tpr_fdr05": 0.003333333333333333,
-      "actual_bh_fdr": null,
-      "mean_wall_seconds": 0.6012
+  "xenium_gse348499_full44": {
+    "n_samples": 44,
+    "edgeR_QLF": {
+      "version": "4.10.7",
+      "n_fdr05": 7,
+      "n_p05": 430,
+      "wall_seconds": 4.03,
+      "n_genes": 5001
     },
-    "pure_mean_shift_1.25": {
-      "n_cohorts_ok": 25,
-      "nominal_call_rate_p05": 0.01,
-      "bh_tpr_fdr05": 0.01,
-      "actual_bh_fdr": 0.0,
-      "mean_wall_seconds": 0.5516000000000001
-    },
-    "micro_scale_aggregation_0.5": {
-      "n_cohorts_ok": 25,
-      "nominal_call_rate_p05": 0.05,
-      "bh_tpr_fdr05": 0.0,
-      "actual_bh_fdr": 0.04,
-      "mean_wall_seconds": 0.522
-    },
-    "macro_to_boundary_0.5": {
-      "n_cohorts_ok": 25,
-      "nominal_call_rate_p05": 0.02,
-      "bh_tpr_fdr05": 0.01,
-      "actual_bh_fdr": 0.02,
-      "mean_wall_seconds": 0.5372
+    "DESeq2": {
+      "version": "1.52.0",
+      "n_fdr05": 13,
+      "n_p05": 410,
+      "wall_seconds": 4.86,
+      "n_genes": 5001
     }
   },
   "export_meta": {
@@ -114,36 +235,10 @@
       "n_genes": 2000,
       "n_samples": 6
     },
-    "sim": {
-      "n_cohorts_per_scenario": 25,
-      "scenarios": [
-        "strict_null",
-        "pure_mean_shift_1.25",
-        "micro_scale_aggregation_0.5",
-        "macro_to_boundary_0.5"
-      ]
-    },
     "xenium_full44": {
-      "n_genes": 5001,
-      "n_samples": 44
+      "n_samples": 44,
+      "n_genes": 5001
     }
   },
-  "total_wall_seconds": 234.16,
-  "xenium_gse348499_full44": {
-    "n_samples": 44,
-    "edgeR_QLF": {
-      "version": "4.10.7",
-      "n_fdr05": 7,
-      "n_p05": 430,
-      "wall_seconds": 4.11,
-      "n_genes": 5001
-    },
-    "DESeq2": {
-      "version": "1.52.0",
-      "n_fdr05": 13,
-      "n_p05": 410,
-      "wall_seconds": 5.4,
-      "n_genes": 5001
-    }
-  }
+  "total_wall_seconds": 330.61
 }

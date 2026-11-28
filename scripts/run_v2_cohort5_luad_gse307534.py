@@ -1,10 +1,10 @@
 """Run Cohort 5 (streaming, low-RAM): GSE307534 (Peng et al., Cancer Cell 2026).
 20 strictly paired patients (45 FFPE Visium CytAssist sections, 503,991 spots): Pre-invasive AAH/AIS vs. Invasive LUAD.
 Streams one section at a time so peak RAM stays minimal while running:
-  - PhysWave (nugget_power=2, wavelengths 250/600/1400 um, 19,999 paired patient sign-flip permutations + paired Smyth EB)
+  - PhysWave (nugget_power=2, wavelengths 250/600/1400 um, exhaustive paired patient sign flips + paired Smyth EB)
   - NMF-6 vs. 6-compartment canonical lung/TME marker sensitivity check
-  - Official Bioconductor R 4.6.2 paired comparators (edgeR QLF, DESeq2, DESpace2-style interaction QLF)
-  - Spot-level Wilcoxon pseudo-replication audit (300 HVGs)
+  - Official Bioconductor R 4.6.2 paired comparators (edgeR QLF, DESeq2, shared-marker domain interaction QLF)
+  - Spot-level Wilcoxon pseudo-replication audit (300 alphabetically ordered tested genes)
 """
 from __future__ import annotations
 
@@ -12,7 +12,6 @@ import gc
 import gzip
 import json
 import os
-import subprocess
 import sys
 import tempfile
 import time
@@ -36,8 +35,17 @@ import physwave as pw
 PROC_DIR = ROOT / "data" / "processed" / "GSE307534"
 MANIFEST_PATH = ROOT / "results" / "v2_cohort5_gse307534_manifest.json"
 OUT_SUMMARY = ROOT / "results" / "v2_cohort5_gse307534_summary.json"
-R_EXE = Path(r"D:\R\R-4.6.2\bin\x64\Rscript.exe")
-R_LIB = ROOT / ".r_lib"
+from _r_runtime import run_r
+
+INFERENCE_NOTES = {
+    "p_rand": "Exhaustive two-sided within-patient maximum across the three wavelengths.",
+    "q_rand": "BH across the 2,021 gene-level omnibus p-values.",
+    "best_wl_um": "Band with the lowest nominal empirical Bayes p-value, for description only.",
+    "top_physwave_only_spatial_genes": "Omnibus calls outside both mean-expression discovery lists. "
+                                       "These genes were not tested for mean equivalence.",
+    "domain_qlf_fdr": "BH for the paired shared-marker domain-by-stage interaction fitted with edgeR.",
+    "missing_comparator_values": "A missing comparator p-value or adjusted p-value is serialized as 1.",
+}
 
 LUNG_MARKERS = {
     "Alveolar_AT1_AT2": ["SFTPC", "SFTPB", "SFTPA1", "AGER", "HOPX", "SCGB1A1"],
@@ -127,7 +135,7 @@ def load_section_raw(sec: dict) -> dict:
     return {"meta": sec, "X": X, "genes": genes, "lib": lib, "xy_um": xy_um, "pitch_um": pitch_um, "mesh": mesh}
 
 
-def make_nmf_basis(X_log: np.ndarray, rank: int = 6, seed: int = 20261127) -> tuple[np.ndarray, np.ndarray]:
+def make_nmf_basis(X_log: np.ndarray, rank: int = 6, seed: int = 20261127) -> np.ndarray:
     vars_g = X_log.var(axis=0)
     top_k = np.argsort(-vars_g)[:min(256, X_log.shape[1])]
     sub = np.maximum(X_log[:, top_k], 0.0)
@@ -137,7 +145,7 @@ def make_nmf_basis(X_log: np.ndarray, rank: int = 6, seed: int = 20261127) -> tu
         W = nmf.fit_transform(sub)
     row_s = W.sum(axis=1, keepdims=True)
     C = np.where(row_s > 0, W / np.maximum(row_s, 1e-12), 1.0 / rank)
-    return C, np.argmax(C, axis=1)
+    return C
 
 
 def make_marker_basis(X_log: np.ndarray, gene_names: list[str]) -> np.ndarray:
@@ -151,41 +159,15 @@ def make_marker_basis(X_log: np.ndarray, gene_names: list[str]) -> np.ndarray:
     return np.where(rs > 0, M / np.maximum(rs, 1e-12), 1.0 / M.shape[1])
 
 
-def paired_sign_flip_test(diff: np.ndarray, draws: int = 19999, seed: int = 20261127) -> dict:
-    n_pat = diff.shape[0]
-    mean_obs = diff.mean(axis=0)
-    sd_obs = diff.std(axis=0, ddof=1)
-    t_obs = np.divide(mean_obs, sd_obs / np.sqrt(n_pat), out=np.zeros_like(mean_obs), where=sd_obs > 0)
-    abs_obs = np.abs(t_obs)
-    omni_obs = abs_obs.max(axis=-1)
-    sum_x2 = np.sum(diff ** 2, axis=0)
-
-    rng = np.random.default_rng(seed)
-    band_hits = np.zeros_like(abs_obs, dtype=int)
-    omni_hits = np.zeros_like(omni_obs, dtype=int)
-    chunk = 500
-    done = 0
-    while done < draws:
-        b = min(chunk, draws - done)
-        signs = rng.choice([-1.0, 1.0], size=(b, n_pat))
-        mean_p = np.tensordot(signs, diff, axes=([1], [0])) / n_pat
-        var_p = np.maximum((sum_x2[None, :, :] - n_pat * (mean_p ** 2)) / (n_pat - 1), 0.0)
-        sd_p = np.sqrt(var_p)
-        t_p = np.abs(np.divide(mean_p, sd_p / np.sqrt(n_pat), out=np.zeros_like(mean_p), where=sd_p > 0))
-        band_hits += np.sum((t_p >= abs_obs[None, :, :]) | np.isclose(t_p, abs_obs[None, :, :], rtol=1e-12, atol=0.0), axis=0)
-        omni_p = t_p.max(axis=-1)
-        omni_hits += np.sum((omni_p >= omni_obs[None, :]) | np.isclose(omni_p, omni_obs[None, :], rtol=1e-12, atol=0.0), axis=0)
-        done += b
-
-    return {
-        "t": t_obs,
-        "omnibus": omni_obs,
-        "p_band": (band_hits + 1) / (draws + 1),
-        "p_omnibus": (omni_hits + 1) / (draws + 1),
-    }
+def peak_rss_gib():
+    if sys.platform == "win32":
+        return psutil.Process().memory_info().peak_wset / 2**30
+    import resource
+    size = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return size / (2**30 if sys.platform == "darwin" else 2**20)
 
 
-def run_r_sota_paired(pg_counts: dict, dom_cols: dict, sel_genes: list[str]) -> dict:
+def run_r_sota_paired(pg_counts: dict, dom_cols: dict, domain_spots: dict, sel_genes: list[str]) -> dict:
     with tempfile.TemporaryDirectory() as td:
         td_path = Path(td)
         keys = sorted(pg_counts.keys())
@@ -194,11 +176,10 @@ def run_r_sota_paired(pg_counts: dict, dom_cols: dict, sel_genes: list[str]) -> 
 
         dkeys = sorted(dom_cols.keys())
         pd.DataFrame({k: dom_cols[k] for k in dkeys}, index=sel_genes).to_csv(td_path / "dom_counts.csv")
-        pd.DataFrame([{"sample_cluster": k, "patient_id": k.split("__")[0], "group": k.split("__")[1], "cluster_id": k.split("__")[2]} for k in dkeys]).to_csv(td_path / "dom_meta.csv", index=False)
+        pd.DataFrame([{"sample_cluster": k, "patient_id": k.split("__")[0], "group": k.split("__")[1], "cluster_id": k.split("__")[2], "spots": domain_spots[k]} for k in dkeys]).to_csv(td_path / "dom_meta.csv", index=False)
 
         r_script = td_path / "run_luad_r.R"
         r_script.write_text(f"""
-.libPaths(c("{str(R_LIB).replace(chr(92), '/')}", .libPaths()))
 suppressPackageStartupMessages({{
   library(edgeR)
   library(DESeq2)
@@ -229,34 +210,44 @@ t_deseq2 <- proc.time()[3] - t0
 t0 <- proc.time()[3]
 dc <- as.matrix(read.csv("{str(td_path / 'dom_counts.csv').replace(chr(92), '/')}", row.names=1, check.names=FALSE))
 dm <- read.csv("{str(td_path / 'dom_meta.csv').replace(chr(92), '/')}")
+# Keep stage pairs with at least 10 spots per patient/domain/stage. A
+# compartment must have 10 qualifying donors, selected without gene outcomes.
+pair_id <- interaction(dm$patient_id, dm$cluster_id, drop=TRUE)
+keep_pair <- names(which(tapply(dm$spots >= 10, pair_id, function(z) length(z) == 2 && all(z))))
+dm <- dm[pair_id %in% keep_pair, , drop=FALSE]
+supported <- names(which(table(dm$cluster_id) >= 20))
+dm <- droplevels(dm[dm$cluster_id %in% supported, , drop=FALSE])
 dm$patient_id <- factor(dm$patient_id)
-dm$group <- factor(dm$group, levels=c("Preinvasive", "LUAD"))
 dm$cluster_id <- factor(dm$cluster_id)
-yd <- DGEList(counts=dc)
-yd <- normLibSizes(yd)
-des_d <- model.matrix(~ patient_id + group * cluster_id, data=dm)
+invasive <- as.numeric(dm$group == "LUAD")
+baseline <- model.matrix(~ 0 + interaction(patient_id, cluster_id, drop=TRUE), dm)
+patient_shift <- model.matrix(~ 0 + patient_id, dm) * invasive
+domain_shift <- model.matrix(~ cluster_id, dm)[, -1, drop=FALSE] * invasive
+des_d <- cbind(baseline, patient_shift, domain_shift)
+stopifnot(ncol(domain_shift) >= 1, qr(des_d)$rank == ncol(des_d), nrow(des_d) > ncol(des_d))
+dc <- dc[, dm$sample_cluster, drop=FALSE]
+yd <- normLibSizes(DGEList(counts=dc))
 yd <- estimateDisp(yd, des_d)
 fit_d <- glmQLFit(yd, des_d)
-inter_cols <- grep(":", colnames(des_d))
-qlf_d <- glmQLFTest(fit_d, coef=inter_cols)
+qlf_d <- glmQLFTest(fit_d, coef=seq.int(ncol(des_d)-ncol(domain_shift)+1, ncol(des_d)))
 tab_dsp <- qlf_d$table
 tab_dsp$FDR <- p.adjust(tab_dsp$PValue, method="BH")
 t_dsp <- proc.time()[3] - t0
 
 write.csv(data.frame(gene=rownames(tab_e), edger_logfc=tab_e$logFC, edger_p=tab_e$PValue, edger_fdr=tab_e$FDR,
                      deseq2_logfc=res_d$log2FoldChange, deseq2_p=res_d$pvalue, deseq2_fdr=res_d$padj,
-                     despace_int_p=tab_dsp$PValue, despace_int_fdr=tab_dsp$FDR),
+                     domain_qlf_p=tab_dsp$PValue, domain_qlf_fdr=tab_dsp$FDR),
           "{str(td_path / 'r_results.csv').replace(chr(92), '/')}", row.names=FALSE)
 
 out <- list(
   edgeR_QLF = list(n_fdr05=sum(tab_e$FDR < 0.05, na.rm=TRUE), n_p05=sum(tab_e$PValue < 0.05, na.rm=TRUE), wall_seconds=round(t_edger, 2)),
   DESeq2 = list(n_fdr05=sum(res_d$padj < 0.05, na.rm=TRUE), n_p05=sum(res_d$pvalue < 0.05, na.rm=TRUE), wall_seconds=round(t_deseq2, 2)),
-  DESpace2_interaction_QLF = list(n_fdr05=sum(tab_dsp$FDR < 0.05, na.rm=TRUE), n_p05=sum(tab_dsp$PValue < 0.05, na.rm=TRUE), wall_seconds=round(t_dsp, 2))
+  shared_domain_QLF = list(patients_per_domain=as.list(table(dm$cluster_id)/2), residual_df=nrow(des_d)-ncol(des_d), n_fdr05=sum(tab_dsp$FDR < 0.05, na.rm=TRUE), n_p05=sum(tab_dsp$PValue < 0.05, na.rm=TRUE), wall_seconds=round(t_dsp, 2))
 )
 write(toJSON(out, auto_unbox=TRUE, pretty=TRUE), "{str(td_path / 'r_summary.json').replace(chr(92), '/')}")
 """, encoding="utf-8")
 
-        subprocess.run([str(R_EXE), str(r_script)], check=True)
+        run_r(r_script)
         return {
             "summary": json.loads((td_path / "r_summary.json").read_text(encoding="utf-8")),
             "per_gene": pd.read_csv(td_path / "r_results.csv"),
@@ -276,12 +267,9 @@ def main() -> None:
         gset = {r[1] if len(r) > 1 else r[0] for r in rows if (len(r) <= 2 or r[2] == "Gene Expression")}
         common = gset if common is None else (common & gset)
     common_list = sorted(common)
-    g_common_idx = {g: i for i, g in enumerate(common_list)}
     print(f"Common genes across {len(sections)} sections: {len(common_list):,}")
 
-    # Pass 1b: stream detection + mean CP10K using fast zero-copy bincount on first 10 representative sections (5 Pre + 5 LUAD)
-    # Wait: even better, stream ALL 45 sections? Actually streaming all 45 sections once for gene selection + once for PhysWave takes ~2 min.
-    # Let's do a fast streaming pass over ALL 45 sections using sparse nonzero counts!
+    # Compute detection and mean expression across all 45 sections.
     det_sum = np.zeros(len(common_list), dtype=np.float64)
     cp10k_sum = np.zeros(len(common_list), dtype=np.float64)
     total_spots = 0
@@ -325,6 +313,8 @@ def main() -> None:
     mk_tables = []
     pg_counts: dict[str, np.ndarray] = {}
     dom_cols: dict[str, np.ndarray] = {}
+    domain_spots = {}
+    unassigned_spots = 0
     rng = np.random.default_rng(20261127)
     pre_spots, luad_spots = [], []
 
@@ -340,13 +330,20 @@ def main() -> None:
         pkey = f"{sec['patient_id']}__{sec['group']}"
         pg_counts[pkey] = pg_counts.get(pkey, np.zeros(len(sel_genes), dtype=np.int64)) + X_sub.sum(axis=0).astype(np.int64)
 
-        # NMF-6 + domain counts
-        C_nmf, dom = make_nmf_basis(X_log, rank=6, seed=20261127)
-        for d in range(6):
-            mask = dom == d
+        # Projection can use a slide-specific basis. The interaction comparator
+        # needs the same biological labels on every slide.
+        C_nmf = make_nmf_basis(X_log, rank=6, seed=20261127)
+        C_mk = make_marker_basis(X_log, sel_genes)
+        winners = C_mk == C_mk.max(axis=1, keepdims=True)
+        unique_winner = winners.sum(axis=1) == 1
+        unassigned_spots += int((~unique_winner).sum())
+        for d, name in enumerate(LUNG_MARKERS):
+            mask = winners[:, d] & unique_winner
             if mask.any():
-                dkey = f"{sec['patient_id']}__{sec['group']}__D{d}"
-                dom_cols[dkey] = dom_cols.get(dkey, np.zeros(len(sel_genes), dtype=np.int64)) + X_sub[mask].sum(axis=0).astype(np.int64)
+                dkey = f"{pkey}__{name}"
+                domain_spots[dkey] = domain_spots.get(dkey, 0) + int(mask.sum())
+                values = X_sub[mask].sum(axis=0).astype(np.int64)
+                dom_cols[dkey] = dom_cols.get(dkey, 0) + values
 
         # Sample spots for Wilcoxon audit (first 300 genes)
         take = rng.choice(len(X_log), size=min(600, len(X_log)), replace=False)
@@ -373,7 +370,6 @@ def main() -> None:
         )
         nmf_tables.append(t_n[["patient_id", "section_id", "group", "gene", "wavelength", "total", "composition", "adjusted", "debiased"]])
 
-        C_mk = make_marker_basis(X_log, sel_genes)
         adata_nmf.obsm["composition"] = C_mk
         t_m = pw.analyze_section(
             adata_nmf, wavelengths, mesh=item["mesh"], layer="log1p_cp10k", counts=False,
@@ -384,13 +380,13 @@ def main() -> None:
         del item, X_sub, X_log, adata_nmf, t_n, t_m
         if (i_s + 1) % 10 == 0 or (i_s + 1) == len(sections):
             gc.collect()
-            rss = psutil.Process(os.getpid()).memory_info().peak_wset / (1024 ** 3)
+            rss = peak_rss_gib()
             print(f"  PhysWave pass: {i_s+1}/{len(sections)} sections done (peak RSS={rss:.3f} GiB)...")
 
     tbl_nmf = pd.concat(nmf_tables, ignore_index=True)
     tbl_mk = pd.concat(mk_tables, ignore_index=True)
 
-    def _compute_paired_stats(tbl: pd.DataFrame, draws: int = 19999) -> dict:
+    def _compute_paired_stats(tbl: pd.DataFrame, *, primary: bool) -> dict:
         wls = [250.0, 600.0, 1400.0]
         pg = tbl.groupby(["patient_id", "group", "gene", "wavelength"], as_index=False)["debiased"].mean()
         pats = sorted(pg["patient_id"].unique(), key=lambda x: int(x[1:]))
@@ -402,20 +398,28 @@ def main() -> None:
             Y_pre[:, :, m] = sub_p.loc[pats, sel_genes].to_numpy(float)
             Y_luad[:, :, m] = sub_l.loc[pats, sel_genes].to_numpy(float)
         diff = Y_luad - Y_pre
-        pr = paired_sign_flip_test(diff, draws=draws, seed=20261127)
+        if primary:
+            # Compact reusable source for exact inference and patient-level displays.
+            np.savez_compressed(OUT_SUMMARY.with_name("v2_cohort5_paired_effects.npz"),
+                                patients=np.asarray(pats), genes=np.asarray(sel_genes),
+                                wavelengths_um=wls, differences=diff)
+            print("Enumerating all paired assignments...", flush=True)
+            pr = pw.paired_sign_flip_test(diff)
+            pr_fc = pw.paired_sign_flip_test((diff[:, :, 0] - diff[:, :, 2])[:, :, None])
+        else:
+            pr = pr_fc = None
         fc_diff = diff[:, :, 0] - diff[:, :, 2]
-        pr_fc = paired_sign_flip_test(fc_diff[:, :, None], draws=draws, seed=20261127)
         design = np.ones((len(pats), 1), dtype=float)
         contrast = np.array([1.0])
         eb_bands = [pw.moderated_model(diff[:, :, m], design, contrast) for m in range(len(wls))]
         eb_fc = pw.moderated_model(fc_diff, design, contrast)
         return {"pats": pats, "diff": diff, "pr": pr, "pr_fc": pr_fc, "eb_bands": eb_bands, "eb_fc": eb_fc}
 
-    st_nmf = _compute_paired_stats(tbl_nmf, draws=19999)
-    st_mk = _compute_paired_stats(tbl_mk, draws=999)
+    st_nmf = _compute_paired_stats(tbl_nmf, primary=True)
+    st_mk = _compute_paired_stats(tbl_mk, primary=False)
     t_pw = time.perf_counter() - t_pw0
-    peak_rss_gib = psutil.Process(os.getpid()).memory_info().peak_wset / (1024 ** 3)
-    print(f"PhysWave streaming + paired inference completed in {t_pw:.2f} s, peak RSS = {peak_rss_gib:.3f} GiB")
+    peak_memory = peak_rss_gib()
+    print(f"PhysWave streaming + paired inference completed in {t_pw:.2f} s, peak RSS = {peak_memory:.3f} GiB")
 
     comp_corrs = {
         str(wl): round(float(stats.spearmanr(st_nmf["eb_bands"][m]["effect"], st_mk["eb_bands"][m]["effect"])[0]), 4)
@@ -449,13 +453,13 @@ def main() -> None:
     all_eb_q = pw.adjust_pvalues(all_eb_p, "bh").reshape(3, len(sel_genes))
     eb_joint_unique = {sel_genes[i] for i in range(len(sel_genes)) if np.any(all_eb_q[:, i] < 0.05)}
 
-    print("Running official Bioconductor R 4.6.2 paired comparators (edgeR, DESeq2, DESpace2-QLF)...")
-    r_out = run_r_sota_paired(pg_counts, dom_cols, sel_genes)
+    print("Running official Bioconductor R 4.6.2 paired comparators (edgeR, DESeq2, shared-marker domain QLF)...")
+    r_out = run_r_sota_paired(pg_counts, dom_cols, domain_spots, sel_genes)
     r_df = r_out["per_gene"].set_index("gene")
 
     edger_sig = set(r_df[r_df["edger_fdr"] < 0.05].index)
     deseq2_sig = set(r_df[r_df["deseq2_fdr"] < 0.05].index)
-    despace_sig = set(r_df[r_df["despace_int_fdr"] < 0.05].index)
+    despace_sig = set(r_df[r_df["domain_qlf_fdr"] < 0.05].index)
     mean_de_union = edger_sig | deseq2_sig
 
     pw_only_rand = sorted(rand_omni_sig - mean_de_union)
@@ -467,7 +471,7 @@ def main() -> None:
     best_eb_t = np.array([st_nmf["eb_bands"][best_wl_idx[i]]["t"][i] for i in range(len(sel_genes))])
     rho_edger, p_edger = stats.spearmanr(-np.log10(np.clip(min_eb_p, 1e-12, 1.0)), -np.log10(np.clip(r_df.loc[sel_genes, "edger_p"].fillna(1.0), 1e-12, 1.0)))
     rho_deseq, p_deseq = stats.spearmanr(-np.log10(np.clip(min_eb_p, 1e-12, 1.0)), -np.log10(np.clip(r_df.loc[sel_genes, "deseq2_p"].fillna(1.0), 1e-12, 1.0)))
-    rho_dsp, p_dsp = stats.spearmanr(-np.log10(np.clip(min_eb_p, 1e-12, 1.0)), -np.log10(np.clip(r_df.loc[sel_genes, "despace_int_p"].fillna(1.0), 1e-12, 1.0)))
+    rho_dsp, p_dsp = stats.spearmanr(-np.log10(np.clip(min_eb_p, 1e-12, 1.0)), -np.log10(np.clip(r_df.loc[sel_genes, "domain_qlf_p"].fillna(1.0), 1e-12, 1.0)))
 
     omni_df = pd.DataFrame({
         "gene": sel_genes,
@@ -499,11 +503,16 @@ def main() -> None:
         "n_common_genes": len(common_list),
         "n_tested_genes": len(sel_genes),
         "wavelengths_um": [250, 600, 1400],
-        "permutations": 19999,
+        "permutations": 2 ** len(st_nmf["pats"]),
+        "two_sided_distinct_patterns": st_nmf["pr"]["patterns_evaluated"],
+        "domain_assignment": {"markers": LUNG_MARKERS, "unassigned_ties_or_no_signal": unassigned_spots,
+                              "counts_per_patient_stage_domain": domain_spots,
+                              "rule": "Unique strongest fixed marker-panel mean log1p(CP10K); tied scores excluded.",
+                              "support": "At least 10 spots in each stage per donor/domain, at least 10 paired donors per domain."},
         "performance": {
             "physwave_wall_seconds": round(t_pw, 2),
             "total_wall_seconds": round(time.perf_counter() - t0, 2),
-            "peak_rss_gib": round(peak_rss_gib, 3),
+            "peak_rss_gib": round(peak_memory, 3),
         },
         "scale_median_comp_share_pct": scale_share,
         "nmf_vs_marker_spearman_rho": comp_corrs,
@@ -516,16 +525,16 @@ def main() -> None:
             "physwave_eb_joint_unique": len(eb_joint_unique),
             "physwave_fine_vs_coarse_rand": len(fc_rand_sig),
             "physwave_fine_vs_coarse_eb": len(fc_eb_sig),
-            "spot_wilcoxon_300hvg": n_wilc_sig,
+            "spot_wilcoxon_first300_tested": n_wilc_sig,
             "r_sota": r_out["summary"],
             "physwave_rand_omni_not_in_mean_de": len(pw_only_rand),
             "physwave_eb_union_not_in_mean_de": len(pw_only_eb),
-            "physwave_rand_omni_not_in_despace2": len(pw_not_despace_rand),
+            "physwave_rand_omni_not_in_domain_qlf": len(pw_not_despace_rand),
         },
         "spearman_vs_comparators": {
             "vs_edgeR": {"rho": round(float(rho_edger), 4), "p": float(p_edger)},
             "vs_DESeq2": {"rho": round(float(rho_deseq), 4), "p": float(p_deseq)},
-            "vs_DESpace2": {"rho": round(float(rho_dsp), 4), "p": float(p_dsp)},
+            "vs_domain_QLF": {"rho": round(float(rho_dsp), 4), "p": float(p_dsp)},
         },
         "top_exact_omnibus_genes": [
             {
@@ -537,7 +546,7 @@ def main() -> None:
                 "q_rand": float(row["q_randomization"]),
                 "edger_fdr": float(row["edger_fdr"]) if pd.notna(row["edger_fdr"]) else 1.0,
                 "deseq2_fdr": float(row["deseq2_fdr"]) if pd.notna(row["deseq2_fdr"]) else 1.0,
-                "despace_fdr": float(row["despace_int_fdr"]) if pd.notna(row["despace_int_fdr"]) else 1.0,
+                "domain_qlf_fdr": float(row["domain_qlf_fdr"]) if pd.notna(row["domain_qlf_fdr"]) else 1.0,
             }
             for g, row in top_omni.iterrows()
         ],
@@ -551,7 +560,7 @@ def main() -> None:
                 "q_rand": float(row["q_randomization"]),
                 "edger_fdr": float(row["edger_fdr"]) if pd.notna(row["edger_fdr"]) else 1.0,
                 "deseq2_fdr": float(row["deseq2_fdr"]) if pd.notna(row["deseq2_fdr"]) else 1.0,
-                "despace_fdr": float(row["despace_int_fdr"]) if pd.notna(row["despace_int_fdr"]) else 1.0,
+                "domain_qlf_fdr": float(row["domain_qlf_fdr"]) if pd.notna(row["domain_qlf_fdr"]) else 1.0,
             }
             for g, row in top_pw_only.iterrows()
         ],
@@ -566,20 +575,22 @@ def main() -> None:
                 "edger_p": float(row["edger_p"]) if pd.notna(row["edger_p"]) else 1.0,
                 "edger_fdr": float(row["edger_fdr"]) if pd.notna(row["edger_fdr"]) else 1.0,
                 "deseq2_fdr": float(row["deseq2_fdr"]) if pd.notna(row["deseq2_fdr"]) else 1.0,
-                "despace_fdr": float(row["despace_int_fdr"]) if pd.notna(row["despace_int_fdr"]) else 1.0,
+                "domain_qlf_fdr": float(row["domain_qlf_fdr"]) if pd.notna(row["domain_qlf_fdr"]) else 1.0,
             }
             for g, row in omni_df.iterrows()
         ],
     }
 
-    OUT_SUMMARY.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    summary["inference_notes"] = INFERENCE_NOTES
+    OUT_SUMMARY.write_text(json.dumps(summary, indent=2, allow_nan=False), encoding="utf-8", newline="\n")
     print("\n=== COHORT 5 (LUAD PROGRESSION GSE307534, 20 PAIRED PATIENTS, 503,991 SPOTS) SUMMARY ===")
     print(json.dumps(summary["discoveries"], indent=2))
     print("Scale comp share (%):", scale_share)
     print("NMF vs Marker rho:", comp_corrs)
     print("Spearman vs comparators:", summary["spearman_vs_comparators"])
-    print("Top 15 exact omnibus:", [f"{x['gene']}({x['best_wl_um']}um,q={x['q_rand']:.4f})" for x in summary["top_exact_omnibus_genes"][:15]])
-    print("Top 15 PhysWave-only (not mean DE):", [f"{x['gene']}({x['best_wl_um']}um,q={x['q_rand']:.4f})" for x in summary["top_physwave_only_spatial_genes"][:15]])
+    print("Leading genes by omnibus q:", [(x["gene"], x["q_rand"]) for x in summary["top_exact_omnibus_genes"][:15]])
+    print("Omnibus calls outside the two mean-expression lists:",
+          [x["gene"] for x in summary["top_physwave_only_spatial_genes"]])
 
 
 if __name__ == "__main__":

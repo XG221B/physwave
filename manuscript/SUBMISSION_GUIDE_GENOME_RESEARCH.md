@@ -2,7 +2,7 @@
 
 ## Why *Genome Research* (CSHL Press) is our #1 Recommended Target
 1. **Top-Tier Q1 Computational Genomics Venue**: Iconic Methods journal with high impact and strict statistical/computational standards.
-2. **$0 APC Route for Independent Researchers**: Offers Traditional Subscription publishing at **$0 APC** (automatically becomes Open Access after a 6-month embargo).
+2. **Publication cost.** Genome Research lists a US$1,500 publication service charge for accepted papers. Immediate open access has a separate optional charge. Check the waiver terms for the applicable route. [Publisher fees and waivers](https://genome.cshlp.org/publication_fees)
 3. **Native bioRxiv B2J Synergy**: Published by Cold Spring Harbor Laboratory Press (the same publisher as **bioRxiv**), supporting direct bioRxiv-to-*Genome Research* transfer.
 4. **No Institutional Endorsement Required**: Accepts `Independent Researcher` affiliation with an authenticated **ORCID iD**.
 

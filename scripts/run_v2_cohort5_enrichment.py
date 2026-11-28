@@ -1,4 +1,4 @@
-"""Competitive Hallmark enrichment in the exact GSE307534 PhysWave test universe."""
+"""Patient-paired Hallmark tests and exploratory gene rankings in GSE307534."""
 
 import hashlib
 import json
@@ -12,6 +12,7 @@ from scipy.stats import false_discovery_control, hypergeom, mannwhitneyu
 ROOT = Path(__file__).resolve().parents[1]
 SUMMARY = ROOT / "results/v2_cohort5_gse307534_summary.json"
 OUTPUT = ROOT / "results/v2_cohort5_gse307534_enrichment.json"
+EFFECTS = ROOT / "results/v2_cohort5_paired_effects.npz"
 GMT = ROOT / "data/reference/h.all.v2024.1.Hs.symbols.gmt"
 URL = "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2024.1.Hs/" + GMT.name
 DIGEST = "ee2463540042078bfa3f67828e1e223bb354446d9fbb4d22845866835ba5c772"
@@ -40,6 +41,44 @@ def adjust(rows):
     for r, value in zip(rows, q):
         r["q"] = float(value)
     return sorted(rows, key=lambda r: (r["p"], r["pathway"]))
+
+
+def paired_pathways(differences, genes, pathways, min_members=10):
+    """Self-contained set tests, preserving dependence across all genes and bands."""
+    n = len(differences)
+    if not 2 <= n <= 20 or differences.ndim != 3 or differences.shape[1] != len(genes):
+        raise ValueError("Expected a complete cohort of 2 to 20 paired donors")
+    if not np.isfinite(differences).all():
+        raise ValueError("Missing patient contrasts")
+    norms = np.linalg.norm(differences, axis=0)
+    unit = np.divide(differences, norms, out=np.zeros_like(differences), where=norms > 0)
+    upper = np.triu_indices(n, k=1)
+    rows, off_diagonals = [], []
+    for name, members in pathways.items():
+        mask = np.isin(genes, list(members))
+        if mask.sum() < min_members:
+            continue
+        columns = unit[:, mask, :].reshape(n, -1)
+        gram = columns @ columns.T / columns.shape[1]
+        rows.append(dict(pathway=name, background_overlap=int(mask.sum()), statistic=float(gram.sum())))
+        off_diagonals.append(2 * gram[upper])
+    if not rows:
+        return []
+    # The diagonal of s'Gs is constant across signs. Evaluate all pathways
+    # together using the unique patient-pair products, with the first sign fixed.
+    weights = np.stack(off_diagonals, axis=1)
+    cutoff = weights.sum(axis=0) - 1e-12 * np.maximum(1, np.abs(weights).sum(axis=0))
+    total = 2 ** (n - 1)
+    hits = np.zeros(len(rows), dtype=np.int64)
+    for start in range(0, total, 2048):
+        ids = np.arange(start, min(start + 2048, total))[:, None]
+        signs = np.ones((len(ids), n))
+        signs[:, 1:] -= 2 * ((ids >> np.arange(n - 1)) & 1)
+        scores = (signs[:, upper[0]] * signs[:, upper[1]]) @ weights
+        hits += (scores >= cutoff).sum(axis=0)
+    for row, h in zip(rows, hits):
+        row["p"] = int(h) / total
+    return adjust(rows)
 
 
 def main():
@@ -77,7 +116,13 @@ def main():
                  "genes": sorted(genes[mask]), "pathways": []}
            for key, (label, mask) in screens.items()}
     ranked = []
-    for name, members in hallmark_sets().items():
+    sets = hallmark_sets()
+    with np.load(EFFECTS, allow_pickle=False) as archive:
+        np.testing.assert_array_equal(archive["genes"], genes)
+        np.testing.assert_array_equal(archive["wavelengths_um"], summary["wavelengths_um"])
+        paired = paired_pathways(archive["differences"], genes, sets)
+        n_patients = len(archive["patients"])
+    for name, members in sets.items():
         inside = np.isin(genes, list(members))
         m = int(inside.sum())
         base = {"pathway": name, "background_overlap": m}
@@ -104,9 +149,16 @@ def main():
                        "members vs all remaining genes. BH across Hallmarks with >=10 tested members. "
                        "Positive rank-biserial indicates stronger spatial evidence; leading genes are the three "
                        "members with smallest min_eb_p. Tests assume exchangeable genes and ignore intergene correlation.",
-        "ora": ora, "ranked": adjust(ranked),
+        "paired_method": "Self-contained two-sided stage association. For each gene-band contrast, divide the patient "
+                         "difference vector by its L2 norm (zero vectors contribute zero), square its signed patient sum, "
+                         "and average over tested members and three bands. Enumerate all within-patient signs jointly. "
+                         "The upper-tail probability tests joint sign symmetry, allowing correlated or opposing effects. "
+                         "BH across Hallmarks with >=10 tested genes. This does not test specificity against other pathways.",
+        "patients": n_patients, "paired_patterns": 2**(n_patients - 1),
+        "paired_effects_sha256": hashlib.sha256(EFFECTS.read_bytes()).hexdigest(),
+        "paired_self_contained": paired, "ora": ora, "ranked": adjust(ranked),
     }
-    OUTPUT.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote {OUTPUT.name}: {n} genes, {len(ranked)} eligible ranked sets")
 
 

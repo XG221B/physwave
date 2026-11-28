@@ -4,6 +4,7 @@ import pandas as pd
 from scipy import sparse
 
 from .schema import Section, validate_section, UNIT_FACTORS
+from .paired import paired_sign_flip_test
 from .mesh import Mesh, grid_mesh, voronoi_mesh, finite_volume_mesh, boundary_masks
 from .scales import wavelength_time, bandpass, scale_eligibility, validate_nugget_power
 from .filters import filter_bank, apply_bank
@@ -208,7 +209,7 @@ def analyze_section(adata, wavelengths, *, mesh=None, layer=None, counts=None, r
 
 from .benchmark import run_benchmark, benchmark_metrics
 
-__all__ = ["Section","Mesh","validate_section","grid_mesh","voronoi_mesh","finite_volume_mesh",
+__all__ = ["paired_sign_flip_test","Section","Mesh","validate_section","grid_mesh","voronoi_mesh","finite_volume_mesh",
            "boundary_masks","wavelength_time","bandpass","scale_eligibility","filter_bank",
            "apply_bank","composition_basis","QuadraticForm","geometry_traces","global_permutation",
            "within_stratum","continuous_reference","poisson_debiased","run_boundary_test",

@@ -1,5 +1,7 @@
 # PhysWave Manuscript Outline & Data-Binding Plan
 
+> Historical planning outline. Proposed datasets, comparisons and depositions below predate implementation. Current findings and data availability are in the manuscript and the revision evidence summary.
+
 **Target Primary Venue ($0 APC Hybrid Q1)**: *Genome Research* / *Nature Computational Science* / *Biostatistics* (Preprint first on **bioRxiv** as Independent Researcher with ORCID).
 
 **Working Title**:
