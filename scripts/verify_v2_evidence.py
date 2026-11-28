@@ -1,4 +1,5 @@
 """Rebuild the matched counts and verify the lung-cohort and runtime source data."""
+import csv
 import hashlib
 import json
 from collections import Counter, defaultdict
@@ -26,6 +27,10 @@ def read(name):
 def verify_simulations(audit_dir):
     data = read("v2_despace2_full_ablation.json")
     assert data["cohorts_per_scenario"] == 100 and len(data["cohorts"]) == 6
+    followup = read("v2_despace16_strict_null.json")
+    null_rows = {r["replicate"]: r for r in followup["cohorts"]}
+    assert len(followup["cohorts"]) == 100 and set(null_rows) == set(range(100))
+    assert (followup["r_version"], followup["despace_version"]) == (data["r_version"], data["despace_version"])
     effect_sizes = dict(zip(SCENARIOS, (1.25, 1.25, .5, .5)))
     verified_hashes = set()
     r_fits = 0
@@ -72,11 +77,16 @@ def verify_simulations(audit_dir):
             p, _ = randomize(patients(band), assignments(2*ARM, labels))
             np.testing.assert_array_equal(p, cohort["physwave_p"])
             r_p = cohort["despace_p"]
+            if scenario == "strict_null":
+                new = null_rows[rep]
+                assert digest == new["sha256"] == new["r_sha256"]
             if rep == 0:
                 # A second route crosses the language boundary in plain text with
                 # a different row order and independently constructed R metadata.
                 np.savetxt(audit_dir / (scenario + ".tsv"), matrix.reshape(-1,200), fmt="%d", delimiter="\t")
-                r_check[scenario] = r_p
+                r_check[scenario] = dict(r_p)
+                if scenario == "strict_null":
+                    r_check[scenario]["16"] = new["despace16_p"]
             assert set(r_p) == ({"4", "16"} if signal else {"4"})
             r_fits += len(r_p)
             for name, pv in {"physwave": p, **{"despace"+k:v for k,v in r_p.items()}}.items():
@@ -103,6 +113,17 @@ def verify_simulations(audit_dir):
                 np.testing.assert_allclose(paired["ci95"], np.percentile(delta[boot].mean(axis=1), [2.5,97.5]))
         print(f"{scenario}: checked both input hashes, every PhysWave p-value and all paired summaries", flush=True)
     assert len(verified_hashes) == 600 and r_fits == 900
+    strict = sorted(data["cohorts"]["strict_null"], key=lambda row: row["replicate"])
+    for name, raw in [("physwave", [r["physwave_p"] for r in strict]),
+                      ("despace4", [r["despace_p"]["4"] for r in strict]),
+                      ("despace16", [null_rows[i]["despace16_p"] for i in range(100)])]:
+        p = np.array(raw)
+        assert p.shape == (100, 12) and np.all((p >= 0) & (p <= 1))
+        any_call = (false_discovery_control(p, axis=1) <= .05).any(axis=1)
+        record = followup["summary"][name]
+        assert int(any_call.sum()) == record["cohorts_with_any_bh_call"]
+        np.testing.assert_allclose([np.mean(p <= .05), np.mean(any_call)],
+                                   [record["nominal_gene_call_rate"], record["fraction_with_any_bh_call"]])
     run_r(ROOT / "scripts/verify_matched_despace.R", audit_dir, single_thread=True)
     audited = json.loads((audit_dir / "audit.json").read_bytes())
     assert set(audited) == set(r_check)
@@ -111,7 +132,7 @@ def verify_simulations(audit_dir):
         for grid, p in fits.items():
             np.testing.assert_allclose(p, audited[scenario][grid], rtol=1e-7, atol=1e-10)
     print("600 original count matrices and 900 official R fit records verified", flush=True)
-    print("Nine independent official R refits reproduced through a reordered text export", flush=True)
+    print("100 additional strict-null D16 fit records verified; 9 primary and 1 follow-up independent R refits reproduced", flush=True)
 
 
 def verify_lung():
@@ -123,27 +144,40 @@ def verify_lung():
         waves = source["wavelengths_um"]
     n, g, b = d.shape
     assert (n, g, b) == (20, 2021, 3)
-    x = d.reshape(n,-1)
+    with (RESULTS / "v2_cohort5_paired_gene_tests.tsv").open(encoding="utf-8") as stream:
+        exported = list(csv.DictReader(stream, delimiter="\t"))
+    np.testing.assert_array_equal([r["gene"] for r in exported], [r["gene"] for r in table])
+    all_bands = np.concatenate((d, d[:, :, :1] - d[:, :, -1:]), axis=2)
+    x = all_bands.reshape(n,-1)
     norm2 = (x*x).sum(axis=0)
     def studentized(sums):
         denominator = np.sqrt(np.maximum(n*norm2 - sums*sums, 0))
         with np.errstate(divide="ignore", invalid="ignore"):
             value = np.abs(sums) * np.sqrt(n-1) / denominator
         return np.where(norm2 > 0, value, 0)
-    observed = studentized(x.sum(axis=0)).reshape(g,b)
-    hits = np.zeros((g,b),dtype=int)
+    observed = studentized(x.sum(axis=0)).reshape(g,b+1)
+    hits = np.zeros((g,b+1),dtype=int)
     omni = np.zeros(g,dtype=int)
     total = 2**(n-1)
     for start in range(0,total,256):
         mask = np.arange(start,start+256)[:,None]
         signs = np.c_[np.ones(256), 1 - 2*((mask >> np.arange(n-1)) & 1)]
-        scores = studentized(signs @ x).reshape(-1,g,b)
+        scores = studentized(signs @ x).reshape(-1,g,b+1)
         hits += (scores >= observed-1e-10).sum(axis=0)
-        omni += (scores.max(axis=2) >= observed.max(axis=1)-1e-10).sum(axis=0)
+        omni += (scores[:,:,:b].max(axis=2) >= observed[:,:b].max(axis=1)-1e-10).sum(axis=0)
     np.testing.assert_array_equal(omni/total, [r["p_rand"] for r in table])
     q = false_discovery_control(omni/total)
     np.testing.assert_allclose(q, [r["q_rand"] for r in table], atol=1e-12)
-    band = false_discovery_control(hits/total,axis=0) < .05
+    adjusted = false_discovery_control(hits/total,axis=0)
+    band = adjusted[:,:b] < .05
+    for k, label in enumerate(("250", "600", "1400", "250_minus_1400")):
+        means = all_bands[:,:,k].mean(axis=0)
+        for prefix, correct in [("mean", means), ("t", observed[:,k]*np.sign(means)),
+                                ("p", hits[:,k]/total), ("q", adjusted[:,k])]:
+            np.testing.assert_allclose([float(r[f"{prefix}_{label}"]) for r in exported], correct,
+                                       rtol=1e-10, atol=1e-12)
+    np.testing.assert_allclose([float(r["q_omnibus"]) for r in exported], q)
+    np.testing.assert_array_equal([float(r["p_omnibus"]) for r in exported], omni/total)
     disc = lu["discoveries"]
     assert int(band.any(axis=1).sum()) == disc["physwave_exact_rand_union"]
     np.testing.assert_array_equal(band.sum(axis=0),
@@ -179,7 +213,7 @@ def verify_lung():
         assert path[k] == hashlib.sha256((RESULTS/f).read_bytes()).hexdigest()
     sets = path["paired_self_contained"]
     np.testing.assert_allclose(false_discovery_control([r["p"] for r in sets]), [r["q"] for r in sets])
-    print("All 2,021 direct paired t omnibus probabilities, band counts and pathway provenance verified",flush=True)
+    print("All 2,021 direct paired t omnibus, band and fine-minus-coarse results and pathway provenance verified",flush=True)
 
 
 def verify_timing():

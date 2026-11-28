@@ -32,7 +32,7 @@
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{../figures/figs2_v2_benchmarks.pdf}
-  \caption{\textbf{Matched count simulations, normalization and runtime.} \textbf{a}, Nominal calls at $p\le0.05$ under the strict null, a mean shift and a composition shift. Points are means across 100 paired cohorts per scenario and bars are one Monte Carlo standard error. The dashed line marks 5\%. \textbf{b}, Percentage of planted genes detected at BH $q\le0.05$ within each 12-gene family for three spatial alternatives. All methods use the same 200-gene integer matrices. DESpace2 uses four or 16 shared domains. PhysWave uses the supplied composition basis and, in the boundary scenario, the supplied interface. \textbf{c}, Separate 1,000-cohort normalization ablation (200 per scenario), using the matched underlying field and test-gene streams where scenarios overlap. \textbf{d}, Three single-thread wall times per method and their medians (horizontal lines), starting from the same 50 genes and \PWtimingSpots{} spots of GSE220442 slide \texttt{1\_1}. PhysWave computed a mesh and three band endpoints in \PWTimeRange{} s. nnSVG fitted single-slide spatial variability in \PWnnTimeRange{} s.}
+  \caption{\textbf{Matched count simulations, normalization and runtime.} \textbf{a}, Nominal calls at $p\le0.05$ under the strict null, a mean shift and a composition shift. Points are means across 100 paired cohorts per scenario and bars are one Monte Carlo standard error. The dashed line marks 5\%. Supplementary Table~S5B gives the follow-up 16-domain strict-null result. \textbf{b}, Percentage of planted genes detected at BH $q\le0.05$ within each 12-gene family for three spatial alternatives. All methods use the same 200-gene integer matrices. DESpace2 uses four or 16 shared domains. PhysWave uses the supplied composition basis and, in the boundary scenario, the supplied interface. \textbf{c}, Separate 1,000-cohort normalization ablation (200 per scenario), using the matched underlying field and test-gene streams where scenarios overlap. \textbf{d}, Three single-thread wall times per method and their medians (horizontal lines), starting from the same 50 genes and \PWtimingSpots{} spots of GSE220442 slide \texttt{1\_1}. PhysWave computed a mesh and three band endpoints in \PWTimeRange{} s. nnSVG fitted single-slide spatial variability in \PWnnTimeRange{} s.}
 \end{figure}
 
 \clearpage
@@ -114,7 +114,7 @@ $k=20$ per modality & 0.6042 ($p=0.1600$) & 0.5979 ($p=0.2175$) & 0.5789 ($p=0.2
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{Detection in matched negative-binomial cohorts and sensitivity to normalization.} Panel A uses 100 independent cohorts per scenario, each with ten patients per arm and two sections per patient. The first three rows give nominal call rates (\%) on all genes under the strict null or the four perturbed genes under a nuisance shift. A composition change can induce a genuine domain-by-condition mean interaction. The final three rows give BH detection rates on four planted genes (\%). D4 and D16 indicate DESpace2 on four or 16 domains. Differences are PhysWave minus DESpace2 in percentage points with paired 95\% percentile bootstrap intervals (5,000 cohort resamples). Dashes mark configurations that were not run. Panel B uses 200 cohorts per scenario. It shares underlying seeds with A and uses pooled background counts.}
+\caption{\textbf{Detection, false discoveries and sensitivity to normalization.} A and B use 100 cohorts per scenario, with ten patients per arm and two sections per patient. In A, the first three rows give nominal calls for all 12 genes under the strict null and for four altered genes under nuisance shifts. A composition shift can induce a genuine domain-by-condition mean interaction. The next three rows give BH detection rates for four planted genes. D4 and D16 denote DESpace2 with four or 16 domains. Differences are in percentage points with paired 95\% bootstrap intervals (5,000 cohort resamples). Dashes indicate fits outside the primary design. B includes a follow-up D16 fit on each original strict-null matrix. Mean false discovery proportion (FDP) averages the fraction of BH discoveries that are unchanged genes, using zero when no gene is called. Null-gene rates use all 12 strict-null genes or the eight unchanged genes per alternative. All rates are percentages. C uses 200 cohorts per scenario, with pooled background counts and underlying seeds shared with A.}
 \small
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
@@ -126,10 +126,21 @@ Scenario & PhysWave & D4 & D16 & Difference vs D4 [95\% CI] & Difference vs D16 
 \bottomrule
 \end{tabular}}
 \par\medskip
+{\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\multicolumn{7}{l}{\textbf{B. False discoveries after BH and nominal calls among unchanged genes}}\\
+\multicolumn{1}{l}{} & \multicolumn{3}{c}{Mean FDP (\%)} & \multicolumn{3}{c}{Null-gene nominal calls (\%)}\\
+Scenario & PhysWave & D4 & D16 & PhysWave & D4 & D16\\
+\midrule
+\PWsimCalibrationRows
+\bottomrule
+\end{tabular*}}
+\par\medskip
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
-\multicolumn{6}{l}{\textbf{B. Separate PhysWave normalization study}}\\
+\multicolumn{6}{l}{\textbf{C. Separate PhysWave normalization study}}\\
 Pipeline & Null & Mean shift & Composition (0 / 5\% error) & Fine-scale BH & Boundary BH\\
 \midrule
 Known exposure, linear & 4.79 & 5.13 & 4.00 / 5.25 & 29.63 & 45.63\\

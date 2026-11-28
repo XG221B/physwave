@@ -40,9 +40,11 @@ With the public cohorts staged and the R dependencies installed, run these comma
 
 ~~~shell
 python scripts/run_v2_despace2_full_ablation.py
+python scripts/run_v2_despace16_strict_null.py
 python scripts/run_v2_r_sota_benchmark.py
 python scripts/run_v2_cohort5_luad_gse307534.py
 python scripts/run_v2_cohort5_enrichment.py
+python scripts/export_v2_lung_tests.py
 python scripts/verify_v2_evidence.py
 python scripts/render_v2_evidence.py
 python figures/make_fig6_luad_progression.py
@@ -50,7 +52,7 @@ python figures/make_fig6_crossplatform.py
 python figures/make_figs2_v2_benchmarks.py
 ~~~
 
-See the [revision evidence summary](docs/V2_UPGRADE_SUMMARY.md) for the benchmark design, source files and limitations. The revision-specific test counts, matched benchmark values and timing results in both PDFs are generated from the measured JSON outputs.
+See the [revision evidence summary](docs/V2_UPGRADE_SUMMARY.md) for the benchmark design, source files and limitations. Both PDFs draw their numerical fields from the measured JSON outputs and the complete paired lung test table. The 16-domain global-null sensitivity uses the original 100 strict-null cohorts. The lung table reports invasive-minus-pre-invasive mean energy, paired statistics, exact probabilities and separate BH corrections for each wavelength, the omnibus test and the fine-minus-coarse contrast.
 
 ## Repository Layout
 - `src/physwave/` — Core Python package (`AnnData`-compatible, CPU-only)

@@ -117,26 +117,63 @@ def summarize_cohorts(pristine, reps):
     return summary
 
 
-def main(reps=100, workers=1):
-    started = time.perf_counter()
+def write_design(folder):
     xy = geometry()[0].coordinates
     sections = np.arange(4 * ARM).repeat(len(xy))
     donor = sections // 2
     xx, yy = xy.T
+    obs = pd.DataFrame(dict(patient=[f"P{i:02d}" for i in donor], condition=np.where(donor < ARM, "control", "case"),
+                            x=np.tile(xx, 4*ARM), y=np.tile(yy, 4*ARM)))
+    for k in (2, 4):
+        ix = np.searchsorted(np.quantile(np.unique(xx), np.arange(1,k)/k), xx)
+        iy = np.searchsorted(np.quantile(np.unique(yy), np.arange(1,k)/k), yy)
+        obs[f"domain{k*k}"] = np.tile(k*ix+iy, 4*ARM)
+    obs.to_csv(folder / "spots.csv",index=False)
+    (folder / "genes.txt").write_text("\n".join(PANEL),encoding="utf-8")
+
+
+def fit_batches(folder, rows, domains, cache, workers):
+    manifests = []
+    n_workers = min(workers, len(rows))
+    if n_workers < 1:
+        raise ValueError("At least one cohort and one R worker are required")
+    for i in range(n_workers):
+        part = folder / f"batch{i}.json"
+        part.write_text(json.dumps(rows[i::n_workers]),encoding="utf-8")
+        manifests.append(part)
+
+    def run_batch(part):
+        output = part.with_suffix(".out.json")
+        run_r(ROOT / "scripts/run_matched_despace.R", folder, part, output,
+              ",".join(map(str, domains)), cache, single_thread=True)
+        return json.loads(output.read_text(encoding="utf-8"))
+
+    with ThreadPoolExecutor(max_workers=n_workers) as pool:
+        batches = list(pool.map(run_batch, manifests))
+    r_rows = {r["file"]:r for b in batches for r in b["results"]}
+    if set(r_rows) != {r["file"] for r in rows}:
+        raise ValueError("Incomplete R results")
+    for row in rows:
+        result = r_rows[row["file"]]
+        if result["sha256"] != row["sha256"] or set(result["p"]) != set(map(str, domains)):
+            raise ValueError("Input provenance or domain count mismatch")
+        row["despace_p"] = result["p"]
+        row["r_sha256"] = result["sha256"]
+        (folder / row.pop("file")).unlink()
+    return batches[0]["r_version"], batches[0]["version"]
+
+
+def main(reps=100, workers=1):
+    started = time.perf_counter()
     r_script = ROOT / "scripts/run_matched_despace.R"
     # Small completed fits survive interruption. Bind them to the precise R code,
     # package version, design rows and count-file digest; drop them after publication.
     cache_id = hashlib.sha256(r_script.read_bytes()).hexdigest()[:16]
-    with tempfile.TemporaryDirectory(prefix="physwave-matched-", dir=ROOT / "data/derived") as tmp:
+    work = ROOT / "data/derived"
+    work.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="physwave-matched-", dir=work) as tmp:
         folder = Path(tmp)
-        obs = pd.DataFrame(dict(patient=[f"P{i:02d}" for i in donor], condition=np.where(donor < ARM, "control", "case"),
-                                x=np.tile(xx, 4*ARM), y=np.tile(yy, 4*ARM)))
-        for k in (2, 4):
-            ix = np.searchsorted(np.quantile(np.unique(xx), np.arange(1,k)/k), xx)
-            iy = np.searchsorted(np.quantile(np.unique(yy), np.arange(1,k)/k), yy)
-            obs[f"domain{k*k}"] = np.tile(k*ix+iy, 4*ARM)
-        obs.to_csv(folder / "spots.csv",index=False)
-        (folder / "genes.txt").write_text("\n".join(PANEL),encoding="utf-8")
+        write_design(folder)
         design_id = hashlib.sha256((folder / "spots.csv").read_bytes() + (folder / "genes.txt").read_bytes()).hexdigest()[:16]
         cache = ROOT / "data/derived" / f"physwave-fit-cache-{cache_id}-{design_id}"
         cache.mkdir(exist_ok=True)
@@ -147,34 +184,12 @@ def main(reps=100, workers=1):
             with threadpool_limits(limits=1):
                 rows = [prepare_cohort(folder, scenario, effect, rep) for rep in range(reps)]
             by_domain = [4, 16] if scenario in (*SCENARIOS[2:], POSITIVE) else [4]
-            # Independent R workers use disjoint manifest/output files. Either failure aborts.
-            manifests = []
-            n_workers = min(workers, reps)
-            for i in range(n_workers):
-                part = folder / f"batch{i}.json"
-                part.write_text(json.dumps(rows[i::n_workers]),encoding="utf-8")
-                manifests.append(part)
-            def run_batch(part):
-                output = part.with_suffix(".out.json")
-                run_r(r_script, folder, part, output, ",".join(map(str, by_domain)), cache)
-                return json.loads(output.read_text(encoding="utf-8"))
-            with ThreadPoolExecutor(max_workers=len(manifests)) as pool:
-                batches = list(pool.map(run_batch, manifests))
-            r_rows = {r["file"]:r for b in batches for r in b["results"]}
-            if set(r_rows) != {r["file"] for r in rows}:
-                raise ValueError("Incomplete R results")
-            for row in rows:
-                rr = r_rows[row["file"]]
-                if rr["sha256"] != row["sha256"] or set(rr["p"]) != set(map(str, by_domain)):
-                    raise ValueError("Input provenance or domain count mismatch")
-                row["despace_p"] = rr["p"]
-                row["r_sha256"] = rr["sha256"]
-                (folder / row.pop("file")).unlink()
+            r_version, despace_version = fit_batches(folder, rows, by_domain, cache, workers)
             pristine[scenario] = rows
             print(f"{scenario}: {reps} paired fits verified", flush=True)
     summary = summarize_cohorts(pristine, reps)
     out = dict(seed=SEED, cohorts_per_scenario=reps, tested_genes=GENES, total_genes=len(PANEL),
-               r_version=batches[0]["r_version"], despace_version=batches[0]["version"],
+               r_version=r_version, despace_version=despace_version,
                design="10+10 patients with two sections each. Both methods use identical integer counts for 12 test and 188 background genes. BH over the same 12 prespecified genes. PhysWave uses measured log1p(CP10K), supplied mixture and the predefined collar for boundary redistribution. DESpace2 uses default TMM/QLF with shared spatial quadrants; 16 domains fitted in all three spatial alternatives.",
                bh_rule="Inclusive BH step-up at q=0.05 on the 12 prespecified genes: p_(r) <= r/(20*m).",
                summary=summary, cohorts=pristine, wall_seconds=round(time.perf_counter()-started,2))

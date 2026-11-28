@@ -17,7 +17,7 @@ for (file in list.files(folder, pattern="\\.tsv$", full.names=TRUE)) {
   mat <- t(as.matrix(fread(file, header=FALSE)))
   dimnames(mat) <- list(genes, ids)
   spe <- SpatialExperiment(assays=list(counts=mat), colData=meta, spatialCoords=all_xy)
-  grids <- if (scenario %in% c("micro_scale_aggregation","macro_to_boundary_redistribution",
+  grids <- if (scenario %in% c("strict_null","micro_scale_aggregation","macro_to_boundary_redistribution",
                                 "domain_interaction_control")) c(2,4) else 2
   fits <- list()
   for (k in grids) {
