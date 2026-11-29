@@ -1,6 +1,6 @@
 # PhysWave 投稿后修订证据摘要
 
-本地修订位于 `v2-upgrade`。NCS 原始投稿快照为 `56ba3b7`。此前 Gemini Neon 复审的 `07c70c3` 使用了早期的 Visium 换算。各轮审核的对象及范围见[审核记录](GEMINI_NEON_REVIEW.md)。
+本地修订位于 `v2-upgrade`。NCS 原始投稿快照为 `56ba3b7`。Gemini Neon 独立审核了更正后的 `85cb2a1`，结论为通过。随后整理图表并重新编译的校样为 `c421612`。更早的 `07c70c3` 使用了旧的长度换算。[审核对象、实际复算范围和校样处理](GEMINI_NEON_REVIEW.md)
 
 ## 物理尺度的更正
 
