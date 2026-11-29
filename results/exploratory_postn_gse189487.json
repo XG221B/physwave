@@ -1,0 +1,148 @@
+{
+  "dataset": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE189487",
+  "design": "Exploratory unpaired comparison of two IAC and two AIS patients, one section each. TD3 and TD6 have MIA and were excluded by histology.",
+  "endpoint": "POSTN only. Subtract the IAC-minus-AIS group difference at 250 um from the group difference at 1400 um. A positive contrast can occur when both group differences are negative.",
+  "physical_calibration": "Classic Visium hexagonal array indices, nominal 100 um centre spacing.",
+  "analysis": "Log1p CP10K from the section library. Fit rank-six NMF on the available discovery panel within each section. Use the signed debiased band energy with nugget power 2. Give each patient equal weight.",
+  "test": "Exact two-sided test of the absolute difference in group means of the within-section 1400-minus-250 um contrast under all two-of-four label allocations.",
+  "discovery_panel_sha256": "f0d972ac58e549db37e848b1eb98a47de58196278b04a64e1a87a9aba249ccfb",
+  "discovery_panel_genes_available_for_nmf": 2021,
+  "discovery_panel_genes_missing": [],
+  "patients": [
+    {
+      "accession": "GSM5702473",
+      "patient": "TD1",
+      "stage": "IAC",
+      "spots": 4095,
+      "energy_250": 0.006812581284465005,
+      "energy_1400": 0.002557282221090773,
+      "coarse_minus_fine": -0.004255299063374232
+    },
+    {
+      "accession": "GSM5702474",
+      "patient": "TD2",
+      "stage": "IAC",
+      "spots": 4416,
+      "energy_250": -0.002110349292692909,
+      "energy_1400": 0.0014325590829861188,
+      "coarse_minus_fine": 0.003542908375679028
+    },
+    {
+      "accession": "GSM5702476",
+      "patient": "TD5",
+      "stage": "AIS",
+      "spots": 1700,
+      "energy_250": 0.005081899995743239,
+      "energy_1400": 0.003867463457498851,
+      "coarse_minus_fine": -0.0012144365382443876
+    },
+    {
+      "accession": "GSM5702478",
+      "patient": "TD8",
+      "stage": "AIS",
+      "spots": 1760,
+      "energy_250": 0.007016237098392761,
+      "energy_1400": 0.002924807228704986,
+      "coarse_minus_fine": -0.004091429869687775
+    }
+  ],
+  "iac_minus_ais": {
+    "energy_250": -0.0036979525511819517,
+    "energy_1400": -0.001401214691063473,
+    "coarse_minus_fine": 0.002296737860118479
+  },
+  "discovery_paired_coarse_minus_fine": 0.0088957554148243,
+  "label_allocations": 6,
+  "two_sided_permutation_p": 1.0,
+  "geo_file_list": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE189nnn/GSE189487/suppl/filelist.txt",
+  "inputs": {
+    "GSM5702473": {
+      "barcodes.tsv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702473/suppl/GSM5702473_TD1_barcodes.tsv.gz",
+        "bytes": 23348,
+        "sha256": "83ccbe197e5406b6784096d873fd8654dd6027d4177468f53cb2027eb2e352d3"
+      },
+      "features.tsv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702473/suppl/GSM5702473_TD1_features.tsv.gz",
+        "bytes": 333437,
+        "sha256": "47f82c2e3d9a96c1a906c17bb306e07488a4612bd31fe406bfd9cdb3d52fcc45"
+      },
+      "matrix.mtx.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702473/suppl/GSM5702473_TD1_matrix.mtx.gz",
+        "bytes": 54496618,
+        "sha256": "df33ee4fbc71c9da05877bfa2ea1090c4657e4c5c4db2329f37262fbb1f18a9a"
+      },
+      "tissue_positions_list.csv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702473/suppl/GSM5702473_TD1_tissue_positions_list.csv.gz",
+        "bytes": 58769,
+        "sha256": "2a1b046d02a63570cf0a9b49a267e423f498b58d42cc01c5121180c38b029db9"
+      }
+    },
+    "GSM5702474": {
+      "barcodes.tsv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702474/suppl/GSM5702474_TD2_barcodes.tsv.gz",
+        "bytes": 25674,
+        "sha256": "856fa22b6fb346931480b232fef560dec4a42ce7ea8237ffa207d2499b8d7274"
+      },
+      "features.tsv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702474/suppl/GSM5702474_TD2_features.tsv.gz",
+        "bytes": 294383,
+        "sha256": "0a6e9f09c1343264d465b73d0e3b93efa9ccb3d7643cccf0600d81f5b20478d7"
+      },
+      "matrix.mtx.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702474/suppl/GSM5702474_TD2_matrix.mtx.gz",
+        "bytes": 54978753,
+        "sha256": "3118151b30c9fa94140f68184b1e1263534d96397c50d55158fed08583bba82c"
+      },
+      "tissue_positions_list.csv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702474/suppl/GSM5702474_TD2_tissue_positions_list.csv.gz",
+        "bytes": 59913,
+        "sha256": "814cefb9ce069557f47a94b341449025fa9cb315b9ccb20096110b17e3951964"
+      }
+    },
+    "GSM5702476": {
+      "barcodes.tsv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702476/suppl/GSM5702476_TD5_barcodes.tsv.gz",
+        "bytes": 9980,
+        "sha256": "319ec875dd5af83e27af6233f938501ff0019c8683b9426cc39e63d5e2260bdd"
+      },
+      "features.tsv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702476/suppl/GSM5702476_TD5_features.tsv.gz",
+        "bytes": 333437,
+        "sha256": "96065ed97679f46b44525e8045ff39d4a8aa2abb7073d9220107081ce513c1bf"
+      },
+      "matrix.mtx.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702476/suppl/GSM5702476_TD5_matrix.mtx.gz",
+        "bytes": 22099407,
+        "sha256": "2ca7fbaa35f555d30bc5c8f0279bc89ab1555b9569beb3f8158e97904400b887"
+      },
+      "tissue_positions_list.csv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702476/suppl/GSM5702476_TD5_tissue_positions_list.csv.gz",
+        "bytes": 69490,
+        "sha256": "9ced35cf005b3bbf9cf205554d7a3e7c7d59b9ed2046a2827643e2b965728b76"
+      }
+    },
+    "GSM5702478": {
+      "barcodes.tsv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702478/suppl/GSM5702478_TD8_barcodes.tsv.gz",
+        "bytes": 10314,
+        "sha256": "d8caf8aa5f091bd59c72c0c94a9cb1f606849c13eb49bd421849718f61b1a46a"
+      },
+      "features.tsv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702478/suppl/GSM5702478_TD8_features.tsv.gz",
+        "bytes": 333437,
+        "sha256": "433a636cf83d0de3872c857521fc6ea85774e24af5167fa2ea587fd019e4c28f"
+      },
+      "matrix.mtx.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702478/suppl/GSM5702478_TD8_matrix.mtx.gz",
+        "bytes": 31627687,
+        "sha256": "940fd27fc2abb5eae13de2cea6b3870a98edb2e06c55e9960121e372e3f30933"
+      },
+      "tissue_positions_list.csv.gz": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5702nnn/GSM5702478/suppl/GSM5702478_TD8_tissue_positions_list.csv.gz",
+        "bytes": 70402,
+        "sha256": "2375cf2c57cb5546d87b038163cdfbcfd49cf8f5c8a4112c18ad4cee47046e7b"
+      }
+    }
+  }
+}
