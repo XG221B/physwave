@@ -1,0 +1,1067 @@
+{
+  "radius_um": 1500.0,
+  "manifest_sha256": "464e6852a50312bb28ed80caf022027a6c7dc78464fa9c34336645970c2d9f09",
+  "whole_section_sha256": "a174f78e3f85b8b6ef4c4ffe985a0d7af8c9903ed85e5181fc01372a238d55a4",
+  "sections": [
+    {
+      "section": "GSM9226169",
+      "patient": "P1",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Kobe",
+      "center_um": [
+        2824.9751343575945,
+        2809.0798979333367
+      ],
+      "depth_um": 1972.351528953145,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.972420359937236,
+      "postn": [
+        -0.004936969786262735,
+        0.013986062337824144,
+        0.00994031851293643
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226168",
+      "patient": "P1",
+      "lesion": "AAH",
+      "stage": "preinvasive",
+      "centre": "Kobe",
+      "center_um": [
+        5404.325596168274,
+        4659.50531870395
+      ],
+      "depth_um": 3809.5720229243366,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.9808649021985865,
+      "postn": [
+        0.009410249570412588,
+        -0.000894240570481146,
+        0.003708896628694373
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226171",
+      "patient": "P2",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Kobe",
+      "center_um": [
+        5272.506535907024,
+        5554.904657926335
+      ],
+      "depth_um": 4002.556923182204,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.988491984450221,
+      "postn": [
+        0.0064168517972764405,
+        0.02368402785987518,
+        0.011238830115888969
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226170",
+      "patient": "P2",
+      "lesion": "AAH",
+      "stage": "preinvasive",
+      "centre": "Kobe",
+      "center_um": [
+        3153.7916453815155,
+        3094.1078783090466
+      ],
+      "depth_um": 2313.3984127270155,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.928953049830054,
+      "postn": [
+        0.012754021012950173,
+        0.002041973706055515,
+        0.0025410315343634563
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226173",
+      "patient": "P3",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Kobe",
+      "center_um": [
+        6005.492905037199,
+        6287.838815286676
+      ],
+      "depth_um": 4995.069114174666,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.937960305858657,
+      "postn": [
+        0.005789568409899998,
+        0.03126634570185586,
+        0.024892812181640037
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226172",
+      "patient": "P3",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Kobe",
+      "center_um": [
+        3158.53993043817,
+        6097.477573453302
+      ],
+      "depth_um": 1539.7570816352847,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.928554076287878,
+      "postn": [
+        0.003095374239025908,
+        0.006743422548133702,
+        0.0032573236287452385
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226177",
+      "patient": "P4",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        7701.527662054939,
+        8634.648300876072
+      ],
+      "depth_um": 3024.8708319499183,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.9279174688587,
+      "postn": [
+        0.019259626390736362,
+        0.040381200851448196,
+        0.023823846914092194
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226175",
+      "patient": "P4",
+      "lesion": "AAH",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        5853.867405885872,
+        5602.523749721543
+      ],
+      "depth_um": 4500.568845222083,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.925650786994692,
+      "postn": [
+        0.0074099719591820545,
+        7.642522655014472e-05,
+        0.002286502675441818
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226176",
+      "patient": "P4",
+      "lesion": "AAH",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        6067.519090657764,
+        4560.434560770537
+      ],
+      "depth_um": 4016.700923623935,
+      "cropped_spots": 961,
+      "crop_area_mm2": 6.467052169483135,
+      "postn": [
+        0.012125158321683066,
+        0.005021151377609116,
+        0.0024608325111766622
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226179",
+      "patient": "P5",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        6353.905771891726,
+        3771.343092375683
+      ],
+      "depth_um": 1904.5837290498391,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.986784733484674,
+      "postn": [
+        0.009984639584323232,
+        0.021040044418573316,
+        0.013811696728459699
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226178",
+      "patient": "P5",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        6790.453295790423,
+        7018.061107441968
+      ],
+      "depth_um": 2641.1200803125807,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.970602844093703,
+      "postn": [
+        -0.00441122719294712,
+        -0.005705697692121647,
+        0.002258475160575129
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226181",
+      "patient": "P6",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        9009.069078253335,
+        3651.7896836700493
+      ],
+      "depth_um": 2930.7027019515813,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.9325230808195,
+      "postn": [
+        -0.007523328097810089,
+        0.019285523244183513,
+        0.01411068239011634
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226180",
+      "patient": "P6",
+      "lesion": "AAH",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        6851.888301180306,
+        2440.5720926223557
+      ],
+      "depth_um": 2079.815923955303,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.938525064737605,
+      "postn": [
+        0.006145389890433228,
+        0.008044898477759056,
+        0.0019795802203961222
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226185",
+      "patient": "P8",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        7314.4059806769155,
+        6607.51191599325
+      ],
+      "depth_um": 2945.599705276038,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.9234851618000794,
+      "postn": [
+        -0.002191111009125696,
+        -0.0008113761071201729,
+        0.0010190358401543408
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226184",
+      "patient": "P8",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        6476.573752325998,
+        2824.4987335340506
+      ],
+      "depth_um": 1803.7887293125816,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.973648003516486,
+      "postn": [
+        0.0021715858393483445,
+        0.00407639048160692,
+        0.009401535570801171
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226188",
+      "patient": "P9",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        7551.061705846859,
+        8085.764363038346
+      ],
+      "depth_um": 1950.0317454479477,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.923278707558384,
+      "postn": [
+        -0.0004235741704483875,
+        -0.004533317254202706,
+        -0.0012054229777294849
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226186",
+      "patient": "P9",
+      "lesion": "AAH",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        3984.4192353481963,
+        5598.203574332261
+      ],
+      "depth_um": 3171.7710325191956,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.926153048848545,
+      "postn": [
+        0.0030442059412580935,
+        0.002468126459511194,
+        0.001198488246870768
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226187",
+      "patient": "P9",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        3024.165549948715,
+        6865.492367703127
+      ],
+      "depth_um": 2443.904188405333,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.9367908529510816,
+      "postn": [
+        0.009495750514023127,
+        0.008465967375855699,
+        0.0015416738397819154
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226192",
+      "patient": "P11",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        3807.5075467007687,
+        6228.203602153017
+      ],
+      "depth_um": 3208.430045197995,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.933841360901793,
+      "postn": [
+        0.0032620901787639434,
+        0.005999237269729257,
+        0.005602098991969837
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226191",
+      "patient": "P11",
+      "lesion": "AAH",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        2582.98009075934,
+        3662.3140574788895
+      ],
+      "depth_um": 2039.3747584546854,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.927056527217164,
+      "postn": [
+        0.0004970578756126609,
+        0.012646303733251846,
+        0.009947919304032885
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226194",
+      "patient": "P12",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        6977.135321516227,
+        3639.0530870959747
+      ],
+      "depth_um": 3152.651674677982,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.929050515885625,
+      "postn": [
+        0.01719930182876625,
+        0.024699396031447843,
+        0.018842085142582808
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226193",
+      "patient": "P12",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        7342.65073338907,
+        3694.0212934287374
+      ],
+      "depth_um": 2553.9414174169997,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.927524555003675,
+      "postn": [
+        -0.0030899284133656113,
+        0.006381350120984931,
+        0.0019145630493013982
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226198",
+      "patient": "P14",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        6410.126162996301,
+        6317.232465139941
+      ],
+      "depth_um": 2432.2729481865977,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.480599814116746,
+      "postn": [
+        0.013391910250911687,
+        0.005468870957038019,
+        -6.245824737124116e-05
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226197",
+      "patient": "P14",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        5366.517293841825,
+        6328.740896918548
+      ],
+      "depth_um": 3937.24770705976,
+      "cropped_spots": 961,
+      "crop_area_mm2": 6.4800747198888775,
+      "postn": [
+        0.008445693398052206,
+        0.00019797981060775544,
+        0.0012655736199720762
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226202",
+      "patient": "P16",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        4892.370229993857,
+        5442.882910666051
+      ],
+      "depth_um": 1677.257164129827,
+      "cropped_spots": 962,
+      "crop_area_mm2": 6.473643660173157,
+      "postn": [
+        0.005646802986450816,
+        0.027505378023904778,
+        0.013295460084371
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226201",
+      "patient": "P16",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        7485.232823527122,
+        4675.304389543548
+      ],
+      "depth_um": 3158.7222527194476,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.471480014750883,
+      "postn": [
+        0.012097626640974163,
+        0.019637812781571756,
+        0.0034131683713024188
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226204",
+      "patient": "P17",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        6329.626369314786,
+        6827.45956152685
+      ],
+      "depth_um": 4359.227628689025,
+      "cropped_spots": 961,
+      "crop_area_mm2": 6.481313035176574,
+      "postn": [
+        0.013693018455844391,
+        0.02065632575358909,
+        0.007950840271158353
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226203",
+      "patient": "P17",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        6233.318929311021,
+        5414.073506628008
+      ],
+      "depth_um": 5000.562071893749,
+      "cropped_spots": 964,
+      "crop_area_mm2": 6.475323923229975,
+      "postn": [
+        -0.005531274916975665,
+        0.00024369139337555162,
+        0.0024296546815440337
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226208",
+      "patient": "P19",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        5587.771991293307,
+        5061.5350476182775
+      ],
+      "depth_um": 4067.822870197942,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.931115210890067,
+      "postn": [
+        -0.004759475386328704,
+        0.008243455146479395,
+        0.0011830190896686696
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226207",
+      "patient": "P19",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        6665.88263695786,
+        8090.71303357703
+      ],
+      "depth_um": 2854.63122870114,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.931903422849986,
+      "postn": [
+        -0.003238454060666779,
+        0.00861830524454349,
+        0.001989927358296845
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226210",
+      "patient": "P20",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        4607.060997568239,
+        4263.825041129777
+      ],
+      "depth_um": 3647.530932064393,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.916057480100261,
+      "postn": [
+        0.013558260026045585,
+        0.03833376869039704,
+        0.0388967466909284
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226209",
+      "patient": "P20",
+      "lesion": "AAH",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        3755.9264277713123,
+        7258.460397340005
+      ],
+      "depth_um": 2428.544535970899,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.922058464636925,
+      "postn": [
+        -0.0007376754554042284,
+        0.004201709852280095,
+        0.0020829758447856615
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226213",
+      "patient": "P21",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        7544.309761980144,
+        8585.10302324681
+      ],
+      "depth_um": 2428.677149405727,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.932045052833375,
+      "postn": [
+        0.012898954034948784,
+        0.025451718938335977,
+        0.016977617896627294
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226211",
+      "patient": "P21",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        6345.5187962706505,
+        5377.405935493407
+      ],
+      "depth_um": 4827.202203610968,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.924947711573937,
+      "postn": [
+        0.005435896060650827,
+        0.0060246467048999785,
+        0.00312727928105935
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226212",
+      "patient": "P21",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        5358.942608816616,
+        5886.168873393902
+      ],
+      "depth_um": 4670.559954373717,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.92667554926337,
+      "postn": [
+        0.0025804309679122034,
+        0.00245134395423241,
+        0.00215690646005351
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226216",
+      "patient": "P22",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        5948.160476922685,
+        3989.23787289975
+      ],
+      "depth_um": 2489.1544337638143,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.937988038553976,
+      "postn": [
+        -0.0025515196770736492,
+        0.00760220384489043,
+        0.002169845573957481
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226214",
+      "patient": "P22",
+      "lesion": "AAH",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        5622.966145117014,
+        3668.2248481045567
+      ],
+      "depth_um": 2805.2041263679102,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.937204877817983,
+      "postn": [
+        0.009203790903714204,
+        0.01345687921588485,
+        0.0011182860722087394
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226215",
+      "patient": "P22",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        3539.432419249108,
+        3980.4207101194706
+      ],
+      "depth_um": 2775.00978056069,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.926076381922502,
+      "postn": [
+        0.007658237532196993,
+        0.019243702419148474,
+        0.015013457174124233
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226219",
+      "patient": "P23",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "center_um": [
+        4296.239547138441,
+        5082.297214643093
+      ],
+      "depth_um": 3527.458973242454,
+      "cropped_spots": 958,
+      "crop_area_mm2": 6.429543648163098,
+      "postn": [
+        0.04500895356597018,
+        0.03803640778535929,
+        0.009472612307850896
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226217",
+      "patient": "P23",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        4207.907918934875,
+        4424.903006230909
+      ],
+      "depth_um": 3652.768242914018,
+      "cropped_spots": 961,
+      "crop_area_mm2": 6.462274320968821,
+      "postn": [
+        0.02671047399352494,
+        0.030466129610454452,
+        0.0099259298434477
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226218",
+      "patient": "P23",
+      "lesion": "AIS",
+      "stage": "preinvasive",
+      "centre": "Juntendo",
+      "center_um": [
+        5143.379109538107,
+        4644.458200350868
+      ],
+      "depth_um": 4047.1179344334455,
+      "cropped_spots": 959,
+      "crop_area_mm2": 6.452033946590634,
+      "postn": [
+        0.02224002031857053,
+        0.015113737009182296,
+        0.005572037130481773
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226221",
+      "patient": "P24",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "MD Anderson",
+      "center_um": [
+        4157.750214962301,
+        4053.8410191877247
+      ],
+      "depth_um": 2784.237035753079,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.924041432665942,
+      "postn": [
+        0.012053343570132338,
+        0.032686399751642316,
+        0.012192586394094556
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226220",
+      "patient": "P24",
+      "lesion": "AAH",
+      "stage": "preinvasive",
+      "centre": "MD Anderson",
+      "center_um": [
+        6082.952667147534,
+        5627.528382905804
+      ],
+      "depth_um": 2555.0201056554224,
+      "cropped_spots": 963,
+      "crop_area_mm2": 6.923162686248808,
+      "postn": [
+        0.006874869286459542,
+        0.022302383464613076,
+        0.011939990485412692
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226223",
+      "patient": "P25",
+      "lesion": "LUAD",
+      "stage": "IAC",
+      "centre": "MD Anderson",
+      "center_um": [
+        2844.40399387481,
+        3048.0858999570564
+      ],
+      "depth_um": 2094.9843290194567,
+      "cropped_spots": 964,
+      "crop_area_mm2": 6.467652339904483,
+      "postn": [
+        0.02034663418332716,
+        0.026346389677942627,
+        0.013526766122073477
+      ],
+      "reason": null
+    },
+    {
+      "section": "GSM9226222",
+      "patient": "P25",
+      "lesion": "AAH",
+      "stage": "preinvasive",
+      "centre": "MD Anderson",
+      "center_um": [
+        6728.399870464354,
+        4445.821430535544
+      ],
+      "depth_um": 2514.393217031218,
+      "cropped_spots": 964,
+      "crop_area_mm2": 6.478346434648808,
+      "postn": [
+        0.003941009607034918,
+        0.0357760858755526,
+        0.015012647958798942
+      ],
+      "reason": null
+    }
+  ],
+  "summary": {
+    "area_model": {
+      "n": 20,
+      "area_log_ratio_range": [
+        -0.898391302608279,
+        0.8991932610325833
+      ],
+      "later_area_smaller": 8,
+      "later_area_larger": 12,
+      "intercept": 0.008938425106082244,
+      "intercept95": [
+        0.005606324891725096,
+        0.012270525320439391
+      ],
+      "slope": 0.010502481826417987,
+      "slope95": [
+        0.005227041735640104,
+        0.015777921917195868
+      ],
+      "spearman": 0.5218045112781955
+    },
+    "eligible_sections": 45,
+    "eligible_pairs": 20,
+    "excluded_patients": [],
+    "per_patient": [
+      {
+        "patient": "P1",
+        "fine": -0.014347219356675323,
+        "coarse": 0.006231421884242056,
+        "contrast": 0.020578641240917378
+      },
+      {
+        "patient": "P11",
+        "fine": 0.0027650323031512825,
+        "coarse": -0.004345820312063048,
+        "contrast": -0.007110852615214331
+      },
+      {
+        "patient": "P12",
+        "fine": 0.02028923024213186,
+        "coarse": 0.01692752209328141,
+        "contrast": -0.0033617081488504508
+      },
+      {
+        "patient": "P14",
+        "fine": 0.004946216852859481,
+        "coarse": -0.0013280318673433173,
+        "contrast": -0.006274248720202798
+      },
+      {
+        "patient": "P16",
+        "fine": -0.006450823654523347,
+        "coarse": 0.009882291713068581,
+        "contrast": 0.016333115367591928
+      },
+      {
+        "patient": "P17",
+        "fine": 0.019224293372820056,
+        "coarse": 0.00552118558961432,
+        "contrast": -0.013703107783205735
+      },
+      {
+        "patient": "P19",
+        "fine": -0.0015210213256619254,
+        "coarse": -0.0008069082686281755,
+        "contrast": 0.0007141130570337498
+      },
+      {
+        "patient": "P2",
+        "fine": -0.0063371692156737325,
+        "coarse": 0.008697798581525511,
+        "contrast": 0.015034967797199244
+      },
+      {
+        "patient": "P20",
+        "fine": 0.014295935481449813,
+        "coarse": 0.03681377084614274,
+        "contrast": 0.02251783536469293
+      },
+      {
+        "patient": "P21",
+        "fine": 0.008890790520667269,
+        "coarse": 0.014335525026070862,
+        "contrast": 0.005444734505403594
+      },
+      {
+        "patient": "P22",
+        "fine": -0.010982533895029248,
+        "coarse": -0.005896026049209005,
+        "contrast": 0.0050865078458202425
+      },
+      {
+        "patient": "P23",
+        "fine": 0.020533706409922442,
+        "coarse": 0.001723628820886159,
+        "contrast": -0.018810077589036283
+      },
+      {
+        "patient": "P24",
+        "fine": 0.005178474283672796,
+        "coarse": 0.0002525959086818637,
+        "contrast": -0.004925878374990932
+      },
+      {
+        "patient": "P25",
+        "fine": 0.016405624576292244,
+        "coarse": -0.0014858818367254646,
+        "contrast": -0.01789150641301771
+      },
+      {
+        "patient": "P3",
+        "fine": 0.0026941941708740896,
+        "coarse": 0.021635488552894797,
+        "contrast": 0.018941294382020708
+      },
+      {
+        "patient": "P4",
+        "fine": 0.009492061250303802,
+        "coarse": 0.021450179320782952,
+        "contrast": 0.01195811807047915
+      },
+      {
+        "patient": "P5",
+        "fine": 0.014395866777270352,
+        "coarse": 0.01155322156788457,
+        "contrast": -0.0028426452093857826
+      },
+      {
+        "patient": "P6",
+        "fine": -0.013668717988243317,
+        "coarse": 0.012131102169720218,
+        "contrast": 0.025799820157963536
+      },
+      {
+        "patient": "P8",
+        "fine": -0.00436269684847404,
+        "coarse": -0.00838249973064683,
+        "contrast": -0.004019802882172789
+      },
+      {
+        "patient": "P9",
+        "fine": -0.006693552398088998,
+        "coarse": -0.0025755040210558265,
+        "contrast": 0.004118048377033171
+      }
+    ],
+    "section_area_range_mm2": [
+      6.429543648163098,
+      6.988491984450221
+    ],
+    "coarse_minus_fine": 0.003379368421503941,
+    "fine": 0.0037373845779522775,
+    "coarse": 0.007116752999456219,
+    "positive": 11,
+    "whole_section_same_patients": 0.008895755414824371,
+    "bootstrap95": [
+      -0.0023533794827869554,
+      0.00919035130686351
+    ]
+  }
+}

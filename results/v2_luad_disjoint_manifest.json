@@ -1,0 +1,295 @@
+{
+  "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE307534",
+  "doi": "10.1016/j.ccell.2025.10.004",
+  "preparation": "Visium CytAssist FFPE. Every donor with MIA and IAC disjoint from the original 20.",
+  "sections": [
+    {
+      "section": "GSM9226189",
+      "patient": "P10",
+      "stage": "MIA",
+      "centre": "Juntendo",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226189/suppl/GSM9226189_P10_MIA.tar.gz",
+      "archive_bytes": 127879132,
+      "archive_sha256": "b0148470ba0bc9e5c7a6ce74bb28657bcb9fb6d75b372ed50c27485add12c380",
+      "inputs": {
+        "features.tsv.gz": {
+          "member": "P10_MIA/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 156782,
+          "sha256": "6b094f0d2d8ff4721465a49235fc0f780c561ca6419d92e87e01a81822cf7ace"
+        },
+        "barcodes.tsv.gz": {
+          "member": "P10_MIA/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 64187,
+          "sha256": "e305951b346ebe54cd6f0716d22cd322c8d9dbe02f21cdeeffb8430fab1f538f"
+        },
+        "matrix.mtx.gz": {
+          "member": "P10_MIA/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 90416874,
+          "sha256": "c680467d0a20a00ad37b377ee3cec84400629f171d803f2211584db9daca978f"
+        },
+        "scalefactors.json": {
+          "member": "P10_MIA/spatial/scalefactors_json.json",
+          "bytes": 206,
+          "sha256": "4d5bbaa48e73ad4da61208ff3a4eaddbb858c01a184a03f1f3458cf2dfb01efe"
+        },
+        "positions.csv": {
+          "member": "P10_MIA/spatial/tissue_positions.csv",
+          "bytes": 562342,
+          "sha256": "a4f13d523c6f9ca54c895857fa9cbbf87633de1a1f96d12208b44ca2131a6dbc"
+        }
+      }
+    },
+    {
+      "section": "GSM9226190",
+      "patient": "P10",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226190/suppl/GSM9226190_P10_LUAD.tar.gz",
+      "archive_bytes": 334961977,
+      "archive_sha256": "3fed506d50e9c0fbf21885ccd3c0abeef780ad7e9819f63b525a6f9d06cf337f",
+      "inputs": {
+        "features.tsv.gz": {
+          "member": "P10_LUAD/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 156782,
+          "sha256": "0d318865c6246b7409859e56edb80b221925fdd3d95dbaea47ad4fcf9048eab6"
+        },
+        "barcodes.tsv.gz": {
+          "member": "P10_LUAD/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 70477,
+          "sha256": "c31d7507fad89a2f51c9420efadab022d8579c0ce5a68e9db96ba9e4282beeac"
+        },
+        "matrix.mtx.gz": {
+          "member": "P10_LUAD/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 290267870,
+          "sha256": "2d654e49e2d88eb4e94532f6f7f04967a4614cc1a72c156b69054068af488a69"
+        },
+        "scalefactors.json": {
+          "member": "P10_LUAD/spatial/scalefactors_json.json",
+          "bytes": 205,
+          "sha256": "541ceb3b2669ebaf721bcd284db1b7028a616f10473c75fbf3639a7cf5e25fd0"
+        },
+        "positions.csv": {
+          "member": "P10_LUAD/spatial/tissue_positions.csv",
+          "bytes": 563798,
+          "sha256": "b58c4fe151c4dec22006ff6bcb131254c73aa6a69ab62370e4d9ba2309f03658"
+        }
+      }
+    },
+    {
+      "section": "GSM9226195",
+      "patient": "P13",
+      "stage": "MIA",
+      "centre": "Juntendo",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226195/suppl/GSM9226195_P13_MIA.tar.gz",
+      "archive_bytes": 202175685,
+      "archive_sha256": "5f6a92dfa4418d6ed4f9c464303c1ea58b72a1046488ec1556de776055d2aae6",
+      "inputs": {
+        "features.tsv.gz": {
+          "member": "P13_MIA/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 156782,
+          "sha256": "a44612465d4632f63930e5b41b963b7a9fa5f73659b9e99c6258cf8b3743fc28"
+        },
+        "barcodes.tsv.gz": {
+          "member": "P13_MIA/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 71813,
+          "sha256": "b15c4772aa3acff79c78640a11f923958297ea3bbb66ceffabf70b5bafbe6434"
+        },
+        "matrix.mtx.gz": {
+          "member": "P13_MIA/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 160290522,
+          "sha256": "6045025bb1973234f17f93ae1da3b81d55083d6d63dad7335556c3ca8912f236"
+        },
+        "scalefactors.json": {
+          "member": "P13_MIA/spatial/scalefactors_json.json",
+          "bytes": 205,
+          "sha256": "7a2f28951972b53eaf31ba64938435720e064b56d86c32619d8a9d0765caca70"
+        },
+        "positions.csv": {
+          "member": "P13_MIA/spatial/tissue_positions.csv",
+          "bytes": 561582,
+          "sha256": "3c2d36344589145de5cd62f62ae9ee81895a3870e2936dfb3e48e0cdd6172a9d"
+        }
+      }
+    },
+    {
+      "section": "GSM9226196",
+      "patient": "P13",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226196/suppl/GSM9226196_P13_LUAD.tar.gz",
+      "archive_bytes": 108593513,
+      "archive_sha256": "bdb68abc77504cb3c7db69a00c1618c9b42a11c25758e26939d9e4c85f043cef",
+      "inputs": {
+        "features.tsv.gz": {
+          "member": "P13_LUAD/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 156782,
+          "sha256": "590b51abea2fe16712dfeecc980516aa9739bab54bdb55a0375198d235e540d0"
+        },
+        "barcodes.tsv.gz": {
+          "member": "P13_LUAD/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 26730,
+          "sha256": "983a309ffe15b91cfe7aaec8de386e3dbf32a540fbc868937d0654ab9903d598"
+        },
+        "matrix.mtx.gz": {
+          "member": "P13_LUAD/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 72446862,
+          "sha256": "550e6c11284a10deac5440203d7580ae478841be7aa84f75c7ccdb63fd8d8bbc"
+        },
+        "scalefactors.json": {
+          "member": "P13_LUAD/spatial/scalefactors_json.json",
+          "bytes": 204,
+          "sha256": "6499436145e33552a988e97cbfcf1f311530bf356d0065038b19cb571c13ebad"
+        },
+        "positions.csv": {
+          "member": "P13_LUAD/spatial/tissue_positions.csv",
+          "bytes": 560492,
+          "sha256": "e468c8942f711c19845d8ade58470fe79d4c745ce563ed4e0d7bb2b1559557d4"
+        }
+      }
+    },
+    {
+      "section": "GSM9226199",
+      "patient": "P15",
+      "stage": "MIA",
+      "centre": "Juntendo",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226199/suppl/GSM9226199_P15_MIA.tar.gz",
+      "archive_bytes": 176575078,
+      "archive_sha256": "878e6ac4db21a7dea6b283e1f8855bd4763393439e8c13bb9f631962cd042a0c",
+      "inputs": {
+        "features.tsv.gz": {
+          "member": "P15_MIA/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 156782,
+          "sha256": "9d62afed732fbd13f2ce21fe35c586ad190109f96132d51d228432711edec650"
+        },
+        "barcodes.tsv.gz": {
+          "member": "P15_MIA/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 69512,
+          "sha256": "bfbfe8cf75f9551eab98f43224cb6bf639c2a6ad7f17eed4a16ab08eff3c95f0"
+        },
+        "matrix.mtx.gz": {
+          "member": "P15_MIA/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 136557224,
+          "sha256": "0f5c757a3dc2887632a2561e5ef9ff378bc89dd5e0ad8b37a971c75147ba2f5f"
+        },
+        "scalefactors.json": {
+          "member": "P15_MIA/spatial/scalefactors_json.json",
+          "bytes": 206,
+          "sha256": "5dc7bb26c35e73b31934e4d5e20fae63fde0f7f47baae8085072c4e5b743a8ee"
+        },
+        "positions.csv": {
+          "member": "P15_MIA/spatial/tissue_positions.csv",
+          "bytes": 562594,
+          "sha256": "2356c7c57420de7d06f4073d9e5045098398f35d67970a12170ae274bdbe014b"
+        }
+      }
+    },
+    {
+      "section": "GSM9226200",
+      "patient": "P15",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226200/suppl/GSM9226200_P15_LUAD.tar.gz",
+      "archive_bytes": 240459983,
+      "archive_sha256": "ba5ad7e0dbdc15bce6f55d7ced47f97ba6859132be6260b90a95f48791915b15",
+      "inputs": {
+        "features.tsv.gz": {
+          "member": "P15_LUAD/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 156782,
+          "sha256": "1a2803a18984567f716f8809fece47006342087da78572227daf6e21e4cd865f"
+        },
+        "barcodes.tsv.gz": {
+          "member": "P15_LUAD/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 74309,
+          "sha256": "ef12e950e1ea70b4dc1a6a6e2e7cea6ac02f8a418f861eec92596fde6b210862"
+        },
+        "matrix.mtx.gz": {
+          "member": "P15_LUAD/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 198666955,
+          "sha256": "28c9e888af7e280778356e09e13a3cf235fa5a8689e9fb7fcfb131988559b7df"
+        },
+        "scalefactors.json": {
+          "member": "P15_LUAD/spatial/scalefactors_json.json",
+          "bytes": 204,
+          "sha256": "ed271aece9e8c3c4fe174e68cfd2b9ffdde7b4ce1972f780b7897b68b2ab32bc"
+        },
+        "positions.csv": {
+          "member": "P15_LUAD/spatial/tissue_positions.csv",
+          "bytes": 565618,
+          "sha256": "38b4596a5d1961d820223279d15c76194b90c08a407213c1bb88c2a5a6f2f63c"
+        }
+      }
+    },
+    {
+      "section": "GSM9226205",
+      "patient": "P18",
+      "stage": "MIA",
+      "centre": "Juntendo",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226205/suppl/GSM9226205_P18_MIA.tar.gz",
+      "archive_bytes": 126033781,
+      "archive_sha256": "52aca4954a14492b6f59bca2997c4e40c306d9304edbf8aae93a4619292fb07b",
+      "inputs": {
+        "features.tsv.gz": {
+          "member": "P18_MIA/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 156782,
+          "sha256": "875ed60d7ded0799041091ed6e960c23d8d83909a2eb6d11851cbcc4b856d092"
+        },
+        "barcodes.tsv.gz": {
+          "member": "P18_MIA/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 68311,
+          "sha256": "272dde05cad64141cd921d85cdde42a806f170d1a22232775bd56db0652497ab"
+        },
+        "matrix.mtx.gz": {
+          "member": "P18_MIA/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 89690571,
+          "sha256": "cd97c9ecb6cd3a3e69d392702a15f8a8e6b17e4992a212685aba82d6921f5318"
+        },
+        "scalefactors.json": {
+          "member": "P18_MIA/spatial/scalefactors_json.json",
+          "bytes": 207,
+          "sha256": "ae95cfeb3a9e6d1263266fe12da0996c52f51709af3e314d49cc7d3315a056c2"
+        },
+        "positions.csv": {
+          "member": "P18_MIA/spatial/tissue_positions.csv",
+          "bytes": 563748,
+          "sha256": "5802a77a8b5da90e413dc27de524984a5c63d17028b2d65733ac12eed02b8c14"
+        }
+      }
+    },
+    {
+      "section": "GSM9226206",
+      "patient": "P18",
+      "stage": "IAC",
+      "centre": "Juntendo",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9226nnn/GSM9226206/suppl/GSM9226206_P18_LUAD.tar.gz",
+      "archive_bytes": 237678448,
+      "archive_sha256": "d70d1360f026b5c9565f1f28700a6d97e07f5551f4cc16dceb0bd0a3cd31c555",
+      "inputs": {
+        "features.tsv.gz": {
+          "member": "P18_LUAD/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 156782,
+          "sha256": "1351ee09166d2a2f37bd271d70ad52ef47b887b737a19cdf143ff117717f7ee9"
+        },
+        "barcodes.tsv.gz": {
+          "member": "P18_LUAD/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 63191,
+          "sha256": "bb3656ba67df803891a13212ebe6f405a6d5086bd88716f4189fd89fdf671c41"
+        },
+        "matrix.mtx.gz": {
+          "member": "P18_LUAD/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 196121547,
+          "sha256": "461b52f659be8144fe64dcd82aae9bae48bd989031a0020b727b1e70f2355c74"
+        },
+        "scalefactors.json": {
+          "member": "P18_LUAD/spatial/scalefactors_json.json",
+          "bytes": 204,
+          "sha256": "8e5a4a4ee71edb9ce6c6827dfacd79d57b36cb512441fd148f65658eec249893"
+        },
+        "positions.csv": {
+          "member": "P18_LUAD/spatial/tissue_positions.csv",
+          "bytes": 563818,
+          "sha256": "1d2b5b20427de0f36bd92c7cb7a3727855203e6c5951afb1e1d232d1e1ba2184"
+        }
+      }
+    }
+  ]
+}

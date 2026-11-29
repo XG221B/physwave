@@ -1,0 +1,1303 @@
+{
+  "source": "https://kero.hgc.jp/Ad-SpatialAnalysis_2024.html",
+  "doi": "10.1038/s41467-024-54671-7",
+  "preparation": "all fresh-frozen Visium sections in the study catalogue",
+  "sections": [
+    {
+      "section": "LUAD_No_1",
+      "patient": "LUAD_No_1",
+      "stage": "IAC",
+      "centre": "NCC Hospital East",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_LUAD_No_1.tar.gz",
+      "archive_bytes": 1099894646,
+      "archive_sha256": "9122a07ba5a135348d674b79121ff965d37e869a879e9881d66b34a3675ddea5",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "LUAD_No_1/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 40347040,
+          "sha256": "d20b703782c684a9cf10c4239458795ce77f5465e3c4e263c3171d41f279eac7"
+        },
+        "barcodes.tsv.gz": {
+          "member": "LUAD_No_1/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 15326,
+          "sha256": "3f777b9261c6ef108d09e84cc223c166aad57d025a9db9adede7606650b4c84a"
+        },
+        "features.tsv.gz": {
+          "member": "LUAD_No_1/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "6693781a08d397eeb6afb5c1f3f4f2e0874cfd06e6f31c44ca423c1f658e7fa7"
+        },
+        "scalefactors.json": {
+          "member": "LUAD_No_1/spatial/scalefactors_json.json",
+          "bytes": 166,
+          "sha256": "b3b3c8c7b965b6ac8c1185630202768c3b456578155fb907258293e21b33664e"
+        },
+        "positions.csv": {
+          "member": "LUAD_No_1/spatial/tissue_positions_list.csv",
+          "bytes": 190028,
+          "sha256": "bba6f1329a0570df7039b0400333af61bce88e6d5031cf59aef96b74eba319b9"
+        }
+      }
+    },
+    {
+      "section": "LUAD_No_14",
+      "patient": "LUAD_No_14",
+      "stage": "IAC",
+      "centre": "NCC Hospital East",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_LUAD_No_14.tar.gz",
+      "archive_bytes": 744427240,
+      "archive_sha256": "d1a571ec9f70d3f7164ec6b37667e4d1877efcdc960e0942679e0c2a1d94d1ee",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "LUAD_No_14/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 56653693,
+          "sha256": "9a61bf0f03ebf074e43c54c6afc073b9d2cc489da57596723695ae7e7cf7a99e"
+        },
+        "barcodes.tsv.gz": {
+          "member": "LUAD_No_14/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 26312,
+          "sha256": "fe46f69475b9f0406a63aac414f1c65c4e491b442ef58a0a22456fd62c7d8bd6"
+        },
+        "features.tsv.gz": {
+          "member": "LUAD_No_14/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "59ca562ce99b27b70f78a12e6bd67d017e73c9acfd2c77d9403319472fc0c9a7"
+        },
+        "scalefactors.json": {
+          "member": "LUAD_No_14/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "bf283933eab62bcf47e07d8aea94638f66a63845c7d2051b382cf7c1ad58671b"
+        },
+        "positions.csv": {
+          "member": "LUAD_No_14/spatial/tissue_positions_list.csv",
+          "bytes": 184766,
+          "sha256": "fc9d14ba9dabcc38576516fbdb5b7cc1a24910a8dcc865f75e2dc6cd028aa626"
+        }
+      }
+    },
+    {
+      "section": "LUAD_No_16",
+      "patient": "LUAD_No_16",
+      "stage": "IAC",
+      "centre": "NCC Hospital East",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_LUAD_No_16.tar.gz",
+      "archive_bytes": 513237533,
+      "archive_sha256": "fc08a45fdbecc52287015a8161704233a569f214fb60c083432d05d09ccb48ed",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "LUAD_No_16/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 31894006,
+          "sha256": "bc48a47287d548c36cbfa71652ab9180e1e914a714a4718936c7b7fed21edc66"
+        },
+        "barcodes.tsv.gz": {
+          "member": "LUAD_No_16/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 20840,
+          "sha256": "e93ec938e31ba1dc93631e2809b6030cad09c3ba32709647381c87b1199e053a"
+        },
+        "features.tsv.gz": {
+          "member": "LUAD_No_16/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "9b12ab0cb45335f94abf9afeaf97ddac8526d2259e410e92297ff42e42ab1720"
+        },
+        "scalefactors.json": {
+          "member": "LUAD_No_16/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "7a55b8681f59cf8066b884e861d9c65b89c0240ac484a41423fccbc953f2923c"
+        },
+        "positions.csv": {
+          "member": "LUAD_No_16/spatial/tissue_positions_list.csv",
+          "bytes": 184868,
+          "sha256": "0d2185562ba5313be0fc5dda82a6f852fb12521459904e8d9766643cc19a477a"
+        }
+      }
+    },
+    {
+      "section": "LUAD_No_17",
+      "patient": "LUAD_No_17",
+      "stage": "IAC",
+      "centre": "NCC Hospital East",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_LUAD_No_17.tar.gz",
+      "archive_bytes": 431681862,
+      "archive_sha256": "61905be46501725cf55e92c72628cd5c8b12a7bb6a5d9402d9558190e291d452",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "LUAD_No_17/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 19310222,
+          "sha256": "5c901704b87ec3ad21cd8eb4ecd6bfe6811080d226737393c821c843d7290845"
+        },
+        "barcodes.tsv.gz": {
+          "member": "LUAD_No_17/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 12645,
+          "sha256": "4c7eb0074e9c8caa45bf82c776c77f365da2da08d26679a0c7d0e7e217e7492b"
+        },
+        "features.tsv.gz": {
+          "member": "LUAD_No_17/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "fefe1601790ac9047e08d18f67101cb2a2ead5786b3d397a55d10ff3f90f5cea"
+        },
+        "scalefactors.json": {
+          "member": "LUAD_No_17/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "b3f213b2833b67f3df51caf4b3a5c15f538fa4800ad4796886d1fdfb706051b4"
+        },
+        "positions.csv": {
+          "member": "LUAD_No_17/spatial/tissue_positions_list.csv",
+          "bytes": 184894,
+          "sha256": "11de0428c6a6a2d07a783ab4deb317772b664f58caec5a778e6255f5d50fca39"
+        }
+      }
+    },
+    {
+      "section": "LUAD_No_2",
+      "patient": "LUAD_No_2",
+      "stage": "IAC",
+      "centre": "NCC Hospital East",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_LUAD_No_2.tar.gz",
+      "archive_bytes": 1124091970,
+      "archive_sha256": "80988fa582027792bfe202c021b4b438a8dce9673f08ea8e5b8085fee08a247f",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "LUAD_No_2/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 43580001,
+          "sha256": "0c20a4cc11c6d8b4a0fd991e2c8e5b5cd866c318574283e82e961bf634c1e075"
+        },
+        "barcodes.tsv.gz": {
+          "member": "LUAD_No_2/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 12911,
+          "sha256": "7c8eb340af0f8b0d9b7c0f69a52f683355f845effe7965cafade32c7fe4121ff"
+        },
+        "features.tsv.gz": {
+          "member": "LUAD_No_2/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "430d68b028b8e97661d16b55dcf70aa3282c38ebb67c6f59d1d1ec2580b9246a"
+        },
+        "scalefactors.json": {
+          "member": "LUAD_No_2/spatial/scalefactors_json.json",
+          "bytes": 166,
+          "sha256": "8c251a5443a6ff60d47212fef67dc9623e1cf9b99ec6c7daa0eb8367b746d409"
+        },
+        "positions.csv": {
+          "member": "LUAD_No_2/spatial/tissue_positions_list.csv",
+          "bytes": 189964,
+          "sha256": "783d916f2b903dd3cf80d0ba8526441d68058126dbaf60cc33e53d26ef896aad"
+        }
+      }
+    },
+    {
+      "section": "LUAD_No_3",
+      "patient": "LUAD_No_3",
+      "stage": "IAC",
+      "centre": "NCC Hospital East",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_LUAD_No_3.tar.gz",
+      "archive_bytes": 1292674075,
+      "archive_sha256": "b3d5b5d347d3c90491a5c85f594ee2ef04dac9b7141a9e87129d8c955b702085",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "LUAD_No_3/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 40321985,
+          "sha256": "63b9264c978d3215e194df8bbe81c15111192bd848ddcf5a1a1025fc09db4f59"
+        },
+        "barcodes.tsv.gz": {
+          "member": "LUAD_No_3/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 21719,
+          "sha256": "f67b8f8dbca9ab9310361f9b4a2241424b9452efcd1ec65d9409f219acc589e9"
+        },
+        "features.tsv.gz": {
+          "member": "LUAD_No_3/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "68333dc1c09f36fbf6597b8fbd3639caf9cec0fe23e545c2f6490c8e5ef8d5e9"
+        },
+        "scalefactors.json": {
+          "member": "LUAD_No_3/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "50aa6f9a7c82e89c43f251ba6fc1270a526b93263c7b21ef9cbb6203237f8721"
+        },
+        "positions.csv": {
+          "member": "LUAD_No_3/spatial/tissue_positions_list.csv",
+          "bytes": 189960,
+          "sha256": "a06671d6e06b9c1cc5f3394a981077873fca1d8c1bbb9e954a4e698159c7061c"
+        }
+      }
+    },
+    {
+      "section": "LUAD_No_4",
+      "patient": "LUAD_No_4",
+      "stage": "IAC",
+      "centre": "NCC Hospital East",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_LUAD_No_4.tar.gz",
+      "archive_bytes": 1126490940,
+      "archive_sha256": "1a49bf840ec9d405ec2e0ce9e1c0f37f38c886d10114f14849d4a579adc752e9",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "LUAD_No_4/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 34747747,
+          "sha256": "067c797d24d865f63280854fd4e83a389ce4b138812e103509ff724504d2b380"
+        },
+        "barcodes.tsv.gz": {
+          "member": "LUAD_No_4/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 22047,
+          "sha256": "f63da61e729abcd3209abc31f4749a0528105b887a3257da0037260c5ab220ad"
+        },
+        "features.tsv.gz": {
+          "member": "LUAD_No_4/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "11c3853e180b5f88b3ce1f1527c247ade253c487d5bc53644288af7e61767709"
+        },
+        "scalefactors.json": {
+          "member": "LUAD_No_4/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "78493716ca209fba5099a2a6f068fc320e632761ae33b613b442a16f64362ae1"
+        },
+        "positions.csv": {
+          "member": "LUAD_No_4/spatial/tissue_positions_list.csv",
+          "bytes": 190414,
+          "sha256": "c717f6716276481d00ac9759a48b5ad5298ec944f50970f56b532baaeb673a62"
+        }
+      }
+    },
+    {
+      "section": "LUAD_No_5",
+      "patient": "LUAD_No_5",
+      "stage": "IAC",
+      "centre": "NCC Hospital East",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_LUAD_No_5.tar.gz",
+      "archive_bytes": 635701360,
+      "archive_sha256": "0cfb71a65ac52545a0a7bdd8654d28f5ad71128d0dc5a7b2e4f7d5405a589525",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "LUAD_No_5/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 47342400,
+          "sha256": "4627e6a208774db70e2674f22d770e0a5a67279531c8127c4d2d7b7a392d795f"
+        },
+        "barcodes.tsv.gz": {
+          "member": "LUAD_No_5/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 23620,
+          "sha256": "969ff84049f545819c03663c734fda5122a9906673bdcee78d610a45a3df59c2"
+        },
+        "features.tsv.gz": {
+          "member": "LUAD_No_5/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "0541ca1391cbc43a280d24599847c8d25f16ababdd09ca36b2c1eeef2a1bb7ca"
+        },
+        "scalefactors.json": {
+          "member": "LUAD_No_5/spatial/scalefactors_json.json",
+          "bytes": 163,
+          "sha256": "16e8dd21a2624fdd4a151a41bfc78d305c3a08aaea1d863374aa279e77015535"
+        },
+        "positions.csv": {
+          "member": "LUAD_No_5/spatial/tissue_positions_list.csv",
+          "bytes": 184830,
+          "sha256": "6e3d5d866ecb797bbebed2fb29b9060ac797769b5f8a95b0a86c04362927f022"
+        }
+      }
+    },
+    {
+      "section": "TSU-19_a-1",
+      "patient": "TSU-19",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-19_a-1.tar.gz",
+      "archive_bytes": 428999168,
+      "archive_sha256": "59147ffa9979b013e49ebcd3bbcb6e01c1052d337e3c6a726b522b8f2937da3b",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-19_a-1/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 19530191,
+          "sha256": "c3dc09dbab7828e9c10b85fb5d00efa8a6fbc26601992b142f7661ad5c2a3b5c"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-19_a-1/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 13076,
+          "sha256": "4d5465837506af6b19b517ff4a925084943f3f2fb0018e65fa604d5d7e4e066f"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-19_a-1/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "0231cfffbabd46081064a7ed4819412a52cfd7fead65bf454c5d2748387c1529"
+        },
+        "scalefactors.json": {
+          "member": "TSU-19_a-1/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "333bce0caa0d878ccd618d3f74fd13dea65c3933255fb82513fc7466efa2ff42"
+        },
+        "positions.csv": {
+          "member": "TSU-19_a-1/spatial/tissue_positions_list.csv",
+          "bytes": 185022,
+          "sha256": "2e316a33e0c0ea593bab3a4f11b0da1c5031e3195fac069d865c77e2827d81b7"
+        }
+      }
+    },
+    {
+      "section": "TSU-19_a-2",
+      "patient": "TSU-19",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-19_a-2.tar.gz",
+      "archive_bytes": 407973720,
+      "archive_sha256": "a2eeee843ef5fc9cfc9f04b21c896d3e9cec288b850fc06f04303b8d7282fe52",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-19_a-2/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 16111431,
+          "sha256": "1d858535ae72639f208e241039df7af17e95e18cbc7501ecb25192fbdbb6e6c1"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-19_a-2/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 14656,
+          "sha256": "f8a9fdffcec0f187cd1d4963a80b880653fc2d7710b6fcecc70664e059d77e8e"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-19_a-2/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "fcc996f22d45a96ada5262ea7506ac94bdc2131fcc5fc6cb3d862e199897239a"
+        },
+        "scalefactors.json": {
+          "member": "TSU-19_a-2/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "96db6e015e00f43c10ff8fc2924bf06ee7021fcc03bfbdd5701ebcc150d865df"
+        },
+        "positions.csv": {
+          "member": "TSU-19_a-2/spatial/tissue_positions_list.csv",
+          "bytes": 184786,
+          "sha256": "0c576444593c166d8c35fc10da5e7b29061360aa4c23c01000bfc08b6a76fd14"
+        }
+      }
+    },
+    {
+      "section": "TSU-19_b-1",
+      "patient": "TSU-19",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-19_b-1.tar.gz",
+      "archive_bytes": 435939670,
+      "archive_sha256": "e5854ddaae35dbb1eff756f2da64b8fa511b06556c6552a874b4a7db5864a111",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-19_b-1/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 19789466,
+          "sha256": "c7e3b4a00db908cebcb19516098ea9673e87970c9321f712d7250e2ea3995d09"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-19_b-1/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 17724,
+          "sha256": "6e6a5683e52e8f113a1b31df909f0e9bf0b2857c2eb59ebc7ba025f88ba28041"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-19_b-1/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "6ed46da2ba3e651af1d386d8b094b31e6236cb875be71a6caac0041b998c246b"
+        },
+        "scalefactors.json": {
+          "member": "TSU-19_b-1/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "82773ba8f224be56992dcba9ec2b22d52ded7d6b9d4c25420c43db04eba9e6ea"
+        },
+        "positions.csv": {
+          "member": "TSU-19_b-1/spatial/tissue_positions_list.csv",
+          "bytes": 184797,
+          "sha256": "2f3774787a4b3d301da3f7119174e30cf38764e289393312656ddb7b610e1840"
+        }
+      }
+    },
+    {
+      "section": "TSU-19_b-2",
+      "patient": "TSU-19",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-19_b-2.tar.gz",
+      "archive_bytes": 501709848,
+      "archive_sha256": "1b6b1d1231e6ebb85521796fa03e2f63e4cde90950678c903a8e954e40cd532b",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-19_b-2/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 24470667,
+          "sha256": "bfb77e3dc29dc90d8a7e664f3069136a8065f3785535159adf0ca7f3ba8f885c"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-19_b-2/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 20164,
+          "sha256": "c490a30714c9fb9048f37907b773dae3107b857fdc22ebea26132245adecfeb9"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-19_b-2/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "9eab2c38dc716eac7e5defe7491734f7d76496baa2629ac5ddb071b21e1141d4"
+        },
+        "scalefactors.json": {
+          "member": "TSU-19_b-2/spatial/scalefactors_json.json",
+          "bytes": 162,
+          "sha256": "fc1187bf636b9dc1e3a6e4efa4addbce5ca3dcd9f230a0a0c4e34da57797e1ab"
+        },
+        "positions.csv": {
+          "member": "TSU-19_b-2/spatial/tissue_positions_list.csv",
+          "bytes": 185429,
+          "sha256": "2f687e40fa0268f29a0b685dac333d872f4cabb3cd066e1b0804a5b55f8808c9"
+        }
+      }
+    },
+    {
+      "section": "TSU-20_1",
+      "patient": "TSU-20",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-20_1.tar.gz",
+      "archive_bytes": 358035125,
+      "archive_sha256": "3a1bcb843ac72cf011ede92f1535fee550eaed6f4e9c06b29cdcd2ac41bf5c47",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-20_1/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 10195495,
+          "sha256": "b06e419d972de98c8e5d8bcbf6aed33d775c25ae41f3bde65a8c05347a8bc605"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-20_1/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 4457,
+          "sha256": "7888769ccc40ccf71fe9f3333cabf6e80363bef85807be99ef14b1231938bcb4"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-20_1/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "bb9dc08fa91231461fbfabb83181b3e1e4a59e759e9e4fb63fe2b0ed4d7522d6"
+        },
+        "scalefactors.json": {
+          "member": "TSU-20_1/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "40a7ab799c0820b454fdf22d4f093d399b86891a0313c5fb5c77c4d2387556ca"
+        },
+        "positions.csv": {
+          "member": "TSU-20_1/spatial/tissue_positions_list.csv",
+          "bytes": 184783,
+          "sha256": "5ed4b6754552b4813b5f42db5fc8078bdd30e0ae572b6b2d2f92c8f3189867ec"
+        }
+      }
+    },
+    {
+      "section": "TSU-20_2",
+      "patient": "TSU-20",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-20_2.tar.gz",
+      "archive_bytes": 353992852,
+      "archive_sha256": "5a4c46b35aee8146c154ccf7b448d690fad73d59b315d5bc874d3c72fc4dc1c8",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-20_2/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 11502282,
+          "sha256": "bd676e8f71f8d0c1d4f80864f578b61b4d5e361a1269af95cee8a9b3033ed70b"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-20_2/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 4655,
+          "sha256": "ddb0667c1c16303bb0e979a61e3966665d5384cee2883730fd7b026c06d761b0"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-20_2/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "bc2da05180956c33890b74890042568dcaf1e2bf79779fa0102f0fa4087b5bf4"
+        },
+        "scalefactors.json": {
+          "member": "TSU-20_2/spatial/scalefactors_json.json",
+          "bytes": 165,
+          "sha256": "a29d060aab57837226df12faf3cd09906cee21e48593aa80c8b3c944b8546e5b"
+        },
+        "positions.csv": {
+          "member": "TSU-20_2/spatial/tissue_positions_list.csv",
+          "bytes": 184885,
+          "sha256": "154bc56dc8edec24f1e1215c34ef438e6af2d252ccb0134bf2adde9179b14663"
+        }
+      }
+    },
+    {
+      "section": "TSU-21",
+      "patient": "TSU-21",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-21.tar.gz",
+      "archive_bytes": 637007945,
+      "archive_sha256": "6942c0ba19ebee1ff6a723a15b6f14732cfe00a8de6267fafec40f56b5a8c86b",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-21/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 32080934,
+          "sha256": "632e1b4aa68dcd1d96478fbe4f38ab7f45129d439487b8928c4877eef438648f"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-21/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 20764,
+          "sha256": "64258e309ab5809136089d2d8015dc558c34a6645bc09aad602c97bf5a0bbf2e"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-21/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "bbf1970c3cb739d504bd3f713121abddffe23e49e6af186dfd76e585ede73d77"
+        },
+        "scalefactors.json": {
+          "member": "TSU-21/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "ba754325277bb5ab4fd698b4c621d47e89f4be62b7c4cddd5ede9902227b1970"
+        },
+        "positions.csv": {
+          "member": "TSU-21/spatial/tissue_positions_list.csv",
+          "bytes": 184734,
+          "sha256": "380130a5da48041c6b159c1161e97900008c434e802a562adb3be20fa68d240f"
+        }
+      }
+    },
+    {
+      "section": "TSU-22",
+      "patient": "TSU-22",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-22.tar.gz",
+      "archive_bytes": 328033701,
+      "archive_sha256": "ac9c75b9eefb797ff6bd724102b7127d92267302b743c3c6a0d84d16bd34aefc",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-22/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 9286648,
+          "sha256": "eb14785ed8bce0e1c1071b76702f70603543aa6307a851819236ae16811465fe"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-22/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 4603,
+          "sha256": "e62c3f587fbb60ab055f47c5e9a6541bcc0450733ca2b17ba83a710ec06e7b0b"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-22/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "cb50ca174b3a86a8c46b2daf9364e5ecc5115fa70343c5ce6b126b638ea00b69"
+        },
+        "scalefactors.json": {
+          "member": "TSU-22/spatial/scalefactors_json.json",
+          "bytes": 163,
+          "sha256": "7b25a6d8219d3947ee7ff6ad63cd961686c303081532b2defcd34d206e43bb06"
+        },
+        "positions.csv": {
+          "member": "TSU-22/spatial/tissue_positions_list.csv",
+          "bytes": 184890,
+          "sha256": "4795c3a5f0d79cd94dc2258f4534c39eb2837267f1becef31e2a22305cd93166"
+        }
+      }
+    },
+    {
+      "section": "TSU-23",
+      "patient": "TSU-23",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-23.tar.gz",
+      "archive_bytes": 372334435,
+      "archive_sha256": "92e02fc5a610cffc4f871814a28fbe6121e62416e56581b1367b16c32de50302",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-23/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 7884245,
+          "sha256": "3f654f66e6a71c19f4eabc11498abd2b58cdf64ce35ba133eff48bec2a2089a1"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-23/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 3895,
+          "sha256": "9ec552197605f281f573fcdd1f6664833e018df4f695ea5182ea3b80b7433585"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-23/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "25c24cc5842c0fc81672ffedaf6836f892ce6b6f963f514ee81cb3e4ad8fd2a5"
+        },
+        "scalefactors.json": {
+          "member": "TSU-23/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "33d5d0d600f2fe67dd8b81829edbec01a8f10095e32d43da3880023b4e0cf083"
+        },
+        "positions.csv": {
+          "member": "TSU-23/spatial/tissue_positions_list.csv",
+          "bytes": 184981,
+          "sha256": "d47187705a94268330e091bba7a3cb0cfef5063183d7398d860283174698f5eb"
+        }
+      }
+    },
+    {
+      "section": "TSU-24",
+      "patient": "TSU-24",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-24.tar.gz",
+      "archive_bytes": 374703153,
+      "archive_sha256": "d8943d31ea8021b260c1a8e74ef7a32965c65cec17b2e14b75a5ca2271f50fd3",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-24/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 14700175,
+          "sha256": "c7c62eb073759b5760490017f6033fd0d46e02fb3def53f155a6a0efc4401ff6"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-24/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 6920,
+          "sha256": "3d8248c40335bf483c2338d7a431b0b8c89e8cf76a3c54f4f085d55f9d2dc49b"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-24/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "dad61af10c8cd0d351c89a9d0a2f0b098d64f073872f5e0fcfeeafa75279dc81"
+        },
+        "scalefactors.json": {
+          "member": "TSU-24/spatial/scalefactors_json.json",
+          "bytes": 165,
+          "sha256": "1255c9a6ad09900a2ee01dd2c810d13927035a4b8eb042c6ff5cd75c270c978a"
+        },
+        "positions.csv": {
+          "member": "TSU-24/spatial/tissue_positions_list.csv",
+          "bytes": 184766,
+          "sha256": "d76d0074e9ddae67bc48e27ec011fb9daaf02ea2763135cbee1a4c374cfd9dc1"
+        }
+      }
+    },
+    {
+      "section": "TSU-25",
+      "patient": "TSU-25",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-25.tar.gz",
+      "archive_bytes": 307177823,
+      "archive_sha256": "235f6b4b520707659243d21d09f65eadd3a43a56cfc161e24b838dcabd234d5f",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-25/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 8071998,
+          "sha256": "7d3b12af74cdf63075d9650c325af8ea9d782533145e7476939f2735e2933306"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-25/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 6402,
+          "sha256": "9b3366d5b5dd74b9aa73d13a19960c4641ccd0daa08a9393e807711aaee08a0b"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-25/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "6e9ea31d447c5b1a60ce6f97a536af6b49d6e763c6b1ce4ccd081399b9f1c35f"
+        },
+        "scalefactors.json": {
+          "member": "TSU-25/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "d195b4e107935ee64b05946a79bdbcec0cdfaae5391d78bc6f85d23381b69998"
+        },
+        "positions.csv": {
+          "member": "TSU-25/spatial/tissue_positions_list.csv",
+          "bytes": 184711,
+          "sha256": "c28a7805d001953795ed2b5fdf0decb8d1c5a023c5b9d6d04ac945738df59f38"
+        }
+      }
+    },
+    {
+      "section": "TSU-26",
+      "patient": "TSU-26",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-26.tar.gz",
+      "archive_bytes": 364488936,
+      "archive_sha256": "cfeb085cf882b2d68d34ec71921a3a0a4acc5639db10956d56a87212a7da848e",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-26/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 8513498,
+          "sha256": "45f48723351ec7f8f2159d8dd0871ce3a37988a1cd7ac1bcf744c008510ce408"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-26/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 5238,
+          "sha256": "ce07511c330f2b90e0f40ff83162c743b03bf89f7e6fd9467c65e796fa0ad7cc"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-26/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "7761676668b8421b9cfd758cb5c6881cec157b244c2c5909004151de9c46367b"
+        },
+        "scalefactors.json": {
+          "member": "TSU-26/spatial/scalefactors_json.json",
+          "bytes": 163,
+          "sha256": "728863858b8b96a702d71bcf2c341d634c5ca4fb4e9071f0d45544ddcb7ade14"
+        },
+        "positions.csv": {
+          "member": "TSU-26/spatial/tissue_positions_list.csv",
+          "bytes": 184958,
+          "sha256": "dedd2cd75ae785f25b3c31994bd01dae131b4618bcd69938791ccad9113e8c16"
+        }
+      }
+    },
+    {
+      "section": "TSU-27_1",
+      "patient": "TSU-27",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-27_1.tar.gz",
+      "archive_bytes": 519606393,
+      "archive_sha256": "65be6771a5ce8d526e3793fd343890d24e7abf1183dfbcd575be5d88b6d5f839",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-27_1/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 25976541,
+          "sha256": "1599de86befec173fb04802cb9056c73cd597f55a0567d3976bf8f4b56e57e0d"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-27_1/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 17505,
+          "sha256": "b7e0bc566e061b552422874eb995b5bc2f2e08fa7cea0e7ec9496503f1f9a03f"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-27_1/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "fa8804246e4b10d67b0e006aa34f88f2e2a4241242cdfe57840507438d327311"
+        },
+        "scalefactors.json": {
+          "member": "TSU-27_1/spatial/scalefactors_json.json",
+          "bytes": 165,
+          "sha256": "8396043172c294b6bdf8c0d01d05c2472a420730c74239e464c291b00b3dbec2"
+        },
+        "positions.csv": {
+          "member": "TSU-27_1/spatial/tissue_positions_list.csv",
+          "bytes": 184942,
+          "sha256": "b81576152ae7b2eac7e989ef65e532acbcc636ff82112f64511cf37c869c8cc7"
+        }
+      }
+    },
+    {
+      "section": "TSU-27_2",
+      "patient": "TSU-27",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-27_2.tar.gz",
+      "archive_bytes": 515876305,
+      "archive_sha256": "bc1c7f6c8031b1b921d1700a444635af35ada756979bdc56916b66277aec8540",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-27_2/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 28114844,
+          "sha256": "25413989f37f60bb90ba4bf35851378690364d02cf6781a7dc34f50fcc195800"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-27_2/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 16339,
+          "sha256": "6d30e95caba04aefcd4b4f487ad225ea9e6c8b77416334f3ed5f2bc765508b18"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-27_2/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "ac664a247020801a1b3ca77277faf70cc2c61a0016e6b7faadc240425606a597"
+        },
+        "scalefactors.json": {
+          "member": "TSU-27_2/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "c764fdf8153ef35fcc7889d63b229edb49a2cd0227f522f9eca84054da7065cb"
+        },
+        "positions.csv": {
+          "member": "TSU-27_2/spatial/tissue_positions_list.csv",
+          "bytes": 184958,
+          "sha256": "b7f0f120192e7c9ecf28e02b4a5a5bf4dcf375a706da041b1efe865151db2e12"
+        }
+      }
+    },
+    {
+      "section": "TSU-28_1",
+      "patient": "TSU-28",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-28_1.tar.gz",
+      "archive_bytes": 446141628,
+      "archive_sha256": "5ba902c86361524b6df306d1d3c97affaec2fe301d838fb4fc0ce7156be93623",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-28_1/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 23272565,
+          "sha256": "f3c0ef8e9a4814aa782f03862a21f7e5b3f2753dca3958ccba536c3831c2f23e"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-28_1/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 14127,
+          "sha256": "eff91def125b911d8d3fa284011c170dffb461e93fbca25b292c5a31886bc4c2"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-28_1/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "11b7c341ac04814f7f58219d4f8041a020754aa48ac5a80f3bafe867f8dfb951"
+        },
+        "scalefactors.json": {
+          "member": "TSU-28_1/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "ef098c75386a2758974d12c2b04507242e9f87507f4d2d084bbe1792e2adae9b"
+        },
+        "positions.csv": {
+          "member": "TSU-28_1/spatial/tissue_positions_list.csv",
+          "bytes": 184715,
+          "sha256": "fc6201bdbcb94d0683685c94a83a4c9d92adb6b4da6c245dff95cd60f3caf888"
+        }
+      }
+    },
+    {
+      "section": "TSU-28_2",
+      "patient": "TSU-28",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-28_2.tar.gz",
+      "archive_bytes": 385749125,
+      "archive_sha256": "0c945e22f6c18bed20788304ae94946f611583618f0ab32b179666266b6d8897",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-28_2/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 16519136,
+          "sha256": "72bea9b87a8f01f55d19f0da781afd47861531ea2239b0076f872a7f4b762b37"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-28_2/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 10719,
+          "sha256": "d95a8760d11956f6bce7c6f41134f8ff1f662d261469c2ff138639226126be26"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-28_2/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "78c7bf5f051a09f2d45348fe6973775aed4d3f919a42ff7a84ea21e4cde1e866"
+        },
+        "scalefactors.json": {
+          "member": "TSU-28_2/spatial/scalefactors_json.json",
+          "bytes": 165,
+          "sha256": "32d4e006e889c4abb939f8ab874d512406e73432391a7ca572981f2aa9f5a740"
+        },
+        "positions.csv": {
+          "member": "TSU-28_2/spatial/tissue_positions_list.csv",
+          "bytes": 184821,
+          "sha256": "b3f79b248ba8e8752717c45fd18752e8849b78b0d5c8c744459da7444a7a8cf1"
+        }
+      }
+    },
+    {
+      "section": "TSU-30",
+      "patient": "TSU-30",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-30.tar.gz",
+      "archive_bytes": 393526551,
+      "archive_sha256": "1b33667180fbd6943022c4d01251969ef6d1dc6d7cf6e73237732965462db575",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-30/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 15489129,
+          "sha256": "c59ff955a11bb320be7e0da8283fa652b1e8c35ca01f134a413b6a78a642bcdc"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-30/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 10862,
+          "sha256": "0d9fbdd5839e0a2105e8331dd88714e8a6e95e8bb166914801eb8837b8700621"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-30/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "1780616067cf7083418e5816738c2595f7c1b6715c9dc949dda6993e19ebc998"
+        },
+        "scalefactors.json": {
+          "member": "TSU-30/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "91ce8abdccf0e301a5b6b789cc1371f81b73f2f33d8f6f87f09d133148fd02e5"
+        },
+        "positions.csv": {
+          "member": "TSU-30/spatial/tissue_positions_list.csv",
+          "bytes": 184958,
+          "sha256": "f41d4d9908d5ea48f94e7c7227c0f6a3f0fad1481a081fddc30a0b17da888a51"
+        }
+      }
+    },
+    {
+      "section": "TSU-31",
+      "patient": "TSU-31",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-31.tar.gz",
+      "archive_bytes": 364949461,
+      "archive_sha256": "355a904927f220219fc1de9b668b2e3b87310277438f2eed927ce52229dbd81c",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-31/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 12831095,
+          "sha256": "e8d2f9cf4482faa89342a4217e45f68526532ea1302ce34a35a017d5fe3533df"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-31/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 6748,
+          "sha256": "09b5addaf063f9f48850061c5cddb0f0802d049d7f144da4b7be2486bd277af3"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-31/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "93e1419bb2367775cf1488ffd9d3c6979ed39ba38d32be7fa6f055bd7bb7534e"
+        },
+        "scalefactors.json": {
+          "member": "TSU-31/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "be7ce390cf44051a39d204f1ae7baf52dae1d7937c9c394f4a451e13f26d463f"
+        },
+        "positions.csv": {
+          "member": "TSU-31/spatial/tissue_positions_list.csv",
+          "bytes": 184812,
+          "sha256": "0d473fd888d05fb14a52a101a042ed804e01d541e7a9931d81b8175e8fb96249"
+        }
+      }
+    },
+    {
+      "section": "TSU-32",
+      "patient": "TSU-32",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-32.tar.gz",
+      "archive_bytes": 409823881,
+      "archive_sha256": "5751bb0ac75a89137262ae6949f4b72688276276506df7e85561ca5646e49a8a",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-32/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 16205858,
+          "sha256": "73a1ea13755224375981b778ce5fc93ca86e930443ee21fd4eb39fc4cf0081e3"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-32/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 13268,
+          "sha256": "3f305f26fec502de1023b8a721b8353bfb813886bb41076e7323048d3d8f7c65"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-32/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "31c3d2dc2239e0fdc551ac16e9fea4379670efe8364684f9cbfdae9710eeb2a6"
+        },
+        "scalefactors.json": {
+          "member": "TSU-32/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "bd06b91967905b1c04349563ccb711addb4ce56a893c68c9cd5fc5bfbdad5d57"
+        },
+        "positions.csv": {
+          "member": "TSU-32/spatial/tissue_positions_list.csv",
+          "bytes": 184958,
+          "sha256": "5ba639bf6bcc4935f18c1cbcd18464161843e7282987f0bc0c48000e251bc338"
+        }
+      }
+    },
+    {
+      "section": "TSU-33",
+      "patient": "TSU-33",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-33.tar.gz",
+      "archive_bytes": 385225057,
+      "archive_sha256": "bcf794bcd51659583d18508aadb7e7897e6fc687174c7c822ef3a7f6b1d319fc",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-33/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 15894928,
+          "sha256": "e50fb3387aa33d63408064e19623f760c8e0b7f43a75ab0242dc8e8a3c2a7e91"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-33/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 15023,
+          "sha256": "46d388245a0efd497d609f469f28f22b8cb5712a0b34ff6c1e0c1dd29149f48e"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-33/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "54ea65f1ae18f33a62f614afb227febef7505741e0629729b904b1052c8a5e22"
+        },
+        "scalefactors.json": {
+          "member": "TSU-33/spatial/scalefactors_json.json",
+          "bytes": 163,
+          "sha256": "f4a9db639803d5b6abf2a0701517bb42de256547ef21c2978349a4bb16e45ab8"
+        },
+        "positions.csv": {
+          "member": "TSU-33/spatial/tissue_positions_list.csv",
+          "bytes": 184914,
+          "sha256": "fe7125ad808c5bcc46dba095582d8202baa7d0374460eb9d91a45a1f4dad43d3"
+        }
+      }
+    },
+    {
+      "section": "TSU-34",
+      "patient": "TSU-34",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-34.tar.gz",
+      "archive_bytes": 296427303,
+      "archive_sha256": "af0d7aaf16a4897ec31f680c1b653f496187f0c24cef4e9eb7989c87d78def13",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-34/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 7103267,
+          "sha256": "fef5d6dc9624007033475fd41ac1407c2e8163e8a7108a9586440f438f4297ce"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-34/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 8533,
+          "sha256": "0e3e9b9757337a2f15591841fa7a5ec52d5623ee98e4b0119bbc5f9837a62df3"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-34/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "60cc1eeb6cf5d431c4c543d8df44f8032cb639545b4a0158d5904f6d5cc85bb1"
+        },
+        "scalefactors.json": {
+          "member": "TSU-34/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "862eab2901562ef7adb2d098eb1271a8bb84aa5c0f399de7771b225a48c0692f"
+        },
+        "positions.csv": {
+          "member": "TSU-34/spatial/tissue_positions_list.csv",
+          "bytes": 184830,
+          "sha256": "67348b9a70b3db1a465dc28ed273af88b889bc2cb3ae5f062b92d9353437dee7"
+        }
+      }
+    },
+    {
+      "section": "TSU-35",
+      "patient": "TSU-35",
+      "stage": "AIS",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-35.tar.gz",
+      "archive_bytes": 367802201,
+      "archive_sha256": "131faff8d6d8a8433943fb9233d0aba7773dd52ecfc59cc61a456c05af9894f3",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-35/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 9948350,
+          "sha256": "fd8c00c9a7ee01c218bfa8e9f73c6401a7b46599196997a3c52b3c32621d9d95"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-35/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 6145,
+          "sha256": "18ea3af9ccbfef6f4ddc30f39c25f0ca1299247a99946ed4d54b15a66c69ea7f"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-35/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "d4ee8b6381235e533afa84c042d4985aa708b4ef1059cc2e56288b11fd5dc23b"
+        },
+        "scalefactors.json": {
+          "member": "TSU-35/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "51370b8724cb529dc0c183e41f89dd6b71a0e0f3fbee24ab0cffa9103acc59e9"
+        },
+        "positions.csv": {
+          "member": "TSU-35/spatial/tissue_positions_list.csv",
+          "bytes": 185090,
+          "sha256": "6721259e9c2626cfc778a967fa68235a965594517d822a17324d2ff735fbac69"
+        }
+      }
+    },
+    {
+      "section": "TSU-36",
+      "patient": "TSU-36",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-36.tar.gz",
+      "archive_bytes": 276457290,
+      "archive_sha256": "6b80c9750db7f039d0a811dcfee8f9cfc1a0afe983b9ab1a4a67487bb07e66f9",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-36/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 4201311,
+          "sha256": "b8531dee1b50b69471ac1731d78ad4b09f0ced52f8b6b2df97818fd7ce4e487c"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-36/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 4527,
+          "sha256": "f322818f519394ea366ee0b09eba2546f1d9b24ff6840836effd001e6b9db0ea"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-36/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "1eac9cdc135002356aa93850c66dbad62294c335cddce357e6bff5e32de3dc9a"
+        },
+        "scalefactors.json": {
+          "member": "TSU-36/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "48048497acc6ddadb895bade8404e1c2b533f4def63f3d3150bdb31cdc70463d"
+        },
+        "positions.csv": {
+          "member": "TSU-36/spatial/tissue_positions_list.csv",
+          "bytes": 184731,
+          "sha256": "9f78139eec11b45d6f458ed28e55c31f9212c64e2df1be1a5cb31c26a9116799"
+        }
+      }
+    },
+    {
+      "section": "TSU-37",
+      "patient": "TSU-37",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-37.tar.gz",
+      "archive_bytes": 286922486,
+      "archive_sha256": "a49223bf55100473cd7ab9f0ed2407926276ebaae92c79738094520a8e15b0e4",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-37/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 6058298,
+          "sha256": "c6d5efff3cc71b144d841b98ef4ddceff1d9d84856544ca130196c67229f6185"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-37/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 4897,
+          "sha256": "05470a7a642ab21a5b0e486c2d8fb9577c01f3898e995ac98ab24426da66bba5"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-37/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "34377b086bce291216c5d571938246c7788145506376224ca2d3927118fcd963"
+        },
+        "scalefactors.json": {
+          "member": "TSU-37/spatial/scalefactors_json.json",
+          "bytes": 163,
+          "sha256": "03b06baaa5892ae6cbf3676ff24db9dfc947ed2a8773e98f8fca7eb95d761c37"
+        },
+        "positions.csv": {
+          "member": "TSU-37/spatial/tissue_positions_list.csv",
+          "bytes": 184682,
+          "sha256": "25691b62d679a5bbdd2f5478153ea4c43291ffe93406222e9ea9713531d25461"
+        }
+      }
+    },
+    {
+      "section": "TSU-38",
+      "patient": "TSU-38",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-38.tar.gz",
+      "archive_bytes": 348314236,
+      "archive_sha256": "22343cc316a416e830a8313cc8c16e0339e1ecf0dc99e024f7090661d83efbac",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-38/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 9782446,
+          "sha256": "6f62dc5c601c0a8f1ab52d0a0bcbdcf8b61ee2e60778d18a4c1ee12ecfbcedc0"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-38/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 6533,
+          "sha256": "5edd479f7647a903d0d7f26887656670f7d03a5daf1b8379efa512cddc203b20"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-38/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "8ab7b31122b81e9a82898c0e205d092e118fea02e38f7e8608e6ca0b912be4ac"
+        },
+        "scalefactors.json": {
+          "member": "TSU-38/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "709720082aeb3e5def91d636e98530f840d8a98308a82caf53e99416ba729256"
+        },
+        "positions.csv": {
+          "member": "TSU-38/spatial/tissue_positions_list.csv",
+          "bytes": 184798,
+          "sha256": "113d5f6412296d3cce37edd25ea694edc9c01bc8d92ae51eede6c36d454bed6e"
+        }
+      }
+    },
+    {
+      "section": "TSU-39",
+      "patient": "TSU-39",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-39.tar.gz",
+      "archive_bytes": 465880337,
+      "archive_sha256": "353aed0a2ece8ca4564cced9973ede5e829f6a288f9115ac145211ffc6dde76b",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-39/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 13309545,
+          "sha256": "fcb6f8cb6f342b268365ca151f685a3ea37b34d79d83b94eac344640e1a51582"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-39/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 9777,
+          "sha256": "6340bc418cf3a8d68178ad3ca1ecd1258ec8ad4c3651e412986b95a92a5180f5"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-39/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "14aa754546f9caa759008104248562c7eb47f60c849749a258876c2ea663f3e4"
+        },
+        "scalefactors.json": {
+          "member": "TSU-39/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "0de9ce2c0e679bd36832c60660147d6ea3e9c7949dbc149cd54b701d0d4f310a"
+        },
+        "positions.csv": {
+          "member": "TSU-39/spatial/tissue_positions_list.csv",
+          "bytes": 186370,
+          "sha256": "3d33b858b8dc94818cc40c9257920c5d35f1df019c30caeb39d3d3898c1000fd"
+        }
+      }
+    },
+    {
+      "section": "TSU-40",
+      "patient": "TSU-40",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-40.tar.gz",
+      "archive_bytes": 510042365,
+      "archive_sha256": "b7d18fe7721a7539da81ceabc681ce416c621a5a7335041064a927f857015c5f",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-40/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 27214307,
+          "sha256": "bcd2bf3f3fddfc814962aca4509d44d6839d3a872d789e3b3e81c36ea57509fd"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-40/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 15091,
+          "sha256": "03c234523bdaab9714df4a02f020dd4463ee9e416e234a4595ade21c383da0b1"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-40/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "d1995b03a78cad491ec696cbb925faaafe1b5a407f44fbcef504adbf64153ed6"
+        },
+        "scalefactors.json": {
+          "member": "TSU-40/spatial/scalefactors_json.json",
+          "bytes": 164,
+          "sha256": "ca63d8a9a54e0449372a8680acb6e76c18c5f953f2624172a3260a5a4c903bcb"
+        },
+        "positions.csv": {
+          "member": "TSU-40/spatial/tissue_positions_list.csv",
+          "bytes": 184830,
+          "sha256": "03fc6dda2cac3864c97b7e9ad387986466f4e7a87caa1baabc3ada3f983cca89"
+        }
+      }
+    },
+    {
+      "section": "TSU-41",
+      "patient": "TSU-41",
+      "stage": "MIA",
+      "centre": "Tsukuba",
+      "url": "https://kero.hgc.jp/cgi-bin/download/Ad-SpatialAnalysis_2024/Visium/Visium_FF_TSU-41.tar.gz",
+      "archive_bytes": 399663555,
+      "archive_sha256": "d94fdb829464aa77dbcb3fbe3b6cdf2cb067ee4d6f1db3daf45e3b324f10c153",
+      "inputs": {
+        "matrix.mtx.gz": {
+          "member": "TSU-41/filtered_feature_bc_matrix/matrix.mtx.gz",
+          "bytes": 13645682,
+          "sha256": "5eaccdc9adca7c863c623f3cc2c0cc682bd8c78ad7da6a7cf695f4ea1b797477"
+        },
+        "barcodes.tsv.gz": {
+          "member": "TSU-41/filtered_feature_bc_matrix/barcodes.tsv.gz",
+          "bytes": 8591,
+          "sha256": "84ce2c0ecd0df75fff1ea779c68d7d243b661d779606ba20f4d565a12840224b"
+        },
+        "features.tsv.gz": {
+          "member": "TSU-41/filtered_feature_bc_matrix/features.tsv.gz",
+          "bytes": 333437,
+          "sha256": "85f48cc91417b2ea537c00916005a7bd6129ba6647f364317c757205e13ff2ea"
+        },
+        "scalefactors.json": {
+          "member": "TSU-41/spatial/scalefactors_json.json",
+          "bytes": 163,
+          "sha256": "e7609bc8b989041ac0141bc646784b160a01c3ed02aa848bdea072265e3270ec"
+        },
+        "positions.csv": {
+          "member": "TSU-41/spatial/tissue_positions_list.csv",
+          "bytes": 184925,
+          "sha256": "dd1e7a916502eeb37437c8bac59380a240d4017ea3e38c0bad105950f24bb577"
+        }
+      }
+    }
+  ]
+}

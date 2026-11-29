@@ -80,13 +80,14 @@ def read_10x_mtx(sdir: Path) -> tuple[sparse.csr_matrix, np.ndarray, np.ndarray]
     return mat, barcodes, names[uniq_idx]
 
 
-def load_section_raw(sec: dict) -> dict:
-    sdir = PROC_DIR / sec["gsm"]
+def load_section_raw(sec: dict, *, directory=None, positions_name=None,
+                     scalefactors_name="scalefactors_json.json") -> dict:
+    sdir = PROC_DIR / sec["gsm"] if directory is None else Path(directory)
     mat, barcodes, genes = read_10x_mtx(sdir)
-    sf = json.loads((sdir / "scalefactors_json.json").read_text(encoding="utf-8"))
+    sf = json.loads((sdir / scalefactors_name).read_text(encoding="utf-8"))
     um_per_px = 55.0 / float(sf["spot_diameter_fullres"])
 
-    pos_file = sdir / "tissue_positions.csv"
+    pos_file = sdir / (positions_name or "tissue_positions.csv")
     if not pos_file.exists():
         pos_file = sdir / "tissue_positions_list.csv"
     first_line = pos_file.read_text(encoding="utf-8", errors="ignore").splitlines()[0]
