@@ -52,6 +52,7 @@ def test_matched_bh_includes_a_discrete_p_exactly_on_the_rank_cutoff():
 
 
 def test_timing_export_uses_library_totals_from_before_gene_selection(tmp_path, monkeypatch):
+    from inspect import signature
     import anndata as ad
     import pandas as pd
     from scipy import io, sparse
@@ -78,5 +79,6 @@ def test_timing_export_uses_library_totals_from_before_gene_selection(tmp_path, 
     benchmark.export_ad_visium(tmp_path)
     directory = tmp_path / "ad_nnsvg_sec"
     order = [genes.index(g) for g in (directory/"genes.tsv").read_text().splitlines()]
-    exported = io.mmread(directory/"counts.mtx").toarray().T
+    read_options = {"spmatrix": False} if "spmatrix" in signature(io.mmread).parameters else {}
+    exported = io.mmread(directory/"counts.mtx", **read_options).toarray().T
     np.testing.assert_allclose(exported, np.log1p(counts * 1e4/full_library[:,None])[:,order])

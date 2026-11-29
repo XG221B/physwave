@@ -114,8 +114,10 @@ def main() -> None:
     vmin, vmax = float(np.percentile(all_vals, 5)), float(np.percentile(all_vals, 98))
 
     reps_ordered = sorted(reps, key=lambda r: 0 if r["condition"] == "RD" else 1)
+    map_axes = []
     for sub_i, rep in enumerate(reps_ordered):
         ax_s = fig.add_subplot(gs_d[sub_i, 0])
+        map_axes.append(ax_s)
         xy = np.asarray(rep["xy_um"], dtype=float) / 1000.0
         vals = np.log1p(np.asarray(rep["gene_cp10k"][plot_gene], dtype=float))
         collar = np.asarray(rep["collar"], dtype=bool)
@@ -132,10 +134,10 @@ def main() -> None:
             sp.set_linewidth(0.6)
         ax_s.set_ylabel(f"{rep['condition']}\n({rep['patient_id']})", fontsize=6.6, fontweight="bold")
         if sub_i == 0:
-            ax_s.set_title(f"d   Representative biopsies ({plot_gene}) & collar", loc="left", fontsize=8.3, pad=6)
-        cbar = fig.colorbar(sc, ax=ax_s, fraction=0.032, pad=0.03, shrink=0.9)
-        cbar.set_label("log1p(CP10K)", fontsize=5.4)
-        cbar.ax.tick_params(labelsize=5.0)
+            ax_s.set_title(f"d   {plot_gene} in two biopsies", loc="left", fontsize=8.3, pad=6)
+    cbar = fig.colorbar(sc, ax=map_axes, fraction=0.032, pad=0.04, shrink=0.60)
+    cbar.set_label("log1p(CP10K)", fontsize=5.4)
+    cbar.ax.tick_params(labelsize=5.0)
 
     save_figure(fig, str(OUT_DIR / "fig4_xenium_tnbc"))
     plt.close(fig)

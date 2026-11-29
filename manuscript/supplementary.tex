@@ -7,6 +7,7 @@
 
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
+\AddToHook{env/table/begin}{\setlength{\belowcaptionskip}{6pt}}
 
 \title{\textbf{Supplementary Information}\\[6pt]
 \large Alignment-free multi-scale inference of differential spatial remodeling in tissue cohorts}
@@ -216,7 +217,7 @@ Series and stages & Patients & Fine & Coarse & Coarse $-$ fine & 95\% interval &
 \end{tabular*}
 \par\medskip
 \begin{minipage}{0.97\textwidth}\small
-The first two rows use the same discovery patients. The first exact $p$ is unadjusted for gene selection. The recalibrated BH $q$ across 2,021 genes was $\PWpostnQ$. The disk check followed the observation of an association with sampled area. The mean paired change from whole section to disk was $\PWdiskChangeMilli$ (95\% interval $\PWdiskChangeMilliCI$). Excluding the 13 targets from whole-section NMF fitting gave $\PWoffTargetsMilli$ for the whole-section coarse-minus-fine contrast. Intervals use 10,000 patient bootstrap resamples, retaining pairs or resampling separately by group. Peng's four additional pairs compare a later starting stage. Their percentile interval is imprecise and the smallest attainable two-sided exact $p$ is $2/16=0.125$. Takano's IAC/AIS interval combines differences in stage and hospital. Zhu's four patients provide six label assignments. A dash indicates an unestimated quantity.
+The first two rows use the same discovery patients. The first exact $p$ is unadjusted for gene selection. The recalibrated BH $q$ across 2,021 genes was $\PWpostnQ$. The disk check followed the observation of an association with sampled area. The disk centre and radius were applied in registered image coordinates, so local registration distortion can change which sites enter the disk. The mean paired change from whole section to disk was $\PWdiskChangeMilli$ (95\% interval $\PWdiskChangeMilliCI$). Excluding the 13 targets from whole-section NMF fitting gave $\PWoffTargetsMilli$ for the whole-section coarse-minus-fine contrast. Intervals use 10,000 patient bootstrap resamples, retaining pairs or resampling separately by group. Peng's four additional pairs compare a later starting stage. Their percentile interval is imprecise and the smallest attainable two-sided exact $p$ is $2/16=0.125$. Takano's IAC/AIS interval combines differences in stage and hospital. Zhu's four patients provide six label assignments. A dash indicates an unestimated quantity.
 
 AAH, atypical adenomatous hyperplasia. AIS, adenocarcinoma in situ. MIA, minimally invasive adenocarcinoma. IAC, invasive adenocarcinoma.
 \end{minipage}

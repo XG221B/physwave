@@ -138,7 +138,7 @@ def main() -> None:
     # --- Panel C: Exact Band-Space Orthogonal Projection Geometry ---
     ax_c = fig.add_subplot(gs[1, 1])
     ax_c.set_xlim(-0.1, 4.4)
-    ax_c.set_ylim(-0.35, 3.45)
+    ax_c.set_ylim(-0.35, 4.15)
     ax_c.axis("off")
     ax_c.set_title("c   Band-space decomposition", loc="left", fontsize=8.5, pad=6)
     # Composition subspace line
@@ -154,7 +154,7 @@ def main() -> None:
     )
     # Vectors v, P_m v, (I-P_m)v
     ax_c.annotate("", xy=(2.85, 2.55), xytext=(0.4, 0.45), arrowprops=dict(arrowstyle="-|>", color=PALETTE["dark"], lw=1.7))
-    ax_c.text(1.30, 1.85, r"$v = F_m y$", fontsize=7.5, fontweight="bold", color=PALETTE["dark"])
+    ax_c.text(0.57, 1.87, r"$v = F_m y$", fontsize=7.5, fontweight="bold", color=PALETTE["dark"])
     ax_c.annotate("", xy=(2.85, 0.45), xytext=(0.4, 0.45), arrowprops=dict(arrowstyle="-|>", color=PALETTE["comp"], lw=1.7))
     ax_c.text(1.62, 0.62, r"$P_m v$ ($E_m^{\mathrm{comp}}$)", ha="center", fontsize=6.8, color=PALETTE["comp"])
     ax_c.annotate("", xy=(2.85, 2.55), xytext=(2.85, 0.45), arrowprops=dict(arrowstyle="-|>", color=PALETTE["adj"], lw=1.9))
@@ -172,9 +172,10 @@ def main() -> None:
     ax_c.plot([2.65, 2.65, 2.85], [0.45, 0.65, 0.65], color=PALETTE["dark"], lw=0.85)
     ax_c.text(
         0.12,
-        3.02,
+        4.00,
         r"$E_m^{\mathrm{tot}} = E_m^{\mathrm{comp}} + E_m^{\mathrm{adj}}$" + "\n" + r"$E_m^{\mathrm{adj}}(y+C\beta) \equiv E_m^{\mathrm{adj}}(y)$",
         fontsize=6.8,
+        va="top",
         bbox=dict(boxstyle="round,pad=0.35", fc=PALETTE["light_bg"], ec=PALETTE["grid"]),
     )
 
