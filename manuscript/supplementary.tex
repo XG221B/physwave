@@ -37,6 +37,25 @@
 
 \clearpage
 
+\section*{Supplementary Figure S3}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/figs3_luad_validation.pdf}
+  \caption{\textbf{Patient-level \textit{POSTN} band energy across sampling footprints and lung cohorts.} Coarse and fine refer to 1,400 and $250\,\mu\mathrm{m}$. \textbf{a}, Each line joins the same patient's invasive-minus-pre-invasive change in coarse-minus-fine energy on whole sections and on geometry-selected 3-mm disks. \textbf{b}, Each line joins the two band changes for one of four additional patients with minimally invasive and invasive lesions. Diamonds in a and b mark patient means. \textbf{c,d}, Each point gives one patient's coarse-minus-fine energy within the indicated stage. Repeated sections were averaged first. Horizontal bars show means. The Takano invasive group came from National Cancer Center Hospital East, and both earlier-stage groups came from Tsukuba. Numerical group contrasts and sampling intervals appear in Supplementary Table~S7.}
+\end{figure}
+\clearpage
+
+\section*{Supplementary Figure S4}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/figs4_crossplatform_synthesis.pdf}
+  \caption{\textbf{Measurements across five datasets and four spatial technologies.} The datasets include 3,866,790 input cells or spots. \textbf{a}, Median composition share by wavelength. AD summarizes six pathway fields. The other curves summarize genes and the Xenium curve uses 12 patients. \textbf{b}, Percentage called at BH $q<0.05$ with spot/cell Wilcoxon or the replicate-level across-band omnibus. Gene panels differ (Supplementary Table~S3). TNBC uses 12 patients for both tests. The six CosMx blocks have expression-inferred labels and unknown donor identities. The Stereo-seq units are tissue sections. \textbf{c}, Effect rank correlations after changing the composition proxy in Xenium and LUAD or the tile pitch in CosMx. \textbf{d}, Wall time and peak worker memory for three single-cell cohorts. The full Xenium analysis includes 44 patients.}
+  \label{fig:synthesis}
+\end{figure}
+\clearpage
+
 \section*{Supplementary Tables}
 
 \begin{table}[htbp]
@@ -93,7 +112,7 @@ CosMx lung & 3 / 3 spatial blocks & 291/300 & --- & 0/1,500 (descriptive)\\
 \end{tabular}}
 \par\medskip
 \begin{minipage}{0.97\textwidth}\small
-LUAD comprised 45 sections and 503,991 positive-library spots. The paired PhysWave stage-analysis pass took \PWluWall{} s with \PWluMem{} GiB peak Python process memory (including initial selection in the memory high-water mark). Separate band-level EB analyses identified 22 unique genes in Stereo-seq (19 with BH across all 6,000 gene--band pairs). Xenium comprised 3,251,882 cells, including 3,250,599 in positive-library tiles. Figure~7d reports the single-cell cohort timings.
+LUAD comprised 45 sections and 503,991 positive-library spots. The paired PhysWave stage-analysis pass took \PWluWall{} s with \PWluMem{} GiB peak Python process memory (including initial selection in the memory high-water mark). Separate band-level EB analyses identified \PWstBandUnion{} unique genes in Stereo-seq (joint BH across all 6,000 gene--band pairs identified \PWstJointPairs{} pairs in \PWstBandJoint{} genes). Chip series and time point coincide in these six sections. Xenium comprised 3,251,882 cells, including 3,250,599 in positive-library tiles. Supplementary Fig.~S4d reports the single-cell cohort timings.
 \end{minipage}
 \end{table}
 
@@ -178,6 +197,49 @@ Hallmark & $M$ & Rank-biserial $r$ & Nominal $p$ & BH $q$\\
 \par\medskip
 \begin{minipage}{0.96\textwidth}\small
 A uses common patient signs for every gene and wavelength. Its upper-tail statistic measures the strength of stage-related changes in a set while allowing mixed directions. This self-contained null differs from testing specificity against other genes. B compares the ranks of $-\log_{10}\min_m p_{\rm EB}$ inside and outside the set with a two-sided Mann--Whitney test. This exploratory ranking does not account for intergene correlation. All tests, overlapping members and screen-specific results are available in the enrichment JSON and the versioned Hallmark GMT.
+\end{minipage}
+\end{table}
+
+\clearpage
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{\textit{POSTN} stage contrasts in lung adenocarcinoma.} Each row reports stage differences in signed spatial band energy. All effects and intervals are expressed in $10^{-3}$ energy units. Coarse minus fine subtracts the 250-$\mu$m stage difference from the 1,400-$\mu$m difference. Counts for unpaired rows give later-stage / earlier-stage patients.}
+\label{tab:lungvalidation}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Series and stages & Patients & Fine & Coarse & Coarse $-$ fine & 95\% interval & Exact $p$\\
+\midrule
+\PWfollowRows
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{minipage}{0.97\textwidth}\small
+The first two rows use the same discovery patients. The first exact $p$ is unadjusted for gene selection. The recalibrated BH $q$ across 2,021 genes was $\PWpostnQ$. The disk check followed the observation of an association with sampled area. The mean paired change from whole section to disk was $\PWdiskChangeMilli$ (95\% interval $\PWdiskChangeMilliCI$). Excluding the 13 targets from whole-section NMF fitting gave $\PWoffTargetsMilli$ for the whole-section coarse-minus-fine contrast. Intervals use 10,000 patient bootstrap resamples, retaining pairs or resampling separately by group. Peng's four additional pairs compare a later starting stage. Their percentile interval is imprecise and the smallest attainable two-sided exact $p$ is $2/16=0.125$. Takano's IAC/AIS interval combines differences in stage and hospital. Zhu's four patients provide six label assignments. A dash indicates an unestimated quantity.
+
+AAH, atypical adenomatous hyperplasia. AIS, adenocarcinoma in situ. MIA, minimally invasive adenocarcinoma. IAC, invasive adenocarcinoma.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{The 12 secondary genes fixed before external analysis in the independent Takano series.} Columns show later-stage minus earlier-stage mean spatial band energy, in $10^{-3}$ units. Only the within-Tsukuba MIA/AIS contrast has an omnibus $p$-value and a BH $q$-value.}
+\label{tab:lungfollowgenes}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{IAC $-$ AIS, across hospitals} & \multicolumn{5}{c}{MIA $-$ AIS, within Tsukuba}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-9}
+Gene & 250 & 600 & 1,400 & 250 & 600 & 1,400 & $p$ & $q$\\
+\midrule
+\PWfollowGeneRows
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{minipage}{0.97\textwidth}\small
+Wavelengths are in $\mu$m. The series contained \PWjpnPanel{} common discovery-panel genes for NMF. Each omnibus statistic maximized the absolute standardized group difference over the three bands. Its null distribution used all \PWjpnAlloc{} allocations of patient labels. The adjustment family comprises the 12 genes selected in the discovery analysis before the pitch correction. \textit{POSTN} belongs to the separate fine-versus-coarse discovery family shown in Table~S7.
 \end{minipage}
 \end{table}
 

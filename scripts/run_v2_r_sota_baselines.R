@@ -43,6 +43,10 @@ run_pseudobulk_edger_deseq2 <- function(pb_csv, meta_csv, ref_level, case_level)
   storage.mode(mat) <- "integer"
 
   meta <- fread(meta_csv)
+  if (anyDuplicated(colnames(mat)) || anyDuplicated(meta$sample_id) ||
+      !setequal(colnames(mat), meta$sample_id)) {
+    stop("Pseudobulk counts and metadata must contain the same unique sample IDs")
+  }
   meta <- meta[match(colnames(mat), meta$sample_id), ]
   meta$condition <- factor(meta$condition, levels = c(ref_level, case_level))
 

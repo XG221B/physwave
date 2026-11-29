@@ -90,13 +90,17 @@ def summarize(rows, original):
     fine = both["fine", "IAC"] - both["fine", "preinvasive"]
     coarse = both["coarse", "IAC"] - both["coarse", "preinvasive"]
     delta = (coarse - fine).to_numpy()
+    whole = full.loc[both.index, "contrast"].to_numpy()
+    crop_change = delta - whole
     out.update(coarse_minus_fine=float(delta.mean()), fine=float(fine.mean()), coarse=float(coarse.mean()),
-               positive=int((delta > 0).sum()), whole_section_same_patients=float(full.loc[both.index].contrast.mean()),
+               positive=int((delta > 0).sum()), whole_section_same_patients=float(whole.mean()),
+               disk_minus_whole=float(crop_change.mean()),
                per_patient=[dict(patient=p, fine=float(fine[p]), coarse=float(coarse[p]), contrast=float(d))
                             for p, d in zip(both.index, delta)])
     if len(both) >= 2:
         idx = np.random.default_rng(SEED).integers(len(both), size=(BOOTSTRAPS, len(both)))
         out["bootstrap95"] = np.quantile(delta[idx].mean(1), [.025, .975]).tolist()
+        out["disk_minus_whole_bootstrap95"] = np.quantile(crop_change[idx].mean(1), [.025, .975]).tolist()
     return out
 
 

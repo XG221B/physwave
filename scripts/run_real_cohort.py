@@ -16,6 +16,7 @@ from threadpoolctl import threadpool_limits
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import physwave as pw
+from _visium_geometry import visium_edges
 from physwave.schema import UNIT_FACTORS, boolean_mask, composition_matrix
 
 
@@ -29,6 +30,8 @@ def arguments(argv=None):
     parser.add_argument("--condition-col", default="condition")
     parser.add_argument("--case-label", required=True)
     parser.add_argument("--ctrl-label", required=True)
+    parser.add_argument("--paired", action="store_true",
+                        help="Compare the two conditions within the same patients, averaging repeat sections per condition")
     parser.add_argument("--patient-col", default="patient_id")
     parser.add_argument("--section-col", default="section_id")
     parser.add_argument("--composition-key", help="obsm simplex, obs labels, or obs proportion columns matching a prefix (e.g. ct_*)")
@@ -48,11 +51,14 @@ def arguments(argv=None):
     parser.add_argument("--probes", type=int, default=96)
     parser.add_argument("--block-size", type=int, default=64)
     parser.add_argument("--draws", type=int, default=1999, help="Monte Carlo patient assignments above exact limit")
-    parser.add_argument("--exact-limit", type=int, default=20000)
+    parser.add_argument("--exact-limit", type=int, help="Maximum enumerated label assignments (default 20000), "
+                        "or distinct two-sided sign patterns in paired mode (default 524288)")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out-json", required=True, type=Path)
     parser.add_argument("--explorer-json", required=True, type=Path)
     args = parser.parse_args(argv)
+    if args.exact_limit is None:
+        args.exact_limit = 2**19 if args.paired else 20000
     if args.case_label == args.ctrl_label or (args.interior_col and not args.boundary_col):
         parser.error("distinct group labels required; --interior-col requires --boundary-col")
     if args.out_json.resolve() == args.explorer_json.resolve() or any(
@@ -70,16 +76,6 @@ def arguments(argv=None):
             len(set(coarse)) != len(coarse) or (len(args.wavelengths) > 1 and max(fine) >= min(coarse))):
         parser.error("fine and coarse wavelengths must be ordered disjoint subsets of --wavelengths")
     return args
-
-
-def visium_edges(obs):
-    ij = obs[["array_row", "array_col"]].to_numpy(float)
-    if not np.isfinite(ij).all() or (ij != np.rint(ij)).any() or len(np.unique(ij, axis=0)) != len(ij):
-        raise ValueError("Visium array indices must be unique integer pairs")
-    lookup = {tuple(k): i for i, k in enumerate(ij.astype(int))}
-    pairs = [(i, lookup[k]) for (r, c), i in lookup.items()
-             for k in ((r, c+2), (r+1, c+1), (r+1, c-1)) if k in lookup]
-    return np.asarray(pairs, dtype=int).reshape(-1, 2)
 
 
 def coordinates(a, obs, ids, kind, args):
@@ -270,7 +266,7 @@ def collect(args):
     paths = sorted(args.input_dir.glob("*.h5ad"), key=lambda p: (p.stem.endswith("_cohort"), p.name))
     if not paths:
         raise ValueError(f"no .h5ad files in {args.input_dir}")
-    frames, manifest, seen, groups = [], [], set(), {}
+    frames, manifest, seen, groups = [], [], {}, {}
     for path in paths:
         # Backed AnnData can still load the entire counts layer. Read just obs
         # before opening a staging aggregate that duplicates the section files.
@@ -278,10 +274,10 @@ def collect(args):
             with h5py.File(path, "r") as handle:
                 obs = ad.io.read_elem(handle["obs"])
             matching = obs[obs[args.condition_col].astype(str).isin([args.case_label, args.ctrl_label])]
-            pairs = matching[[args.patient_col, args.section_col]].astype(str).drop_duplicates()
-            if set(map(tuple, pairs.to_numpy())) <= seen:
-                if not matching[args.patient_col].astype(str).map(groups).eq(matching[args.condition_col].astype(str)).all():
-                    raise ValueError(f"inconsistent patient condition in {path.name}")
+            triples = matching[[args.patient_col, args.section_col, args.condition_col]].astype(str).drop_duplicates()
+            if all((p, s) in seen for p, s, label in triples.itertuples(index=False, name=None)):
+                if any(seen[p, s] != label for p, s, label in triples.itertuples(index=False, name=None)):
+                    raise ValueError(f"inconsistent section condition in {path.name}")
                 continue
         a = ad.read_h5ad(path, backed="r")
         try:
@@ -298,19 +294,22 @@ def collect(args):
                 if label not in (args.case_label, args.ctrl_label):
                     continue
                 pid, sid = str(pid), str(sid)
-                if groups.setdefault(pid, label) != label:
+                groups.setdefault(pid, set()).add(label)
+                if not args.paired and len(groups[pid]) > 1:
                     raise ValueError(f"inconsistent condition for patient {pid}")
                 if (pid, sid) in seen:
+                    if seen[pid, sid] != label:
+                        raise ValueError(f"inconsistent section condition in {path.name}")
                     if path.stem.endswith("_cohort"):
                         continue
                     raise ValueError(f"duplicate section {pid}/{sid} in {path.name}")
-                seen.add((pid, sid))
+                seen[pid, sid] = label
                 table, info = prepare(a, ids, pid, sid, int(label == args.case_label), args)
                 frames.append(table)
                 manifest.append(dict(file=path.name, condition=label, **info))
         finally:
             a.file.close()
-    if set(groups.values()) != {args.case_label, args.ctrl_label}:
+    if set(seen.values()) != {args.case_label, args.ctrl_label}:
         raise ValueError("both requested condition labels must occur")
     return pd.concat(frames, ignore_index=True), manifest, groups
 
@@ -324,13 +323,36 @@ def mask_families(mask):
 
 def inference(sections, endpoint, args, patient_order, groups, genes):
     keys = ["patient_id", "section_id", "group", "gene", "wavelength", "eligible", endpoint]
-    patients = pw.aggregate_patients(sections[keys], endpoint=endpoint)
+    selected = sections.reindex(columns=keys)
+    paired = getattr(args, "paired", False)
+    patients = pd.concat([pw.aggregate_patients(frame, endpoint=endpoint)
+                          for _, frame in selected.groupby("group", observed=True)], ignore_index=True)
     waves = args.wavelengths
-    cube = np.full((len(patient_order), len(genes), len(waves)), np.nan)
-    index = [pd.Index(order).get_indexer(patients[key]) for order, key in
-             [(patient_order, "patient_id"), (genes, "gene"), (waves, "wavelength")]]
-    cube[tuple(index)] = patients[endpoint]
+    p, g, w = [pd.Index(order).get_indexer(patients[key]) for order, key in
+               [(patient_order, "patient_id"), (genes, "gene"), (waves, "wavelength")]]
+    if paired:
+        stages = np.full((len(patient_order), 2, len(genes), len(waves)), np.nan)
+        stages[p, patients.group.to_numpy(int), g, w] = patients[endpoint]
+        cube = stages[:, 1] - stages[:, 0]
+        display = stages.reshape(-1, len(genes), len(waves))
+    else:
+        cube = np.full((len(patient_order), len(genes), len(waves)), np.nan)
+        cube[p, g, w] = patients[endpoint]
+        display = cube
     randomization = dict(draws=args.draws, exact_limit=args.exact_limit, seed=args.seed)
+
+    def group_counts(mask):
+        if paired:
+            return int(mask.sum()), int(mask.sum())
+        return np.bincount(groups[mask], minlength=2)
+
+    def randomize(y, mask):
+        if paired:
+            res = pw.paired_sign_flip_test(y, max_exact_patients=min(30, args.exact_limit.bit_length()),
+                                          draws=args.draws, seed=args.seed)
+            res["assignments"] = res["patterns_evaluated"]
+            return res
+        return pw.patient_randomization(y, groups[mask], **randomization)
 
     def band_tests(values):
         result = pd.DataFrame({"gene": genes})
@@ -339,21 +361,25 @@ def inference(sections, endpoint, args, patient_order, groups, genes):
             result[name] = np.nan
         result["exact"] = False
         for mask, cols in mask_families(np.isfinite(values)):
-            labels = groups[mask]
-            nt = np.count_nonzero(labels)
-            nc = len(labels)-nt
+            nc, nt = group_counts(mask)
             result.loc[cols, ["n_case", "n_ctrl", "assignments"]] = [nt, nc, 0]
             if min(nt, nc) == 0:
                 continue
             y = values[np.ix_(mask, cols)]
-            result.loc[cols, "effect"] = y[labels == 1].mean(0)-y[labels == 0].mean(0)
+            if paired:
+                result.loc[cols, "effect"] = y.mean(0)
+                design, contrast = np.ones((len(y), 1)), [1]
+            else:
+                labels = groups[mask]
+                result.loc[cols, "effect"] = y[labels == 1].mean(0)-y[labels == 0].mean(0)
+                design, contrast = np.column_stack((np.ones(len(y)), labels)), [0, 1]
             if min(nt, nc) < 2:
                 continue
-            permutation = pw.patient_randomization(y[:, :, None], labels, **randomization)
+            permutation = randomize(y[:, :, None], mask)
             for name, data in [("t", permutation["t"].ravel()), ("p", permutation["p_band"].ravel()),
                                ("exact", permutation["exact"]), ("assignments", permutation["assignments"])]:
                 result.loc[cols, name] = data
-            eb = pw.moderated_model(y, np.column_stack((np.ones(len(y)), labels)), [0, 1])
+            eb = pw.moderated_model(y, design, contrast)
             for name, field in [("t", "t"), ("p", "p"), ("prior_df", "prior_df"),
                                 ("prior_variance", "prior_variance"), ("residual_df", "df"),
                                 ("posterior_variance", "posterior_variance")]:
@@ -372,11 +398,10 @@ def inference(sections, endpoint, args, patient_order, groups, genes):
                                 p=np.nan, statistic=np.nan))
     if active.any():
         for mask, cols in mask_families(np.isfinite(joint).all(axis=2)):
-            labels = groups[mask]
-            nc, nt = np.bincount(labels, minlength=2)
+            nc, nt = group_counts(mask)
             omnibus.loc[cols, ["n_ctrl", "n_case"]] = [nc, nt]
             if min(nc, nt) >= 2:
-                res = pw.patient_randomization(joint[mask][:, cols], labels, **randomization)
+                res = randomize(joint[mask][:, cols], mask)
                 for key, value in [("p", res["p_omnibus"]), ("statistic", res["omnibus"]),
                                    ("exact", res["exact"]), ("assignments", res["assignments"])]:
                     omnibus.loc[cols, key] = value
@@ -386,7 +411,7 @@ def inference(sections, endpoint, args, patient_order, groups, genes):
     coarse = args.coarse_wavelengths or [waves[-1]]
     contrast = band_tests(pw.scale_contrast(cube, waves, fine=fine, coarse=coarse)) if len(waves) > 1 else None
     return dict(patients=patients, bands=bands, omnibus=omnibus, omnibus_wavelengths=np.asarray(waves)[active].tolist(),
-                fine_vs_coarse=contrast), cube
+                fine_vs_coarse=contrast), display
 
 
 def explorer(sections, results, cube, genes, groups, args):
@@ -397,7 +422,8 @@ def explorer(sections, results, cube, genes, groups, args):
     fine = contrast.set_index("gene").effect if contrast is not None else {}
     boundary = results["nugget_p2"].get("boundary")
     boundary = boundary["bands"].set_index(["gene", "wavelength"]).effect if boundary else {}
-    energies = sections.groupby(["patient_id", "gene", "wavelength"], observed=True)[
+    energies = sections.reindex(columns=["patient_id", "group", "gene", "wavelength", "composition", "adjusted"])
+    energies = energies.groupby(["patient_id", "group", "gene", "wavelength"], observed=True)[
         ["composition", "adjusted"]].mean().groupby(["gene", "wavelength"]).mean()
     features = []
     for i, gene in enumerate(genes):
@@ -413,8 +439,11 @@ def explorer(sections, results, cube, genes, groups, args):
             if e.sum() > 0:
                 share = e.composition/e.sum()
             v = cube[:, i, args.wavelengths.index(peak)]
+            valid = np.isfinite(v)
+            if getattr(args, "paired", False):
+                valid = np.repeat(valid.reshape(-1, 2).all(axis=1), 2)
             for key, group in [("case", 1), ("control", 0)]:
-                strip[key] = v[(groups == group) & np.isfinite(v)].tolist()
+                strip[key] = v[(groups == group) & valid].tolist()
         features.append(dict(feature=gene, peak_wavelength_um=peak,
                              delta_e_adj=measures.at[peak, "effect"] if peak is not None else None,
                              fine_vs_coarse=fine.get(gene), comp_share=share, boundary_d=boundary.get(peak_id),
@@ -482,9 +511,13 @@ def write_json(path, payload):
 def main(argv=None):
     args = arguments(argv)
     with threadpool_limits(limits=1):
-        sections, manifest, labels = collect(args)
-        patient_order = sorted(labels)
-        groups = np.array([int(labels[p] == args.case_label) for p in patient_order])
+        measured, manifest, labels = collect(args)
+        patient_order = sorted(p for p in labels if not args.paired or len(labels[p]) == 2)
+        if args.paired and len(patient_order) < 2:
+            raise ValueError("Paired inference requires at least two patients measured in both conditions")
+        sections = measured[measured.patient_id.isin(patient_order)]
+        groups = (np.tile([0, 1], len(patient_order)) if args.paired else
+                  np.array([int(args.case_label in labels[p]) for p in patient_order]))
         genes = sorted(sections.gene.unique())
         results = {}
         for method, energy, boundary in [("nugget_p2", "debiased", "boundary_debiased"), ("raw", "adjusted", "boundary")]:
@@ -513,10 +546,19 @@ def main(argv=None):
                                      marker_free="section-local NMF of expression, a fitted nuisance proxy without cell-type labels",
                                      tile_boundary="only tiles entirely inside the collar or entirely inside the interior contribute to that contrast",
                                      nonfinite="nonfinite statistics and infinite EB prior df serialize to null"),
-                      sections=manifest, section_endpoints=sections, methods=results)
+                      sections=manifest, section_endpoints=measured, methods=results)
+        if args.paired:
+            report.update(n_paired_patients=len(patient_order), paired_patient_order=patient_order,
+                          single_condition_patients=sorted(set(labels) - set(patient_order)))
+            report["inference"].update(effect="within-patient case minus control after averaging each condition",
+                                       randomization="joint sign flips across bands under within-patient sign symmetry; "
+                                       "assignments counts distinct patterns for exact tests and draws for Monte Carlo",
+                                       support="each endpoint uses patients with both stages eligible; n_case and n_ctrl "
+                                       "each count these same patients")
+            view["n_paired_patients"] = len(patient_order)
         write_json(args.out_json, report)
         write_json(args.explorer_json, view)
-    print(f"{args.cohort_name}: {len(manifest)} sections, {len(groups)} patients, {len(genes)} measured genes")
+    print(f"{args.cohort_name}: {len(manifest)} sections, {len(patient_order)} patients in analysis, {len(genes)} measured genes")
     print(args.out_json)
     print(args.explorer_json)
 

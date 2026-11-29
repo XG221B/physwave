@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """PhysWave data router: safe, resumable, size-capped HTTP(S)/FTP downloads.
 
-Rooted at ``D:\\physwave_paper\\data`` with ``raw/`` and ``processed/``.
+Rooted at the checkout's ``data/`` directory with ``raw/`` and ``processed/``.
 
 Design guarantees
 -----------------
@@ -48,7 +48,7 @@ import requests
 # --------------------------------------------------------------------------
 # Paths / policy
 # --------------------------------------------------------------------------
-PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", r"D:\physwave_paper"))
+PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", Path(__file__).resolve().parents[1]))
 DATA_ROOT = Path(os.environ.get("PHYSWAVE_DATA_ROOT", PROJECT_ROOT / "data"))
 RAW_DIR = DATA_ROOT / "raw"
 PROCESSED_DIR = DATA_ROOT / "processed"

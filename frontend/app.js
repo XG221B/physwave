@@ -43,7 +43,8 @@ function loadPayload(payload) {
   els.kpiCohort.textContent = payload.cohort_name || "Unnamed Run";
   const nCase = payload.n_patients_case ?? "?";
   const nCtrl = payload.n_patients_ctrl ?? "?";
-  els.kpiPatients.textContent = `${nCase} vs ${nCtrl}`;
+  els.kpiPatients.textContent = payload.n_paired_patients == null
+    ? `${nCase} vs ${nCtrl}` : `${payload.n_paired_patients} paired`;
   els.kpiScales.textContent = bands.join(" / ") || "—";
 
   const features = payload.features || [];
@@ -254,8 +255,18 @@ function renderPatientStrip() {
     ctx.fillText(`${label} (n=${vals.length})`, cx - 36, H - 14);
   };
 
-  drawGroup(ctrl, W * 0.35, "#3b82f6", "Control");
-  drawGroup(cas, W * 0.72, "#f43f5e", "Case");
+  if (state.payload.n_paired_patients != null && cas.length === ctrl.length) {
+    ctx.strokeStyle = "#64748b";
+    ctrl.forEach((v, idx) => {
+      const jitter = ((idx % 5) - 2) * 8;
+      ctx.beginPath();
+      ctx.moveTo(W * 0.35 + jitter, toY(v));
+      ctx.lineTo(W * 0.72 + jitter, toY(cas[idx]));
+      ctx.stroke();
+    });
+  }
+  drawGroup(ctrl, W * 0.35, "#3b82f6", state.payload.ctrl_label || "Control");
+  drawGroup(cas, W * 0.72, "#f43f5e", state.payload.case_label || "Case");
 }
 
 els.fileInput.addEventListener("change", (ev) => {
@@ -291,7 +302,7 @@ els.loadDemoBtn.addEventListener("click", async () => {
   } catch (err) {
     alert(
       "Could not fetch ../results/sim_explorer_demo.json directly (browser file:// CORS). " +
-      "Run a local static server from D:\\physwave_paper (python -m http.server) or use 'Load Results JSON' to pick results/sim_explorer_demo.json."
+      "Run a local static server from the repository root (python -m http.server) or use 'Load Results JSON' to pick results/sim_explorer_demo.json."
     );
   }
 });

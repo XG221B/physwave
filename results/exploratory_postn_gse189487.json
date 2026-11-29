@@ -5,7 +5,6 @@
   "physical_calibration": "Classic Visium hexagonal array indices, nominal 100 um centre spacing.",
   "analysis": "Log1p CP10K from the section library. Fit rank-six NMF on the available discovery panel within each section. Use the signed debiased band energy with nugget power 2. Give each patient equal weight.",
   "test": "Exact two-sided test of the absolute difference in group means of the within-section 1400-minus-250 um contrast under all two-of-four label allocations.",
-  "discovery_panel_sha256": "f0d972ac58e549db37e848b1eb98a47de58196278b04a64e1a87a9aba249ccfb",
   "discovery_panel_genes_available_for_nmf": 2021,
   "discovery_panel_genes_missing": [],
   "patients": [
@@ -51,7 +50,6 @@
     "energy_1400": -0.001401214691063473,
     "coarse_minus_fine": 0.002296737860118479
   },
-  "discovery_paired_coarse_minus_fine": 0.0088957554148243,
   "label_allocations": 6,
   "two_sided_permutation_p": 1.0,
   "geo_file_list": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE189nnn/GSE189487/suppl/filelist.txt",
@@ -144,5 +142,6 @@
         "sha256": "2375cf2c57cb5546d87b038163cdfbcfd49cf8f5c8a4112c18ad4cee47046e7b"
       }
     }
-  }
+  },
+  "discovery_gene_list_sha256": "9bf581b50eb6e889aa52a2438c8fd0171e0c2dd2029bc0ee5652239d08dcb4ed"
 }

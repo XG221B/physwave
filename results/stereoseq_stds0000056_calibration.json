@@ -1,0 +1,92 @@
+{
+  "chip_table_url": "https://raw.githubusercontent.com/STOmics/geftools/91998d84dd7a2f311304aca7f44122512bce8eae/utils.cpp",
+  "chip_table_sha256": "e89bf649582a770c4fd3e51bfa99ba84aafd5ae3f05fc1abc55953ea3a765c13",
+  "gem_prefix_bytes": 524288,
+  "description": "Pairwise distances across 180 matched CELL identifiers per section, compared with native DNB coordinates averaged over cell-assigned molecules in the public GEM prefix.",
+  "sections": [
+    {
+      "section": "2DPI_1",
+      "chip": "SS200000147BL_D5",
+      "prefix_match": "SS2",
+      "pitch_nm": 500,
+      "gem_url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/Cell_matrix/2DPI_1_scgem.csv.gz",
+      "compressed_prefix_sha256": "f5148171a77637977802bbf3d4b3e550b7efadd19f35dfd7462595679ef2bd91",
+      "gem_rows": 64574,
+      "matched_cells": 6568,
+      "sampled_cells": 180,
+      "sampled_distances": 16110,
+      "median_registered_per_gem_distance": 0.9998998495269023,
+      "distance_pearson": 0.999990051165487
+    },
+    {
+      "section": "2DPI_2",
+      "chip": "SS200000147BL_D5",
+      "prefix_match": "SS2",
+      "pitch_nm": 500,
+      "gem_url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/Cell_matrix/2DPI_2_scgem.csv.gz",
+      "compressed_prefix_sha256": "6c04aaeba466ddc51a7d1871f847ede44126b57c50fc20d15b19d79f35b33b59",
+      "gem_rows": 61321,
+      "matched_cells": 6667,
+      "sampled_cells": 180,
+      "sampled_distances": 16110,
+      "median_registered_per_gem_distance": 0.9999450474367738,
+      "distance_pearson": 0.9999895273787425
+    },
+    {
+      "section": "2DPI_3",
+      "chip": "SS200000147BL_D4",
+      "prefix_match": "SS2",
+      "pitch_nm": 500,
+      "gem_url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/Cell_matrix/2DPI_3_scgem.csv.gz",
+      "compressed_prefix_sha256": "2cc3c142400729ec6019f2fbf1edfb726fb7e9ffed01016b808641cd507be0d3",
+      "gem_rows": 60591,
+      "matched_cells": 6983,
+      "sampled_cells": 180,
+      "sampled_distances": 16110,
+      "median_registered_per_gem_distance": 1.0001409625060798,
+      "distance_pearson": 0.9999887614587286
+    },
+    {
+      "section": "15DPI_1",
+      "chip": "FP200000266TR_E2",
+      "prefix_match": "FP2",
+      "pitch_nm": 500,
+      "gem_url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/Cell_matrix/15DPI_1_scgem.csv.gz",
+      "compressed_prefix_sha256": "a8ea5ee8b6b197767757027d04708984c274094edc4cef94607fbd6187633684",
+      "gem_rows": 66522,
+      "matched_cells": 7084,
+      "sampled_cells": 180,
+      "sampled_distances": 16110,
+      "median_registered_per_gem_distance": 1.0004515190761083,
+      "distance_pearson": 0.999991469942612
+    },
+    {
+      "section": "15DPI_2",
+      "chip": "FP200000266TR_E3",
+      "prefix_match": "FP2",
+      "pitch_nm": 500,
+      "gem_url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/Cell_matrix/15DPI_2_scgem.csv.gz",
+      "compressed_prefix_sha256": "a9f495131a5cc5c9f37ac753facbeabbc24e476b072d047e69594e81c76bc790",
+      "gem_rows": 66820,
+      "matched_cells": 7393,
+      "sampled_cells": 180,
+      "sampled_distances": 16110,
+      "median_registered_per_gem_distance": 1.0004666959382804,
+      "distance_pearson": 0.9999886152987181
+    },
+    {
+      "section": "15DPI_3",
+      "chip": "FP200000266TR_E4",
+      "prefix_match": "FP2",
+      "pitch_nm": 500,
+      "gem_url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/Cell_matrix/15DPI_3_scgem.csv.gz",
+      "compressed_prefix_sha256": "5e76fd01e172f51b91e1ca2179c7fb04ec9954009d16a2a8841d65758a45eab7",
+      "gem_rows": 64404,
+      "matched_cells": 7464,
+      "sampled_cells": 180,
+      "sampled_distances": 16110,
+      "median_registered_per_gem_distance": 1.000049428775264,
+      "distance_pearson": 0.9999898628374769
+    }
+  ]
+}

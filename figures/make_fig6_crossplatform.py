@@ -1,4 +1,4 @@
-"""Figure 7. Scale, replication units, sensitivity and computing costs by cohort."""
+"""Supplementary Figure S4. Scale, replication units, sensitivity and computing costs by cohort."""
 import json
 from pathlib import Path
 
@@ -89,7 +89,7 @@ def main():
                    xytext=(0,4), textcoords="offset points", ha="center", fontsize=7)
     d.set(ylabel="End-to-end wall time (s)", ylim=(0, max(r["wall_seconds"] for r,_ in runs)*1.28))
     d.set_title("d   Time and peak process memory", loc="left")
-    save_figure(fig, str(ROOT / "figures/fig7_crossplatform_synthesis"))
+    save_figure(fig, str(ROOT / "figures/figs4_crossplatform_synthesis"))
     plt.close(fig)
 
 

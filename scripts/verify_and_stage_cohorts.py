@@ -53,9 +53,10 @@ import scipy.sparse as sp
 
 # Local router (same directory).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _visium_geometry import calibrate_registered_positions
 import data_router as router  # noqa: E402
 
-PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", r"D:\physwave_paper"))
+PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", Path(__file__).resolve().parents[1]))
 DATA_ROOT = PROJECT_ROOT / "data"
 RAW_DIR = DATA_ROOT / "raw"
 PROCESSED_DIR = DATA_ROOT / "processed"
@@ -65,7 +66,6 @@ MANIFEST_PATH = RESULTS_DIR / "dataset_manifest.json"
 CAP_BYTES = 5 * 1024**3           # per file / per cohort hard cap
 STAGE_CAP_BYTES = 3 * 1024**3     # first-cohort auto-stage budget
 GEO_SOFT_URL = "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi"
-VISIUM_SPOT_DIAMETER_UM = 55.0    # 10x Visium 6.5 mm slide, 55 um spots
 
 # Sizes were HEAD-verified during the 2026-11-24 staging run; used only when a
 # transient 403 rate-limit prevents a fresh HEAD.  Exact bytes remain the source
@@ -534,8 +534,17 @@ def write_manifest(cohorts: list[dict], staging: Optional[dict] = None,
             "size_units": "size_bytes exact; size_mb decimal (1e6); size_mib binary (2^20)",
         },
         "cohorts": cohorts,
-        "staging": staging if staging is not None else previous.get("staging", {}),
+        "staging": {},
     }
+    additional = {r["cohort"]: r for r in previous.get("additional_staging", [])}
+    for report in (previous.get("staging"), staging):
+        if report:
+            if report["cohort"] == "GSE220442":
+                manifest["staging"] = report
+            else:
+                additional[report["cohort"]] = report
+    if additional:
+        manifest["additional_staging"] = list(additional.values())
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, path)
@@ -671,33 +680,8 @@ def read_positions(sample_dir: Path) -> tuple[pd.DataFrame, dict]:
 
 
 def positions_to_microns(df: pd.DataFrame, scalefactors: dict) -> tuple[np.ndarray, dict]:
-    """Return (n,2) [x,y] micron coordinates and a unit-conversion record."""
-    px = df[["pxl_col_in_fullres", "pxl_row_in_fullres"]].to_numpy(dtype=np.float64)
-    sf = float(scalefactors.get("spot_diameter_fullres", 0) or 0)
-    if sf > 0:
-        um_per_px = VISIUM_SPOT_DIAMETER_UM / sf
-        source = (f"spot_diameter_fullres={sf} px corresponds to "
-                  f"{VISIUM_SPOT_DIAMETER_UM} um Visium spot diameter")
-    else:
-        # Fallback: centre-to-centre spacing between adjacent array rows is 100 um.
-        sub = df.sort_values(["array_col", "array_row"])
-        d = []
-        for _, g in sub.groupby("array_col"):
-            if len(g) < 2:
-                continue
-            r = g["pxl_row_in_fullres"].to_numpy(float)
-            c = g["pxl_col_in_fullres"].to_numpy(float)
-            d.extend(np.hypot(np.diff(r), np.diff(c)).tolist())
-        med = float(np.median(d)) if d else 0.0
-        if med <= 0:
-            raise ValueError("No scalefactors and cannot estimate pixel pitch")
-        um_per_px = 100.0 / med
-        source = "estimated from adjacent spot pitch = 100 um (no scalefactors_json)"
-    coords = px * um_per_px
-    return coords, {"obsm_spatial_units": "micrometres",
-                    "microns_per_pixel": um_per_px,
-                    "conversion": source,
-                    "pixel_axes": ["pxl_col_in_fullres (x)", "pxl_row_in_fullres (y)"]}
+    """Classic Visium registered pixel positions, calibrated by array centre spacing."""
+    return calibrate_registered_positions(df, "pxl_col_in_fullres", "pxl_row_in_fullres")
 
 
 def normalize_log1p(X: sp.csr_matrix, target_sum: float = 1e4) -> sp.csr_matrix:
@@ -930,8 +914,8 @@ def stage_gse220442(*, connections: int = 4, overwrite: bool = False,
         pass
     extraction = extract_gse220442(archive, extract_dir)
 
-    geo = fetch_geo(key)
-    mapping = map_gse220442_samples(extract_dir, geo["samples"], meta_path)
+    samples = [] if meta_path.exists() else fetch_geo(key)["samples"]
+    mapping = map_gse220442_samples(extract_dir, samples, meta_path)
     print(f"[stage] mapped {len(mapping)} sections: "
           f"{[(Path(k).name, v['patient_id'], v['condition']) for k, v in mapping.items()]}")
     metadata_df = pd.read_csv(meta_path) if meta_path.exists() else None
@@ -971,6 +955,7 @@ def stage_gse220442(*, connections: int = 4, overwrite: bool = False,
         rec = verify_section(adata, out)
         rec.update({"patient_id": info["patient_id"],
                     "condition": info["condition"],
+                    "spatial_calibration": unit_record,
                     "sample_title": info["title"],
                     "source_matrix": str(source_h5.relative_to(raw_dir)),
                     "source_matrix_decompressed": str(h5.relative_to(raw_dir))})
@@ -990,7 +975,9 @@ def stage_gse220442(*, connections: int = 4, overwrite: bool = False,
                               "n_patients": 6, "n_sections": len(adatas),
                               "normalization": "log1p(CP10K) in X; raw counts in layers['counts']",
                               "source_urls": [series_tar_url, meta_url]}
-    combined.uns["spatial_units"] = adatas[0].uns["spatial_units"]
+    combined.uns["spatial_units"] = {"obsm_spatial_units": "micrometres",
+                                     "sections": {rec["section_id"]: rec["spatial_calibration"]
+                                                  for rec in section_records}}
     # Sections lacking a composition category get NaN in the outer concat;
     # an absent cell type/layer means a proportion of zero.
     for col in combined.obs.columns:
@@ -1014,7 +1001,7 @@ def stage_gse220442(*, connections: int = 4, overwrite: bool = False,
         "sections": section_records,
         "combined": combined_rec,
         "unit_note": ("obsm['spatial'] is in micrometres; x = pxl_col, y = pxl_row, "
-                      "converted via 55 um / spot_diameter_fullres (or 100 um row pitch). "
+                      "converted via 100 um / median registered hexagonal neighbour distance in pixels. "
                       "Visium pixel y increases downward; distances are unaffected."),
     }
     return staging
@@ -1024,123 +1011,10 @@ def stage_gse220442(*, connections: int = 4, overwrite: bool = False,
 # STDS0000056 staging (fallback / second real cohort)
 # --------------------------------------------------------------------------
 def stage_stds0000056(*, connections: int = 4, overwrite: bool = False) -> dict:
-    key = "STDS0000056"
-    base = "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics"
-    raw_dir = RAW_DIR / key
-    proc_dir = PROCESSED_DIR / key
-    raw_dir.mkdir(parents=True, exist_ok=True)
-    proc_dir.mkdir(parents=True, exist_ok=True)
-    samples = [("2DPI", 1), ("2DPI", 2), ("2DPI", 3),
-               ("15DPI", 1), ("15DPI", 2), ("15DPI", 3)]
-    downloads = []
-    adatas, records = [], []
-    import anndata as ad
+    from stage_additional_cohorts import stage_stds0000056 as stage_artista
 
-    for tp, rep in samples:
-        fname = f"{tp}_{rep}.h5ad"
-        url = f"{base}/{fname}"
-        dest = raw_dir / fname
-        if dest.exists() and not overwrite:
-            downloads.append({"url": url, "dest": str(dest),
-                              "bytes": dest.stat().st_size, "status": "skipped_exists"})
-        else:
-            downloads.append(router.download(
-                url, dest, max_bytes=CAP_BYTES, overwrite=overwrite,
-                connections=connections, progress=lambda d, t: None))
-        adata = ad.read_h5ad(dest)
-        adata = standardize_stereoseq(adata, patient_id=f"{tp}_rep{rep}",
-                                      section_id=f"{tp}_rep{rep}",
-                                      condition=tp,
-                                      source={"cohort": key, "platform": "Stereo-seq",
-                                              "url": url,
-                                              "sha256": downloads[-1].get("sha256")})
-        out = proc_dir / f"{key}_{tp}_rep{rep}.h5ad"
-        adata.write_h5ad(out, compression="gzip")
-        rec = verify_section(adata, out)
-        rec.update({"patient_id": f"{tp}_rep{rep}", "condition": tp})
-        records.append(rec)
-        adatas.append(adata)
-
-    combined_path = proc_dir / f"{key}_cohort.h5ad"
-    combined = ad.concat(adatas, join="outer", fill_value=0, label="section",
-                         keys=[r["section_id"] for r in records],
-                         index_unique="-", merge="same")
-    combined.uns["cohort"] = {"name": key,
-                              "platform": "Stereo-seq",
-                              "design": "2 DPI (n=3) vs 15 DPI (n=3), axolotl telencephalon regeneration",
-                              "normalization": "log1p(CP10K) in X; raw counts in layers['counts']"}
-    combined.write_h5ad(combined_path, compression="gzip")
-    return {"cohort": key, "staged_at_utc": utc_now(), "status": "STAGED",
-            "raw_dir": str(raw_dir), "processed_dir": str(proc_dir),
-            "downloads": downloads, "sections": records,
-            "combined": verify_section(combined, combined_path, combined=True)}
-
-
-def standardize_stereoseq(adata, *, patient_id: str, section_id: str,
-                          condition: str, source: dict):
-    """Standardize a Stereo-seq h5ad to the PhysWave contract (µm coordinates)."""
-    adata = adata.copy()
-    # Locate spatial coordinates.
-    coords = None
-    unit_note = ""
-    if "spatial" in adata.obsm:
-        coords = np.asarray(adata.obsm["spatial"], dtype=np.float64)
-        unit_note = "obsm['spatial'] carried by source h5ad"
-    else:
-        cols = {c.lower(): c for c in adata.obs.columns}
-        xcol = next((cols[c] for c in ("x", "xcoord", "x_coord", "col") if c in cols), None)
-        ycol = next((cols[c] for c in ("y", "ycoord", "y_coord", "row") if c in cols), None)
-        if xcol is None or ycol is None:
-            raise ValueError(f"{section_id}: no spatial coordinates in h5ad")
-        coords = adata.obs[[xcol, ycol]].to_numpy(np.float64)
-        unit_note = f"built from obs['{xcol}'], obs['{ycol}']"
-
-    # Determine micron scale.  Stereo-seq h5ad from STOmicsDB may already be in
-    # micrometres; otherwise use a documented bin resolution if available.
-    resolution = None
-    for k in ("resolution", "bin_size", "bin_size_um", "spatial_resolution"):
-        if k in adata.uns:
-            try:
-                resolution = float(adata.uns[k])
-                break
-            except Exception:
-                pass
-    if "resolution" in adata.obs:
-        try:
-            resolution = float(adata.obs["resolution"].iloc[0])
-        except Exception:
-            pass
-    if resolution and resolution < 1:  # likely bins in 0.5 um DNB units
-        um = coords * 0.5
-        conv = f"coordinates x 0.5 um (DNB pitch 500 nm); resolution={resolution}"
-    elif resolution and resolution >= 1:
-        um = coords * resolution
-        conv = f"coordinates x resolution={resolution} um"
-    else:
-        um = coords
-        conv = ("source coordinates assumed micrometres (no resolution metadata); "
-                "verify against the STOmicsDB bin definition")
-    adata.obsm["spatial"] = um
-    adata.obs["patient_id"] = pd.Categorical([patient_id] * adata.n_obs)
-    adata.obs["section_id"] = pd.Categorical([section_id] * adata.n_obs)
-    adata.obs["condition"] = pd.Categorical([condition] * adata.n_obs)
-    adata.uns["spatial_units"] = {
-        "obsm_spatial_units": "micrometres", "conversion": conv,
-        "coordinate_origin": unit_note,
-        "caution": "Stereo-seq bin coordinates are device grid positions; "
-                   "physical calibration should be documented per bin size.",
-    }
-    counts = adata.X if sp.issparse(adata.X) else sp.csr_matrix(adata.X)
-    counts = counts.tocsr()
-    if not np.allclose(counts.data, np.round(counts.data)):
-        counts = sp.csr_matrix(np.round(counts))
-    counts = counts.astype(np.int32)
-    adata.layers["counts"] = counts
-    adata.X = normalize_log1p(counts)
-    adata.uns["cohort"] = {**source, "condition": condition,
-                           "patient_id": patient_id, "section_id": section_id,
-                           "normalization": "log1p(CP10K) in X; raw counts in layers['counts']"}
-    return adata
+    report = stage_artista(connections=connections, overwrite=overwrite)
+    return {**report, "status": "STAGED" if not report["failures"] else "PARTIAL"}
 
 
 # --------------------------------------------------------------------------

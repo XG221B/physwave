@@ -1,5 +1,5 @@
 """Generate Figure 2: Simulation Calibration, Power, Deconfounding, Boundary Localization & CPU Scaling.
-Reads 100% real measured JSON outputs from D:/physwave_paper/results/.
+Reads 100% real measured JSON outputs from results/.
 """
 from __future__ import annotations
 

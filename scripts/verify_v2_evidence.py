@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 from collections import Counter, defaultdict
+from itertools import combinations
 from pathlib import Path
 import tempfile
 
@@ -133,6 +134,7 @@ def verify_simulations(audit_dir):
             np.testing.assert_allclose(p, audited[scenario][grid], rtol=1e-7, atol=1e-10)
     print("600 original count matrices and 900 official R fit records verified", flush=True)
     print("100 additional strict-null D16 fit records verified; 9 primary and 1 follow-up independent R refits reproduced", flush=True)
+    print("Default and fixed-domain DESpace2 filters returned identical target p-values in each of these 10 fits", flush=True)
 
 
 def verify_lung():
@@ -211,9 +213,47 @@ def verify_lung():
     for k,f in [("summary_sha256","v2_cohort5_gse307534_summary.json"),
                 ("paired_effects_sha256","v2_cohort5_paired_effects.npz")]:
         assert path[k] == hashlib.sha256((RESULTS/f).read_bytes()).hexdigest()
-    sets = path["paired_self_contained"]
-    np.testing.assert_allclose(false_discovery_control([r["p"] for r in sets]), [r["q"] for r in sets])
-    print("All 2,021 direct paired t omnibus, band and fine-minus-coarse results and pathway provenance verified",flush=True)
+    verify_paired_pathways(d, [r["gene"] for r in table], path)
+    print("All 2,021 direct paired t omnibus, band and fine-minus-coarse results verified", flush=True)
+
+
+def verify_paired_pathways(differences, genes, report):
+    gmt = (ROOT / "data/reference/h.all.v2024.1.Hs.symbols.gmt").read_bytes()
+    assert hashlib.sha256(gmt).hexdigest() == report["gmt_sha256"]
+    studied = set(genes)
+    covered = {}
+    for line in gmt.decode().splitlines():
+        name, _, *symbols = line.split("\t")
+        members = studied.intersection(symbols)
+        if len(members) >= 10:
+            covered[name] = members
+    rows = report["paired_self_contained"]
+    assert len(rows) == len(covered) and {r["pathway"] for r in rows} == covered.keys()
+    n = len(differences)
+    patterns = 2**(n - 1)
+    assert report["paired_patterns"] == patterns
+    grams, observed = [], []
+    for row in rows:
+        members = covered[row["pathway"]]
+        assert len(members) == row["background_overlap"]
+        expression = differences[:, np.isin(genes, list(members)), :].reshape(n, -1)
+        scale = np.sqrt((expression**2).sum(axis=0))
+        unit = expression / np.where(scale == 0, 1., scale)
+        observed.append(np.mean(unit.sum(axis=0)**2))
+        grams.append((unit @ unit.T) / unit.shape[1])
+    observed = np.asarray(observed)
+    np.testing.assert_allclose(observed, [r["statistic"] for r in rows])
+    hits = np.zeros(len(rows), dtype=int)
+    for start in range(0, patterns, 4096):
+        ids = np.arange(start, min(start+4096, patterns))
+        signs = np.column_stack((np.ones(len(ids)), 1 - 2*((ids[:, None] >> np.arange(n-1)) & 1)))
+        for i, gram in enumerate(grams):
+            scores = np.einsum("ij,ij->i", signs @ gram, signs)
+            hits[i] += np.count_nonzero(scores >= observed[i] - 1e-12)
+    probabilities = hits / patterns
+    np.testing.assert_array_equal(probabilities, [r["p"] for r in rows])
+    np.testing.assert_allclose(false_discovery_control(probabilities), [r["q"] for r in rows])
+    print(f"All {len(rows)} patient-paired Hallmark statistics, exact p-values and BH values verified", flush=True)
 
 
 def verify_timing():
@@ -232,9 +272,115 @@ def verify_timing():
     print("Identical timing section and 50 genes, median of three measured runs each; 44 TNBC donors", flush=True)
 
 
+def verify_six_section_tests(x, case, genes, bands, tables):
+    """Rebuild the four two-group tests and omnibus for a complete 3-vs-3 design."""
+    import pandas as pd
+    from scipy import optimize, special, stats
+
+    assert x.shape == (6, len(genes), 3) and case.sum() == 3 and np.isfinite(x).all()
+    x = np.concatenate((x, x[:, :, :1]-x[:, :, -1:]), axis=2)
+
+    def score(mask):
+        a, b = x[mask], x[~mask]
+        diff = a.mean(axis=0)-b.mean(axis=0)
+        var = (a.var(axis=0, ddof=1)+b.var(axis=0, ddof=1))/2
+        se = np.sqrt(var * 2/3)
+        return diff, np.divide(diff, se, out=np.zeros_like(diff), where=se>0), var
+
+    effect, signed, variance = score(case)
+    obs = np.abs(signed)
+    scores = np.stack([np.abs(score(np.isin(np.arange(6), chosen))[1])
+                       for chosen in combinations(range(6), 3)])
+    probabilities = (scores >= obs-1e-12).mean(axis=0)
+    omnibus_p = (scores[:, :, :3].max(axis=2) >= obs[:, :3].max(axis=1)-1e-12).mean(axis=0)
+    for j, wavelength in enumerate([*bands, None]):
+        table = pd.DataFrame(tables["fine_vs_coarse"] if wavelength is None else tables["bands"])
+        if wavelength is not None:
+            table = table.loc[table.wavelength == wavelength]
+        table = table.set_index("gene").loc[genes]
+        np.testing.assert_allclose(table.effect, effect[:, j], atol=1e-12)
+        np.testing.assert_allclose(table.t, signed[:, j], atol=1e-10)
+        np.testing.assert_array_equal(table.p, probabilities[:, j])
+        np.testing.assert_allclose(table.bh, false_discovery_control(probabilities[:, j]))
+
+        # Fit the variance prior from the pooled within-group variances of this endpoint.
+        residual = variance[:, j]
+        logged = np.log(np.maximum(residual, np.median(residual[residual>0])*1e-8))
+        excess = logged.var(ddof=1) - special.polygamma(1, 2)
+        location = logged.mean() + np.log(2) - special.digamma(2)
+        if excess <= 1e-12:
+            posterior = np.full_like(residual, np.exp(location))
+            total_df = 4*len(genes)
+        else:
+            half = optimize.bisect(lambda k: special.polygamma(1, k)-excess, 1e-8, max(2., 2/excess))
+            prior = np.exp(location + special.digamma(half)-np.log(half))
+            posterior = (4*residual + 2*half*prior)/(4 + 2*half)
+            total_df = min(4 + 2*half, 4*len(genes))
+        moderated = effect[:, j] / np.sqrt(posterior * 2/3)
+        eb_p = 2*stats.t.sf(np.abs(moderated), total_df)
+        np.testing.assert_allclose(table.eb_t, moderated, rtol=1e-8, atol=1e-10)
+        np.testing.assert_allclose(table.eb_p, eb_p, rtol=1e-8)
+        np.testing.assert_allclose(table.eb_bh, false_discovery_control(eb_p), rtol=1e-8)
+    omnibus = pd.DataFrame(tables["omnibus"]).set_index("gene").loc[genes]
+    np.testing.assert_array_equal(omnibus.p, omnibus_p)
+    np.testing.assert_allclose(omnibus.bh, false_discovery_control(omnibus_p))
+
+
+def verify_cortex():
+    import pandas as pd
+    report = read("ad_gse220442_physwave.json")
+    measurements = pd.DataFrame(report["section_endpoints"])
+    assert measurements.eligible.all() and len(measurements) == 6*2512*3
+    assert all(abs(s["pitch_um"] - 100) < 1. for s in report["sections"])
+    labels = measurements.groupby("patient_id").group.first().sort_index()
+    assert labels.value_counts().to_dict() == {0: 3, 1: 3}
+    genes = sorted(measurements.gene.unique())
+    bands = sorted(measurements.wavelength.unique())
+    for field, channel in (("debiased", "energy"), ("boundary_debiased", "boundary")):
+        x = measurements.pivot(index="patient_id", columns=["gene", "wavelength"], values=field)
+        x = x.loc[labels.index, pd.MultiIndex.from_product([genes, bands])].to_numpy().reshape(6, len(genes), 3)
+        verify_six_section_tests(x, labels.to_numpy()==1, genes, bands, report["methods"]["nugget_p2"][channel])
+    print("All exact and moderated tests verified for six cortex donors, 2,512 genes, energy and boundary", flush=True)
+
+
+def verify_stereoseq():
+    report = read("stereoseq_stds0000056_physwave.json")
+    summary = read("stereoseq_stds0000056_summary.json")
+    rows = report["section_endpoints"]
+    sections = sorted({r["section_id"] for r in rows})
+    bands = sorted({r["wavelength_um"] for r in rows})
+    genes = rows[0]["genes"]
+    assert len(sections) == 6 and len(rows) == 18 and len(genes) == 2000
+    assert all(r["genes"] == genes and r["eligible"] for r in rows)
+    lookup = {(r["section_id"], r["wavelength_um"]):r for r in rows}
+    case = np.array([lookup[s,bands[0]]["group"] == 1 for s in sections])
+    assert all(lookup[s,w]["group"] == group for s,group in zip(sections, case) for w in bands)
+
+    def stack(field):
+        return np.array([[lookup[s,w][field] for w in bands] for s in sections]).transpose(0,2,1)
+
+    tables = report["primary"]["energy"]
+    verify_six_section_tests(stack("debiased"), case, genes, bands, tables)
+    comp, total = stack("composition"), stack("total")
+    masks = {"all":np.ones(6, dtype=bool), "case":case, "control":~case}
+    for row in summary["scale_comp_share"]:
+        group = masks[row["group"]]
+        j = bands.index(row["wavelength_um"])
+        ratio = comp[group,:,j].mean(axis=0) / total[group,:,j].mean(axis=0)
+        np.testing.assert_allclose(np.quantile(ratio, [.1,.25,.5,.75,.9]), row["comp_share_q10_q25_median_q75_q90"])
+    band_rows = tables["bands"]
+    joint = false_discovery_control([r["eb_p"] for r in band_rows]) < .05
+    assert joint.sum() == 12 and len({r["gene"] for r,hit in zip(band_rows,joint) if hit}) == 10
+    assert [sum(r["eb_bh"]<.05 for r in band_rows if r["wavelength"]==w) for w in bands] == [2,6,4]
+    assert len({r["gene"] for r in band_rows if r["eb_bh"]<.05}) == summary["energy"]["eb_any_band_bh05"] == 10
+    print("Six axolotl sections: 20 assignments, moderated tests, 2,000 genes, joint BH and composition shares verified", flush=True)
+
+
 if __name__ == "__main__":
     with threadpool_limits(limits=1):
         with tempfile.TemporaryDirectory(prefix="physwave-audit-") as temp:
             verify_simulations(Path(temp))
         verify_lung()
+        verify_cortex()
+        verify_stereoseq()
         verify_timing()

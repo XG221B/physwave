@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import json
+from html import unescape
 import re
 import time
 from pathlib import Path
 from typing import Any
 import requests
 
-OUT_DIR = Path(r"D:\physwave_paper\manuscript")
+OUT_DIR = Path(__file__).resolve().parent
 
 # Known DOIs for core spatial transcriptomics, spectral graph wavelet, and statistics references
 CANDIDATE_REFS: list[dict[str, str]] = [
@@ -33,6 +34,9 @@ CANDIDATE_REFS: list[dict[str, str]] = [
     {"key": "wei2022artista", "doi": "10.1126/science.abp9444"},
     {"key": "bilous2026xenium", "doi": "10.1038/s41592-026-03089-8"},
     {"key": "yan2026tnbc", "doi": "10.1038/s41586-026-10469-9"},
+    {"key": "peng2026luad", "doi": "10.1016/j.ccell.2025.10.004"},
+    {"key": "zhu2022luad", "doi": "10.1038/s12276-022-00896-9"},
+    {"key": "takano2024luad", "doi": "10.1038/s41467-024-54671-7"},
 ]
 
 # Verified classic non-DOI reference (Scandinavian Journal of Statistics, JSTOR 4615733)
@@ -51,7 +55,7 @@ MANUAL_VERIFIED_BIB = [
 
 
 def _escape_bib(text: str) -> str:
-    text = re.sub(r"<[^>]+>", "", text)
+    text = unescape(re.sub(r"<[^>]+>", "", text))
     text = re.sub(r"\s+", " ", text)
     return text.replace("&", r"\&").replace("_", r"\_").replace("%", r"\%").strip()
 
@@ -121,7 +125,8 @@ def main() -> None:
             title = (msg.get("title") or [""])[0]
             journal = (msg.get("container-title") or [""])[0] if isinstance(msg.get("container-title"), list) else ""
             year = (msg.get("issued", {}).get("date-parts", [[None]])[0] or [None])[0]
-            audit.append({"key": key, "doi": doi, "status": "VERIFIED", "year": year, "journal": journal, "title": title})
+            audit.append({"key": key, "doi": doi, "status": "VERIFIED", "year": year,
+                          "journal": unescape(journal), "title": unescape(title)})
             bib_blocks.append(msg_to_bibtex(key, msg))
         else:
             audit.append({"key": key, "doi": doi, "status": "FAILED", "error": (msg or {}).get("_error", "HTTP non-200")})
@@ -129,11 +134,13 @@ def main() -> None:
 
     bib_blocks.extend(MANUAL_VERIFIED_BIB)
     audit.append({"key": "holm1979", "doi": "JSTOR:4615733", "status": "VERIFIED", "year": 1979, "journal": "Scandinavian Journal of Statistics", "title": "A Simple Sequentially Rejective Multiple Test Procedure"})
-    (OUT_DIR / "references.bib").write_text("\n\n".join(bib_blocks) + "\n", encoding="utf-8")
-    (OUT_DIR / "citation_audit.json").write_text(json.dumps(audit, indent=2, ensure_ascii=False), encoding="utf-8")
     verified = sum(1 for a in audit if a["status"] == "VERIFIED")
     failed = [a["key"] for a in audit if a["status"] != "VERIFIED"]
     print(f"CITATION_AUDIT: {verified}/{len(audit)} verified. Failed: {failed}")
+    if failed:
+        raise SystemExit("Incomplete lookup. Retry to regenerate the bibliography.")
+    (OUT_DIR / "references.bib").write_text("\n\n".join(bib_blocks) + "\n", encoding="utf-8")
+    (OUT_DIR / "citation_audit.json").write_text(json.dumps(audit, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":

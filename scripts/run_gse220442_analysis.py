@@ -1,48 +1,25 @@
 """Prepare GM/WM biological boundary collar + run PhysWave on real human AD Visium cohort (GSE220442)."""
 from __future__ import annotations
 
-import glob
-import json
+import os
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import anndata as ad
 import numpy as np
 from scipy import sparse
 from scipy.spatial import cKDTree
+from run_real_cohort import inference, write_json
+from summarize_ad_discoveries import AD_PATHWAYS, ad_pathway_sections
 
-sys.path.insert(0, str((Path(__file__).resolve().parent.parent / r"src")))
-import physwave as pw
-
-RAW_PROC_DIR = (Path(__file__).resolve().parent.parent / r"data\processed\GSE220442")
-READY_DIR = (Path(__file__).resolve().parent.parent / r"data\derived\GSE220442_ready")
-OUT_JSON = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_physwave.json")
-EXPLORER_JSON = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_explorer.json")
-PATHWAY_JSON = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_pathways.json")
-PY_EXE = (Path(__file__).resolve().parent.parent / r".venv\Scripts\python.exe")
-
-# Canonical AD neurobiology pathway gene sets (fixed external curated markers)
-AD_PATHWAYS: dict[str, dict[str, float]] = {
-    "Microglia_Neuroinflammation": {
-        g: 1.0 for g in ["TYROBP", "TREM2", "C1QA", "C1QB", "C1QC", "AIF1", "CD68", "SPP1", "APOE", "CST3", "CTSS", "LAPTM5"]
-    },
-    "Reactive_Astrogliosis": {
-        g: 1.0 for g in ["GFAP", "AQP4", "VIM", "CHI3L1", "SERPINA3", "CLU", "S100B", "ALDOC", "SLC1A2", "SLC1A3", "GJA1", "MT2A"]
-    },
-    "Synaptic_Excitatory": {
-        g: 1.0 for g in ["SNAP25", "SYT1", "NRGN", "CAMK2A", "VSNL1", "OLFM1", "SLC17A7", "SYN1", "SYP", "GRIN1", "ENC1", "HPCAL1"]
-    },
-    "Oligodendrocyte_Myelin": {
-        g: 1.0 for g in ["MBP", "PLP1", "MOBP", "MOG", "MAG", "CNP", "CLDN11", "ERMN", "TF", "CRYAB", "BCAS1", "OPALIN"]
-    },
-    "Axonal_Cytoskeleton": {
-        g: 1.0 for g in ["NEFL", "NEFM", "NEFH", "MAPT", "STMN2", "TUBB2A", "TUBA1A", "INA", "GAP43", "RTN1"]
-    },
-    "Stress_HeatShock": {
-        g: 1.0 for g in ["HSPA1A", "HSPA1B", "HSP90AA1", "HSP90AB1", "HSPB1", "DNAJB1", "BAG3", "FOS", "JUN", "EGR1"]
-    },
-}
+ROOT = Path(os.environ.get("PHYSWAVE_ROOT", Path(__file__).resolve().parents[1]))
+RAW_PROC_DIR = ROOT / "data/processed/GSE220442"
+READY_DIR = ROOT / "data/derived/GSE220442_ready"
+OUT_JSON = ROOT / "results/ad_gse220442_physwave.json"
+EXPLORER_JSON = ROOT / "results/ad_gse220442_explorer.json"
+PATHWAY_JSON = ROOT / "results/ad_gse220442_pathways.json"
 
 
 def _compute_gm_wm_collar(adata: ad.AnnData, collar_radius_um: float = 220.0) -> tuple[np.ndarray, np.ndarray]:
@@ -133,8 +110,8 @@ def prepare_filtered_cohort(top_n_genes: int = 2500) -> list[Path]:
 
 def run_cli_cohort() -> None:
     cmd = [
-        str(PY_EXE),
-        r"D:\physwave_paper\scripts\run_real_cohort.py",
+        sys.executable,
+        str(Path(__file__).with_name("run_real_cohort.py")),
         "--input-dir", str(READY_DIR),
         "--cohort-name", "GSE220442_AD_MTG_Visium",
         "--wavelengths", "250", "600", "1400",
@@ -161,107 +138,18 @@ def run_cli_cohort() -> None:
 
 
 def run_pathway_analysis() -> None:
-    """Evaluate signed pathway spatial fields across the 6 AD/control slides using physwave.pathways."""
-    slide_files = sorted(READY_DIR.glob("GSE220442_*.h5ad"))
-    section_results = []
-    wavelengths = [250.0, 600.0, 1400.0]
-
-    for p in slide_files:
-        a = ad.read_h5ad(p)
-        xy = np.asarray(a.obsm["spatial"], dtype=float)
-        ij = a.obs[["array_row", "array_col"]].to_numpy(int)
-        lookup = {(int(r), int(c)): i for i, (r, c) in enumerate(ij)}
-        pairs = [(i, lookup[k]) for (r, c), i in lookup.items()
-                 for k in ((r, c + 2), (r + 1, c + 1), (r + 1, c - 1)) if k in lookup]
-        edges = np.asarray(pairs, dtype=int).reshape(-1, 2)
-        dists = np.linalg.norm(xy[edges[:, 0]] - xy[edges[:, 1]], axis=1)
-        pitch = float(np.median(dists))
-        mesh = pw.finite_volume_mesh(
-            xy,
-            np.full(len(xy), np.sqrt(3) * pitch ** 2 / 2.0),
-            edges,
-            (pitch / np.sqrt(3)) / dists,
-            pitch=pitch,
-        )
-        X = sparse.csr_matrix(a.layers["counts"], dtype=float)
-        lib = np.maximum(np.asarray(X.sum(axis=1)).ravel(), 1.0)
-        exposure = lib / 10000.0
-        rate = X.multiply((1.0 / exposure)[:, None]).toarray()
-
-        # Construct signed pathway field matrix (n_spots x n_pathways)
-        gene_to_idx = {g: i for i, g in enumerate(a.var_names)}
-        pw_names = list(AD_PATHWAYS.keys())
-        pw_mat = np.zeros((a.n_obs, len(pw_names)), dtype=float)
-        pw_coverage = {}
-        for j, pname in enumerate(pw_names):
-            weights = AD_PATHWAYS[pname]
-            present = [(gene_to_idx[g], w) for g, w in weights.items() if g in gene_to_idx]
-            pw_coverage[pname] = len(present)
-            if present:
-                w_norm = sum(abs(w) for _, w in present)
-                for idx_g, w in present:
-                    pw_mat[:, j] += (w / w_norm) * rate[:, idx_g]
-
-        # Build one-hot layer composition matrix
-        layers = a.obs["layer_clean"].astype(str).to_numpy()
-        uniq = sorted(set(layers))
-        C = np.column_stack([(layers == u).astype(float) for u in uniq])
-        collar = a.obs["gm_wm_collar"].to_numpy(bool)
-        interior = a.obs["gm_wm_interior"].to_numpy(bool)
-
-        res = pw.analyze_section(
-            pw_mat,
-            mesh,
-            wavelengths,
-            composition=C,
-            feature_names=pw_names,
-            boundary_mask=collar,
-            interior_mask=interior,
-            nugget_power=2,
-            trace_mode="auto",
-            probes=96,
-            seed=20261124,
-            patient_id=str(a.obs["patient_id"].iloc[0]),
-            section_id=str(a.obs["section_id"].iloc[0]),
-            group=1 if str(a.obs["condition"].iloc[0]) == "AD" else 0,
-        )
-        section_results.append(res)
-
-    cohort_debiased = pw.analyze_cohort(
-        section_results,
-        endpoint="debiased",
-        fine_wavelengths=[250.0],
-        coarse_wavelengths=[1400.0],
-        seed=20261124,
-    )
-    cohort_boundary = pw.analyze_cohort(
-        section_results,
-        endpoint="boundary_debiased",
-        seed=20261124,
-    )
-
-    def _to_jsonable(obj):
-        if isinstance(obj, np.ndarray):
-            return obj.tolist()
-        if isinstance(obj, (np.floating, np.integer)):
-            return obj.item()
-        if isinstance(obj, dict):
-            return {str(k): _to_jsonable(v) for k, v in obj.items()}
-        if isinstance(obj, (list, tuple)):
-            return [_to_jsonable(x) for x in obj]
-        if hasattr(obj, "__dict__"):
-            return _to_jsonable(vars(obj))
-        return obj
-
-    payload = {
-        "cohort": "GSE220442_AD_MTG_Visium",
-        "wavelengths_um": wavelengths,
-        "pathway_gene_counts": pw_coverage,
-        "debiased": _to_jsonable(cohort_debiased),
-        "boundary_debiased": _to_jsonable(cohort_boundary),
-    }
-    PATHWAY_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print("PATHWAY_JSON_SAVED:", PATHWAY_JSON)
+    sections, coverage = ad_pathway_sections(READY_DIR)
+    waves = sorted(sections.wavelength.unique().tolist())
+    labels = sections.groupby("patient_id").group.first().sort_index()
+    options = SimpleNamespace(wavelengths=waves, fine_wavelengths=[waves[0]],
+                              coarse_wavelengths=[waves[-1]], draws=1999, exact_limit=20000,
+                              seed=20261124)
+    payload = {"cohort": "GSE220442_AD_MTG_Visium", "wavelengths_um": waves,
+               "pathway_gene_counts": coverage}
+    for endpoint in ("debiased", "boundary_debiased"):
+        payload[endpoint], _ = inference(sections, endpoint, options, list(labels.index),
+                                         labels.to_numpy(), sorted(coverage))
+    write_json(PATHWAY_JSON, payload)
 
 
 def main() -> None:

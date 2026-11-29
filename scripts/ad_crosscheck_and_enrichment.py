@@ -2,16 +2,18 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu, spearmanr
 
-RES_PATH = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_physwave.json")
-PB_PATH = (Path(__file__).resolve().parent.parent / r"data\derived\baselines_GSE220442\pseudobulk_table.csv.gz")
-NAIVE_PATH = (Path(__file__).resolve().parent.parent / r"data\derived\baselines_GSE220442\naive_table.csv.gz")
-MORAN_PATH = (Path(__file__).resolve().parent.parent / r"data\derived\baselines_GSE220442\moran_table.csv.gz")
-OUT_JSON = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_crosscheck.json")
+ROOT = Path(os.environ.get("PHYSWAVE_ROOT", Path(__file__).resolve().parents[1]))
+RES_PATH = ROOT / "results/ad_gse220442_physwave.json"
+PB_PATH = ROOT / "data/derived/baselines_GSE220442/pseudobulk_table.csv.gz"
+NAIVE_PATH = ROOT / "data/derived/baselines_GSE220442/naive_table.csv.gz"
+MORAN_PATH = ROOT / "data/derived/baselines_GSE220442/moran_table.csv.gz"
+OUT_JSON = ROOT / "results/ad_gse220442_crosscheck.json"
 
 
 def main() -> None:
@@ -64,8 +66,8 @@ def main() -> None:
     pb_only = valid[(valid["pw_eb_p"] >= 0.05) & (valid["pb_p"] < 0.05)]
     mean_inv_strict = valid[(valid["pw_eb_p"] < 0.02) & (valid["pb_p"] > 0.20)].sort_values("pw_eb_p")
 
-    print(f"Quadrants (p<0.05): Both={len(both_sig)}, PhysWave-only (mean-invariant)={len(pw_only)}, Pseudobulk-only={len(pb_only)}")
-    print(f"Strict mean-invariant (PhysWave p<0.02 & Pseudobulk p>0.20): {len(mean_inv_strict)}")
+    print(f"Quadrants (p<0.05): Both={len(both_sig)}, Spatial only at nominal thresholds={len(pw_only)}, Pseudobulk-only={len(pb_only)}")
+    print(f"Exploratory screen (PhysWave p<0.02 & Pseudobulk p>0.20): {len(mean_inv_strict)}")
     print(mean_inv_strict[["gene", "pw_wavelength_um", "pw_effect", "pw_eb_p", "pb_fc", "pb_p"]].head(20).to_string(index=False))
 
     # Check canonical AD genes explicitly
@@ -100,7 +102,7 @@ def main() -> None:
             "median_abs_eb_t_out": float(valid.loc[~in_set, "pw_eb_t"].abs().median()),
             "mwu_abs_p": float(p_abs),
         })
-    print("\n--- EXACT MANN-WHITNEY U ENRICHMENT IN GSE220442 ---")
+    print("\n--- MANN-WHITNEY U ENRICHMENT IN GSE220442 ---")
     print(pd.DataFrame(enrich).to_string(index=False))
 
     naive_fdr_col = next((c for c in naive.columns if "fdr" in c.lower() or "bh" in c.lower() or "q" in c.lower()), None)
@@ -110,6 +112,7 @@ def main() -> None:
     moran_sig = int((moran[moran_fdr_col] < 0.05).sum()) if moran_fdr_col else None
 
     out = {
+        "screen_definition": "Minimum nominal spatial EB p over three bands; a nonsignificant pseudobulk result does not establish mean equivalence.",
         "n_common_genes": int(len(valid)),
         "spearman_pw_vs_pb_rho": float(rho),
         "spearman_pw_vs_pb_p": float(rho_p),

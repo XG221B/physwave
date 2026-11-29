@@ -1,7 +1,7 @@
 """Rebuild follow-up contrasts and exact tests from the archived section measurements."""
 from itertools import combinations, islice
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from types import SimpleNamespace
 
 import numpy as np
@@ -28,7 +28,10 @@ def close(actual, expected):
 def read_sections(series):
     result = read(f"v2_luad_validation_{series}.json")
     assert digest(RES / result["manifest"]) == result["manifest_sha256"]
-    assert digest(RES / "v2_cohort5_paired_gene_tests.tsv") == result["discovery_panel_sha256"]
+    from run_luad_validation import FOLLOWUP_GENES, gene_panel_digest
+    assert result["tested_targets"] == list(FOLLOWUP_GENES)
+    genes = pd.read_csv(RES / "v2_cohort5_paired_gene_tests.tsv", sep="\t").gene
+    assert gene_panel_digest(genes) == result["discovery_gene_list_sha256"]
     measured = []
     for s in result["sections"]:
         if not s["ineligible_wavelengths"]:
@@ -36,6 +39,56 @@ def read_sections(series):
                 measured.append((s["stage"], s["patient"], gene, *energy))
     by_patient = pd.DataFrame(measured, columns=["stage", "patient", "gene", "250", "600", "1400"])
     return result, by_patient.groupby(["stage", "patient", "gene"]).mean()
+
+
+def check_calibration():
+    """Independently align shifted array indices to verify every calibrated ruler."""
+    import anndata as ad
+    from verify_and_stage_cohorts import read_positions
+
+    def check(frame, xcol, ycol, record):
+        grid = frame.set_index(["array_row", "array_col"])[[xcol, ycol]]
+        assert grid.index.is_unique
+        row, col = (grid.index.get_level_values(i) for i in (0, 1))
+        lengths = []
+        for dr, dc in ((0, 2), (1, 1), (1, -1)):
+            neighbour = grid.reindex(pd.MultiIndex.from_arrays([row+dr, col+dc]))
+            delta = neighbour.to_numpy() - grid.to_numpy()
+            lengths.extend(np.linalg.norm(delta[np.isfinite(delta).all(axis=1)], axis=1))
+        assert len(lengths) == record["neighbor_edges"]
+        assert record["spot_footprint_um"] == 55 and record["nominal_pitch_um"] == 100
+        close(np.median(lengths), record["median_neighbor_pixels"])
+        close(np.median(lengths)*record["microns_per_pixel"], 100.)
+
+    lung_calibrations = read("v2_cohort5_gse307534_summary.json")["section_calibration"]
+    for series, folder in (("discovery", "GSE307534"), ("disjoint", "GSE307534_MIA"), ("takano", "Takano2024")):
+        follow = read("v2_luad_validation_"+series+".json")
+        for item in follow["sections"]:
+            raw = ROOT / "data/processed" / folder / item["section"]
+            path = next(p for p in (raw/"positions.csv", raw/"tissue_positions.csv",
+                                    raw/"tissue_positions_list.csv") if p.is_file())
+            names = ["barcode", "tissue", "array_row", "array_col", "y", "x"]
+            with path.open(encoding="utf-8-sig") as fh:
+                header = 0 if "in_tissue" in fh.readline() else None
+            frame = pd.read_csv(path, names=names, header=header)
+            check(frame, "x", "y", item["calibration"])
+            close(item["pitch_um"], 100.)
+            if series == "discovery":
+                assert item["calibration"] == lung_calibrations[item["section"]]
+    stage = read("dataset_manifest.json")["staging"]
+    for section in stage["sections"]:
+        raw = ROOT / "data/raw/GSE220442" / Path(*PureWindowsPath(section["source_matrix"]).parts)
+        positions, _ = read_positions(raw.parent)
+        record = section["spatial_calibration"]
+        check(positions, "pxl_col_in_fullres", "pxl_row_in_fullres", record)
+        with_path = ROOT / "data/processed/GSE220442" / (section["section_id"]+".h5ad")
+        data = ad.read_h5ad(with_path, backed="r")
+        try:
+            registered = positions.loc[data.obs_names, ["pxl_col_in_fullres", "pxl_row_in_fullres"]]
+            close(registered.to_numpy()*record["microns_per_pixel"], data.obsm["spatial"])
+        finally:
+            data.file.close()
+    print("Registered array pitch verified from raw positions for all 89 lung and six cortex sections")
 
 
 def check_paired(series, stage):
@@ -165,12 +218,36 @@ def check_disks():
         d = stages.IAC - stages.preinvasive
         close(d.mean(), s["coarse_minus_fine"])
         assert len(d) == s["eligible_pairs"] and (d > 0).sum() == s["positive"]
-        close(frame.set_index("patient").loc[stages.index].contrast.mean(), s["whole_section_same_patients"])
+        indices = np.random.default_rng(20261129).integers(len(d), size=(10000, len(d)))
+        close(np.quantile(d.to_numpy()[indices].mean(axis=1), [.025, .975]), s["bootstrap95"])
+        whole = frame.set_index("patient").loc[stages.index].contrast
+        close(whole.mean(), s["whole_section_same_patients"])
+        close((d - whole).mean(), s["disk_minus_whole"])
+        change_draws = d.to_numpy()[indices].mean(axis=1) - whole.to_numpy()[indices].mean(axis=1)
+        close(np.quantile(change_draws, [.025, .975]), s["disk_minus_whole_bootstrap95"])
     print("Fixed-footprint pairs and area regression with HC3 uncertainty verified")
+
+
+def check_zhu():
+    result = read("exploratory_postn_gse189487.json")
+    assert result["discovery_gene_list_sha256"] == read("v2_luad_validation_discovery.json")["discovery_gene_list_sha256"]
+    frame = pd.DataFrame(result["patients"])
+    assert frame.patient.is_unique and set(frame.stage.value_counts()) == {2} and len(frame) == 4
+    close(frame.energy_1400 - frame.energy_250, frame.coarse_minus_fine)
+    fields = ["energy_250", "energy_1400", "coarse_minus_fine"]
+    means = frame.groupby("stage")[fields].mean()
+    delta = means.loc["IAC"] - means.loc["AIS"]
+    close(delta, [result["iac_minus_ais"][k] for k in fields])
+    v = frame.coarse_minus_fine.to_numpy()
+    outcomes = [v[list(pair)].mean()-np.delete(v, pair).mean() for pair in combinations(range(4), 2)]
+    close(np.mean(np.abs(outcomes) >= abs(delta.coarse_minus_fine)-1e-14), result["two_sided_permutation_p"])
+    print("Zhu donor-stage contrast and all six independent label allocations verified")
 
 
 if __name__ == "__main__":
     with threadpool_limits(limits=1):
+        check_calibration()
         assert check_paired("discovery", "preinvasive").isdisjoint(check_paired("disjoint", "MIA"))
         check_japan()
         check_disks()
+        check_zhu()

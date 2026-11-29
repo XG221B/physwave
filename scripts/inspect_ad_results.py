@@ -1,11 +1,13 @@
 """Inspect real GSE220442 PhysWave results & compare with Pseudobulk DE."""
 import json
+import os
 from pathlib import Path
 import pandas as pd
 
-res_path = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_physwave.json")
-exp_path = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_explorer.json")
-pb_path = (Path(__file__).resolve().parent.parent / r"data\derived\baselines_GSE220442\pseudobulk_ebayes.csv")
+ROOT = Path(os.environ.get("PHYSWAVE_ROOT", Path(__file__).resolve().parents[1]))
+res_path = ROOT / "results/ad_gse220442_physwave.json"
+exp_path = ROOT / "results/ad_gse220442_explorer.json"
+pb_path = ROOT / "data/derived/baselines_GSE220442/pseudobulk_ebayes.csv"
 
 d = json.loads(res_path.read_text(encoding="utf-8"))
 e = json.loads(exp_path.read_text(encoding="utf-8"))

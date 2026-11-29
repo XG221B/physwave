@@ -15,11 +15,11 @@
       "n_genes": 2512,
       "n_fdr05": 0,
       "n_p05": 149,
-      "wall_seconds": 0.46,
+      "wall_seconds": 0.77,
       "vs_physwave": {
         "n_common": 2512,
-        "spearman_rho": -0.014621263375307579,
-        "spearman_p": 0.46386952526863384
+        "spearman_rho": -0.022243176202419654,
+        "spearman_p": 0.265104285243145
       }
     },
     "DESeq2": {
@@ -27,11 +27,11 @@
       "n_genes": 2512,
       "n_fdr05": 16,
       "n_p05": 306,
-      "wall_seconds": 1.72,
+      "wall_seconds": 2.76,
       "vs_physwave": {
         "n_common": 2510,
-        "spearman_rho": -0.005058536710568063,
-        "spearman_p": 0.8000305509060093
+        "spearman_rho": -0.013388342448035483,
+        "spearman_p": 0.5025706198077696
       }
     },
     "DESpace2_dsp_test": {
@@ -39,11 +39,11 @@
       "n_tested_genes": 2512,
       "n_fdr05": 0,
       "n_p05": 3,
-      "wall_seconds": 20.64,
+      "wall_seconds": 29.23,
       "vs_physwave": {
         "n_common": 2512,
-        "spearman_rho": -0.008777610540205883,
-        "spearman_p": 0.6601384058360508
+        "spearman_rho": -0.005544501469104259,
+        "spearman_p": 0.7812016354174744
       }
     },
     "nnSVG_single_section": {
@@ -52,7 +52,7 @@
       "input_sha256": {
         "counts.mtx": "60207e008c1481b1053885f9c7b6c80c6df0e63b5082c142cd1b961aeddd41ab",
         "genes.tsv": "6de694d7d9a16e04cece3a519a4e4e50e7d165dc2f3038648fce2de1c8e07495",
-        "obs.csv": "b4b1ca3b673a8f455ac0c1a8535ae42a99462f6a6000a66f9b945ce83d1318e4"
+        "obs.csv": "c05a4259790e7a26d9cca84a1b1ab25fdf347617529c0b8aeb64403f9f1220c4"
       },
       "n_genes": 50,
       "n_spots": 3742,
@@ -109,24 +109,24 @@
         "CHN1"
       ],
       "repetitions_seconds": [
-        84.13,
-        81.73,
-        84.36
+        128.37,
+        131.31,
+        134.07
       ],
-      "wall_seconds": 84.13,
+      "wall_seconds": 131.31,
       "scope": "One thread, single-section nnSVG from common logcounts and coordinates"
     },
     "physwave_single_section": {
-      "wall_seconds": 6.970704500003194,
+      "wall_seconds": 11.254156499999226,
       "repetitions_seconds": [
-        6.91379930000403,
-        6.970704500003194,
-        7.26133370000025
+        11.254156499999226,
+        12.440344399990863,
+        10.836459700003616
       ],
       "input_sha256": {
         "counts.mtx": "60207e008c1481b1053885f9c7b6c80c6df0e63b5082c142cd1b961aeddd41ab",
         "genes.tsv": "6de694d7d9a16e04cece3a519a4e4e50e7d165dc2f3038648fce2de1c8e07495",
-        "obs.csv": "b4b1ca3b673a8f455ac0c1a8535ae42a99462f6a6000a66f9b945ce83d1318e4"
+        "obs.csv": "c05a4259790e7a26d9cca84a1b1ab25fdf347617529c0b8aeb64403f9f1220c4"
       },
       "physical_wavelengths_um": [
         250,
@@ -197,14 +197,14 @@
       "version": "4.10.7",
       "n_fdr05": 1215,
       "n_p05": 1303,
-      "wall_seconds": 0.36,
+      "wall_seconds": 0.7,
       "n_genes": 2000
     },
     "DESeq2": {
       "version": "1.52.0",
       "n_fdr05": 1374,
       "n_p05": 1420,
-      "wall_seconds": 1.31,
+      "wall_seconds": 2.35,
       "n_genes": 2000
     }
   },
@@ -214,14 +214,14 @@
       "version": "4.10.7",
       "n_fdr05": 7,
       "n_p05": 430,
-      "wall_seconds": 4.03,
+      "wall_seconds": 6.13,
       "n_genes": 5001
     },
     "DESeq2": {
       "version": "1.52.0",
       "n_fdr05": 13,
       "n_p05": 410,
-      "wall_seconds": 4.86,
+      "wall_seconds": 7.46,
       "n_genes": 5001
     }
   },
@@ -240,5 +240,5 @@
       "n_genes": 5001
     }
   },
-  "total_wall_seconds": 330.61
+  "total_wall_seconds": 517.31
 }

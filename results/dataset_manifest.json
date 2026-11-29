@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-11-24T15:57:04Z",
-  "project_root": "D:\\physwave_paper",
-  "data_root": "D:\\physwave_paper\\data",
+  "generated_at_utc": "2026-11-29T09:39:59Z",
+  "project_root": "E:\\各种论文抽卡\\PhysWave_NCS",
+  "data_root": "E:\\各种论文抽卡\\PhysWave_NCS\\data",
   "storage": {
-    "path": "D:\\physwave_paper\\data",
-    "total_bytes": 262142947328,
-    "used_bytes": 210380214272,
-    "free_bytes": 51762733056,
-    "free_gb": 48.208
+    "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data",
+    "total_bytes": 1000186310656,
+    "used_bytes": 667126247424,
+    "free_bytes": 333060063232,
+    "free_gb": 310.186
   },
   "probe_warnings": [
     {
@@ -31,7 +31,7 @@
     {
       "key": "GSE220442",
       "accession": "GSE220442",
-      "title": "Spatially resolved transcriptomics reveals genes associated with the vulnerability of middle temporal gyrus in Alzheimer\u00e2\u0080\u0099s disease",
+      "title": "Spatially resolved transcriptomics reveals genes associated with the vulnerability of middle temporal gyrus in Alzheimerâs disease",
       "platform": "Visium (10x, 55 um)",
       "design": "6 sections: 3 AD vs 3 control (human MTG)",
       "status": "READY",
@@ -295,7 +295,7 @@
       "recommended_subset_mb": 0.0,
       "notes": "All supplementary files are compact tables (exprMat ~23 MB, metadata ~2.9 MB, polygons ~7.7 MB, transcripts ~285 MB). Cell-level CosMx; coordinates in fov_positions/metadata.",
       "probed_at_utc": "2026-11-24T14:32:45Z",
-      "staged_processed_dir": "D:\\physwave_paper\\data\\processed\\GSE346380"
+      "staged_processed_dir": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\GSE346380"
     },
     {
       "key": "GSE348499",
@@ -704,7 +704,7 @@
       "recommended_subset_mb": 198.36,
       "notes": "Docs describe a compact Visium subset, but the deposited platform is Xenium; only cell-by-gene + coordinates are needed. Never pull the full RAW tar.",
       "probed_at_utc": "2026-11-24T14:33:14Z",
-      "staged_processed_dir": "D:\\physwave_paper\\data\\processed\\GSE348499"
+      "staged_processed_dir": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\GSE348499"
     },
     {
       "key": "GSE311609",
@@ -1468,37 +1468,35 @@
         }
       ],
       "probed_at_utc": "2026-11-24T14:34:05Z",
-      "staged_processed_dir": "D:\\physwave_paper\\data\\processed\\STDS0000056"
+      "staged_processed_dir": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\STDS0000056"
     }
   ],
   "staging": {
     "cohort": "GSE220442",
-    "staged_at_utc": "2026-11-24T14:39:05Z",
+    "staged_at_utc": "2026-11-29T08:57:35Z",
     "status": "STAGED",
-    "raw_dir": "D:\\physwave_paper\\data\\raw\\GSE220442",
-    "processed_dir": "D:\\physwave_paper\\data\\processed\\GSE220442",
+    "raw_dir": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442",
+    "processed_dir": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\GSE220442",
     "downloads": [
       {
         "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220442/suppl/GSE220442_counts_and_images.tar.gz",
         "original_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220442/suppl/GSE220442_counts_and_images.tar.gz",
-        "dest": "D:\\physwave_paper\\data\\raw\\GSE220442\\GSE220442_counts_and_images.tar.gz",
+        "dest": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\GSE220442_counts_and_images.tar.gz",
         "bytes": 473323596,
-        "mb": 473.324,
+        "mb": 451.397,
         "status": "skipped_exists",
         "sha256": "9c54b5607216ce9935bc3768844e154f28489fddb182a86b0703a5c2619db1bf",
-        "elapsed_sec": 0.0,
-        "mib": 451.397
+        "elapsed_sec": 0.0
       },
       {
         "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220442/suppl/GSE220442_metadata.csv.gz",
         "original_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220442/suppl/GSE220442_metadata.csv.gz",
-        "dest": "D:\\physwave_paper\\data\\raw\\GSE220442\\GSE220442_metadata.csv.gz",
+        "dest": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\GSE220442_metadata.csv.gz",
         "bytes": 499089,
-        "mb": 0.499,
+        "mb": 0.476,
         "status": "skipped_exists",
         "sha256": "21da940179a4a5b9cabce7964bf4087fe505773a79bf79730521f6eacfd3af7e",
-        "elapsed_sec": 0.0,
-        "mib": 0.476
+        "elapsed_sec": 0.0
       }
     ],
     "archive": {
@@ -1510,188 +1508,188 @@
       "sha256": "9c54b5607216ce9935bc3768844e154f28489fddb182a86b0703a5c2619db1bf"
     },
     "extraction": {
-      "archive": "D:\\physwave_paper\\data\\raw\\GSE220442\\GSE220442_counts_and_images.tar.gz",
-      "dest": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted",
+      "archive": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\GSE220442_counts_and_images.tar.gz",
+      "dest": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted",
       "extracted": [
         {
           "name": "counts_and_images/1-1/filtered_feature_bc_matrix/barcodes.tsv.gz",
           "bytes": 21354,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
         },
         {
           "name": "counts_and_images/1-1/filtered_feature_bc_matrix/features.tsv.gz",
           "bytes": 333437,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix\\features.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix\\features.tsv.gz"
         },
         {
           "name": "counts_and_images/1-1/filtered_feature_bc_matrix/matrix.mtx.gz",
           "bytes": 37719678,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix\\matrix.mtx.gz"
         },
         {
           "name": "counts_and_images/1-1/filtered_feature_bc_matrix.h5",
           "bytes": 14566532,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix.h5"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix.h5"
         },
         {
           "name": "counts_and_images/1-1/spatial/scalefactors_json.json",
           "bytes": 148,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\spatial\\scalefactors_json.json"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\spatial\\scalefactors_json.json"
         },
         {
           "name": "counts_and_images/1-1/spatial/tissue_positions_list.csv",
           "bytes": 189357,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\spatial\\tissue_positions_list.csv"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\1-1\\spatial\\tissue_positions_list.csv"
         },
         {
           "name": "counts_and_images/18-64/filtered_feature_bc_matrix/barcodes.tsv.gz",
           "bytes": 24038,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
         },
         {
           "name": "counts_and_images/18-64/filtered_feature_bc_matrix/features.tsv.gz",
           "bytes": 333437,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix\\features.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix\\features.tsv.gz"
         },
         {
           "name": "counts_and_images/18-64/filtered_feature_bc_matrix/matrix.mtx.gz",
           "bytes": 49620515,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix\\matrix.mtx.gz"
         },
         {
           "name": "counts_and_images/18-64/filtered_feature_bc_matrix.h5.gz",
           "bytes": 18777482,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix.h5.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix.h5.gz"
         },
         {
           "name": "counts_and_images/18-64/spatial/scalefactors_json.json.gz",
           "bytes": 150,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\spatial\\scalefactors_json.json.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\spatial\\scalefactors_json.json.gz"
         },
         {
           "name": "counts_and_images/18-64/spatial/tissue_positions_list.csv.gz",
           "bytes": 56326,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\spatial\\tissue_positions_list.csv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\18-64\\spatial\\tissue_positions_list.csv.gz"
         },
         {
           "name": "counts_and_images/2-3/filtered_feature_bc_matrix/barcodes.tsv.gz",
           "bytes": 24745,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
         },
         {
           "name": "counts_and_images/2-3/filtered_feature_bc_matrix/features.tsv.gz",
           "bytes": 333437,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix\\features.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix\\features.tsv.gz"
         },
         {
           "name": "counts_and_images/2-3/filtered_feature_bc_matrix/matrix.mtx.gz",
           "bytes": 60123323,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix\\matrix.mtx.gz"
         },
         {
           "name": "counts_and_images/2-3/filtered_feature_bc_matrix.h5",
           "bytes": 22934573,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix.h5"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix.h5"
         },
         {
           "name": "counts_and_images/2-3/spatial/scalefactors_json.json",
           "bytes": 157,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\spatial\\scalefactors_json.json"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\spatial\\scalefactors_json.json"
         },
         {
           "name": "counts_and_images/2-3/spatial/tissue_positions_list.csv",
           "bytes": 189396,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\spatial\\tissue_positions_list.csv"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-3\\spatial\\tissue_positions_list.csv"
         },
         {
           "name": "counts_and_images/2-5/filtered_feature_bc_matrix/barcodes.tsv.gz",
           "bytes": 26667,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
         },
         {
           "name": "counts_and_images/2-5/filtered_feature_bc_matrix/features.tsv.gz",
           "bytes": 333437,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix\\features.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix\\features.tsv.gz"
         },
         {
           "name": "counts_and_images/2-5/filtered_feature_bc_matrix/matrix.mtx.gz",
           "bytes": 55813735,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix\\matrix.mtx.gz"
         },
         {
           "name": "counts_and_images/2-5/filtered_feature_bc_matrix.h5.gz",
           "bytes": 20886886,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix.h5.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix.h5.gz"
         },
         {
           "name": "counts_and_images/2-5/spatial/scalefactors_json.json.gz",
           "bytes": 149,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\spatial\\scalefactors_json.json.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\spatial\\scalefactors_json.json.gz"
         },
         {
           "name": "counts_and_images/2-5/spatial/tissue_positions_list.csv.gz",
           "bytes": 66446,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\spatial\\tissue_positions_list.csv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-5\\spatial\\tissue_positions_list.csv.gz"
         },
         {
           "name": "counts_and_images/2-8/filtered_feature_bc_matrix/barcodes.tsv.gz",
           "bytes": 19739,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
         },
         {
           "name": "counts_and_images/2-8/filtered_feature_bc_matrix/features.tsv.gz",
           "bytes": 333437,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix\\features.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix\\features.tsv.gz"
         },
         {
           "name": "counts_and_images/2-8/filtered_feature_bc_matrix/matrix.mtx.gz",
           "bytes": 44268559,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix\\matrix.mtx.gz"
         },
         {
           "name": "counts_and_images/2-8/filtered_feature_bc_matrix.h5.gz",
           "bytes": 16806428,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix.h5.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix.h5.gz"
         },
         {
           "name": "counts_and_images/2-8/spatial/scalefactors_json.json.gz",
           "bytes": 149,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\spatial\\scalefactors_json.json.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\spatial\\scalefactors_json.json.gz"
         },
         {
           "name": "counts_and_images/2-8/spatial/tissue_positions_list.csv.gz",
           "bytes": 59191,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\spatial\\tissue_positions_list.csv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\2-8\\spatial\\tissue_positions_list.csv.gz"
         },
         {
           "name": "counts_and_images/T4857/filtered_feature_bc_matrix/barcodes.tsv.gz",
           "bytes": 27452,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix\\barcodes.tsv.gz"
         },
         {
           "name": "counts_and_images/T4857/filtered_feature_bc_matrix/features.tsv.gz",
           "bytes": 333437,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix\\features.tsv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix\\features.tsv.gz"
         },
         {
           "name": "counts_and_images/T4857/filtered_feature_bc_matrix/matrix.mtx.gz",
           "bytes": 58339947,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix\\matrix.mtx.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix\\matrix.mtx.gz"
         },
         {
           "name": "counts_and_images/T4857/filtered_feature_bc_matrix.h5.gz",
           "bytes": 22018675,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix.h5.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix.h5.gz"
         },
         {
           "name": "counts_and_images/T4857/spatial/scalefactors_json.json.gz",
           "bytes": 150,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\spatial\\scalefactors_json.json.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\spatial\\scalefactors_json.json.gz"
         },
         {
           "name": "counts_and_images/T4857/spatial/tissue_positions_list.csv.gz",
           "bytes": 64396,
-          "path": "D:\\physwave_paper\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\spatial\\tissue_positions_list.csv.gz"
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\GSE220442\\extracted\\counts_and_images\\T4857\\spatial\\tissue_positions_list.csv.gz"
         }
       ],
       "n_extracted": 36,
@@ -1713,12 +1711,12 @@
         "counts_nnz": 10237163,
         "median_counts_per_spot": 6601.0,
         "spatial_extent_um": [
-          5595.18,
-          4865.66
+          6598.65,
+          5738.29
         ],
-        "file_size_bytes": 48827538,
-        "file_size_mb": 48.828,
-        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_1_1.h5ad",
+        "file_size_bytes": 48824043,
+        "file_size_mb": 48.824,
+        "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\GSE220442\\GSE220442_1_1.h5ad",
         "layers": [
           "counts"
         ],
@@ -1728,6 +1726,19 @@
         ],
         "patient_id": "1_1",
         "condition": "control",
+        "spatial_calibration": {
+          "obsm_spatial_units": "micrometres",
+          "microns_per_pixel": 0.45045045045045046,
+          "nominal_pitch_um": 100.0,
+          "spot_footprint_um": 55.0,
+          "neighbor_edges": 14693,
+          "median_neighbor_pixels": 222.0,
+          "conversion": "100 um / median registered pixel distance between hexagonal array neighbours",
+          "pixel_axes": [
+            "pxl_col_in_fullres",
+            "pxl_row_in_fullres"
+          ]
+        },
         "sample_title": "control 1_1",
         "source_matrix": "extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix.h5",
         "source_matrix_decompressed": "extracted\\counts_and_images\\1-1\\filtered_feature_bc_matrix.h5"
@@ -1745,12 +1756,12 @@
         "counts_nnz": 13710384,
         "median_counts_per_spot": 8351.0,
         "spatial_extent_um": [
-          5669.96,
-          5375.59
+          6683.14,
+          6336.16
         ],
-        "file_size_bytes": 62701988,
-        "file_size_mb": 62.702,
-        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_18_64.h5ad",
+        "file_size_bytes": 62703562,
+        "file_size_mb": 62.704,
+        "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\GSE220442\\GSE220442_18_64.h5ad",
         "layers": [
           "counts"
         ],
@@ -1760,6 +1771,19 @@
         ],
         "patient_id": "18_64",
         "condition": "control",
+        "spatial_calibration": {
+          "obsm_spatial_units": "micrometres",
+          "microns_per_pixel": 0.44200649002894005,
+          "nominal_pitch_um": 100.0,
+          "spot_footprint_um": 55.0,
+          "neighbor_edges": 14693,
+          "median_neighbor_pixels": 226.24102192131292,
+          "conversion": "100 um / median registered pixel distance between hexagonal array neighbours",
+          "pixel_axes": [
+            "pxl_col_in_fullres",
+            "pxl_row_in_fullres"
+          ]
+        },
         "sample_title": "control 18_64",
         "source_matrix": "extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix.h5",
         "source_matrix_decompressed": "extracted\\counts_and_images\\18-64\\filtered_feature_bc_matrix.h5"
@@ -1777,12 +1801,12 @@
         "counts_nnz": 16666910,
         "median_counts_per_spot": 10739.5,
         "spatial_extent_um": [
-          5302.1,
-          5376.29
+          6252.23,
+          6339.7
         ],
-        "file_size_bytes": 75266291,
-        "file_size_mb": 75.266,
-        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_2_3.h5ad",
+        "file_size_bytes": 75267560,
+        "file_size_mb": 75.268,
+        "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\GSE220442\\GSE220442_2_3.h5ad",
         "layers": [
           "counts"
         ],
@@ -1792,6 +1816,19 @@
         ],
         "patient_id": "2_3",
         "condition": "AD",
+        "spatial_calibration": {
+          "obsm_spatial_units": "micrometres",
+          "microns_per_pixel": 0.4509035578719419,
+          "nominal_pitch_um": 100.0,
+          "spot_footprint_um": 55.0,
+          "neighbor_edges": 14693,
+          "median_neighbor_pixels": 221.77691493931465,
+          "conversion": "100 um / median registered pixel distance between hexagonal array neighbours",
+          "pixel_axes": [
+            "pxl_col_in_fullres",
+            "pxl_row_in_fullres"
+          ]
+        },
         "sample_title": "Mid-AD 2_3",
         "source_matrix": "extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix.h5",
         "source_matrix_decompressed": "extracted\\counts_and_images\\2-3\\filtered_feature_bc_matrix.h5"
@@ -1809,12 +1846,12 @@
         "counts_nnz": 15413012,
         "median_counts_per_spot": 6489.0,
         "spatial_extent_um": [
-          5380.46,
-          5678.39
+          6343.93,
+          6695.22
         ],
-        "file_size_bytes": 70548252,
-        "file_size_mb": 70.548,
-        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_2_5.h5ad",
+        "file_size_bytes": 70549496,
+        "file_size_mb": 70.549,
+        "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\GSE220442\\GSE220442_2_5.h5ad",
         "layers": [
           "counts"
         ],
@@ -1824,6 +1861,19 @@
         ],
         "patient_id": "2_5",
         "condition": "control",
+        "spatial_calibration": {
+          "obsm_spatial_units": "micrometres",
+          "microns_per_pixel": 0.44298119496145877,
+          "nominal_pitch_um": 100.0,
+          "spot_footprint_um": 55.0,
+          "neighbor_edges": 14693,
+          "median_neighbor_pixels": 225.7432169523594,
+          "conversion": "100 um / median registered pixel distance between hexagonal array neighbours",
+          "pixel_axes": [
+            "pxl_col_in_fullres",
+            "pxl_row_in_fullres"
+          ]
+        },
         "sample_title": "control 2_5",
         "source_matrix": "extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix.h5",
         "source_matrix_decompressed": "extracted\\counts_and_images\\2-5\\filtered_feature_bc_matrix.h5"
@@ -1841,12 +1891,12 @@
         "counts_nnz": 12256131,
         "median_counts_per_spot": 8988.0,
         "spatial_extent_um": [
-          4863.77,
-          4870.15
+          5727.52,
+          5735.03
         ],
-        "file_size_bytes": 56362028,
-        "file_size_mb": 56.362,
-        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_2_8.h5ad",
+        "file_size_bytes": 56363318,
+        "file_size_mb": 56.363,
+        "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\GSE220442\\GSE220442_2_8.h5ad",
         "layers": [
           "counts"
         ],
@@ -1856,6 +1906,19 @@
         ],
         "patient_id": "2_8",
         "condition": "AD",
+        "spatial_calibration": {
+          "obsm_spatial_units": "micrometres",
+          "microns_per_pixel": 0.44200649002894005,
+          "nominal_pitch_um": 100.0,
+          "spot_footprint_um": 55.0,
+          "neighbor_edges": 14693,
+          "median_neighbor_pixels": 226.24102192131292,
+          "conversion": "100 um / median registered pixel distance between hexagonal array neighbours",
+          "pixel_axes": [
+            "pxl_col_in_fullres",
+            "pxl_row_in_fullres"
+          ]
+        },
         "sample_title": "Mid-AD 2_8",
         "source_matrix": "extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix.h5",
         "source_matrix_decompressed": "extracted\\counts_and_images\\2-8\\filtered_feature_bc_matrix.h5"
@@ -1873,12 +1936,12 @@
         "counts_nnz": 16059522,
         "median_counts_per_spot": 9095.0,
         "spatial_extent_um": [
-          5677.01,
-          5385.97
+          6696.55,
+          6353.24
         ],
-        "file_size_bytes": 73536481,
-        "file_size_mb": 73.536,
-        "path": "D:\\physwave_paper\\data\\processed\\GSE220442\\GSE220442_T4857.h5ad",
+        "file_size_bytes": 73537719,
+        "file_size_mb": 73.538,
+        "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\GSE220442\\GSE220442_T4857.h5ad",
         "layers": [
           "counts"
         ],
@@ -1888,6 +1951,19 @@
         ],
         "patient_id": "T4857",
         "condition": "AD",
+        "spatial_calibration": {
+          "obsm_spatial_units": "micrometres",
+          "microns_per_pixel": 0.44298119496145877,
+          "nominal_pitch_um": 100.0,
+          "spot_footprint_um": 55.0,
+          "neighbor_edges": 14693,
+          "median_neighbor_pixels": 225.7432169523594,
+          "conversion": "100 um / median registered pixel distance between hexagonal array neighbours",
+          "pixel_axes": [
+            "pxl_col_in_fullres",
+            "pxl_row_in_fullres"
+          ]
+        },
         "sample_title": "Mid-AD T4857",
         "source_matrix": "extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix.h5",
         "source_matrix_decompressed": "extracted\\counts_and_images\\T4857\\filtered_feature_bc_matrix.h5"
@@ -1907,31 +1983,21 @@
       "counts_nnz": 84343122,
       "median_counts_per_spot": 8539.0,
       "spatial_extent_um": [
-        5858.72,
-        5678.39
+        6909.66,
+        6695.22
       ],
-      "file_size_bytes": 375577646,
-      "file_size_mb": 375.578,
-      "path": "data\\processed\\GSE220442\\GSE220442_cohort.h5ad",
+      "file_size_bytes": 375608561,
+      "file_size_mb": 375.609,
+      "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\GSE220442\\GSE220442_cohort.h5ad",
       "layers": [
         "counts"
       ],
       "obsm": [
         "spatial",
         "spatial_pixels"
-      ],
-      "composition_columns": [
-        "ct_Layer_1",
-        "ct_Layer_2",
-        "ct_Layer_3",
-        "ct_Layer_4",
-        "ct_Layer_5",
-        "ct_Layer_6",
-        "ct_Noise",
-        "ct_White_Matter"
       ]
     },
-    "unit_note": "obsm['spatial'] is in micrometres; x = pxl_col, y = pxl_row, converted via 55 um / spot_diameter_fullres (or 100 um row pitch). Visium pixel y increases downward; distances are unaffected."
+    "unit_note": "obsm['spatial'] is in micrometres; x = pxl_col, y = pxl_row, converted via 100 um / median registered hexagonal neighbour distance in pixels. Visium pixel y increases downward; distances are unaffected."
   },
   "additional_staging": [
     {
@@ -2745,80 +2811,93 @@
     {
       "cohort": "STDS0000056",
       "platform": "Stereo-seq",
-      "staged_at_utc": "2026-11-24T15:57:03Z",
-      "raw_dir": "D:\\physwave_paper\\data\\raw\\STDS0000056",
-      "processed_dir": "D:\\physwave_paper\\data\\processed\\STDS0000056",
+      "staged_at_utc": "2026-11-29T09:39:58Z",
+      "raw_dir": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\STDS0000056",
+      "processed_dir": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\STDS0000056",
       "downloads": [
         {
           "file": "2DPI_1.h5ad",
-          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\2DPI_1.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\STDS0000056\\2DPI_1.h5ad",
           "size_bytes": 556637716,
           "sha256": "9a0d45003d096a5a87c8cae8ef123288d481e624669962025501c1e35138c901",
           "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/2DPI_1.h5ad",
-          "verified_at_utc": "2026-11-24T15:55:53Z"
+          "verified_at_utc": "2026-11-29T09:38:42Z"
         },
         {
           "file": "15DPI_1.h5ad",
-          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\15DPI_1.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\STDS0000056\\15DPI_1.h5ad",
           "size_bytes": 459821316,
           "sha256": "b6a86f74a74772e2b54cbf234aa52f1d54317c7a30449f588888e898db38eee9",
           "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/15DPI_1.h5ad",
-          "verified_at_utc": "2026-11-24T15:55:58Z"
+          "verified_at_utc": "2026-11-29T09:38:49Z"
         },
         {
           "file": "2DPI_2.h5ad",
-          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\2DPI_2.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\STDS0000056\\2DPI_2.h5ad",
           "size_bytes": 513922960,
           "sha256": "88d75ba6d2aa4f63d807ab971a5f5d5fbd89f74265541e61430d75f1545bd318",
           "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/2DPI_2.h5ad",
-          "verified_at_utc": "2026-11-24T15:56:05Z"
+          "verified_at_utc": "2026-11-29T09:38:56Z"
         },
         {
           "file": "15DPI_2.h5ad",
-          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\15DPI_2.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\STDS0000056\\15DPI_2.h5ad",
           "size_bytes": 506614210,
           "sha256": "a0c7765131e2afed6e15098f55a414ce9b06152c97d2273f117bad252c33bbab",
           "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/15DPI_2.h5ad",
-          "verified_at_utc": "2026-11-24T15:56:10Z"
+          "verified_at_utc": "2026-11-29T09:39:03Z"
         },
         {
           "file": "2DPI_3.h5ad",
-          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\2DPI_3.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\STDS0000056\\2DPI_3.h5ad",
           "size_bytes": 470486722,
           "sha256": "0a343b64005c137028b10d8f34beffda871fe1a6f40dae8877ecf8fb391b3e0b",
           "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/2DPI_3.h5ad",
-          "verified_at_utc": "2026-11-24T15:56:16Z"
+          "verified_at_utc": "2026-11-29T09:39:11Z"
         },
         {
           "file": "15DPI_3.h5ad",
-          "path": "D:\\physwave_paper\\data\\raw\\STDS0000056\\15DPI_3.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\raw\\STDS0000056\\15DPI_3.h5ad",
           "size_bytes": 438026624,
           "sha256": "048bb9e68d98c99885a830cc468ae114ae420aad3786f12d868ff415b5867874",
           "url": "https://ftp.cngb.org/pub/SciRAID/stomics/STDS0000056/stomics/15DPI_3.h5ad",
-          "verified_at_utc": "2026-11-24T15:56:22Z"
+          "verified_at_utc": "2026-11-29T09:39:17Z"
         }
       ],
       "total_download_bytes": 2945509548,
       "sections": [
         {
           "section_id": "STDS0000056_2DPI_1",
-          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_2DPI_1.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\STDS0000056\\STDS0000056_2DPI_1.h5ad",
+          "spatial_calibration": {
+            "obsm_spatial_units": "micrometres",
+            "conversion": "Registered ARTISTA cell positions in DNB grid units x 0.5 um (SS200000147BL_D5)",
+            "chip_serial": "SS200000147BL_D5",
+            "dnb_pitch_um": 0.5,
+            "registration_max_error_grid_units": 1.1368683772161603e-12,
+            "source": "STOmics/geftools 91998d84, utils.cpp parseResolutin",
+            "pixel_axes": [
+              "spatial[:,0] (x)",
+              "spatial[:,1] (y)"
+            ],
+            "counts_source": "layers['counts'] (raw integer counts as deposited)"
+          },
           "n_obs": 7668,
           "n_vars": 27324,
           "counts_total": 39656828.0,
           "counts_nnz": 14125855,
           "median_counts_per_obs": 5083.0,
           "spatial_extent_um": [
-            5681.0,
-            4128.0
+            2840.5,
+            2064.0
           ],
           "spatial_x_um": [
             0.0,
-            5681.0
+            2840.5
           ],
           "spatial_y_um": [
             0.0,
-            4128.0
+            2064.0
           ],
           "cell_types": [
             "CMPN",
@@ -2843,23 +2922,36 @@
         },
         {
           "section_id": "STDS0000056_15DPI_1",
-          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_15DPI_1.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\STDS0000056\\STDS0000056_15DPI_1.h5ad",
+          "spatial_calibration": {
+            "obsm_spatial_units": "micrometres",
+            "conversion": "Registered ARTISTA cell positions in DNB grid units x 0.5 um (FP200000266TR_E2)",
+            "chip_serial": "FP200000266TR_E2",
+            "dnb_pitch_um": 0.5,
+            "registration_max_error_grid_units": 4.3096393862620845e-12,
+            "source": "STOmics/geftools 91998d84, utils.cpp parseResolutin",
+            "pixel_axes": [
+              "spatial[:,0] (x)",
+              "spatial[:,1] (y)"
+            ],
+            "counts_source": "layers['counts'] (raw integer counts as deposited)"
+          },
           "n_obs": 8996,
           "n_vars": 23331,
           "counts_total": 64274951.0,
           "counts_nnz": 16474264,
           "median_counts_per_obs": 7054.0,
           "spatial_extent_um": [
-            5841.9612834368445,
-            4169.718947849043
+            2920.9806417184222,
+            2084.8594739245214
           ],
           "spatial_x_um": [
             0.0,
-            5841.9612834368445
+            2920.9806417184222
           ],
           "spatial_y_um": [
             0.0,
-            4169.718947849043
+            2084.8594739245214
           ],
           "cell_types": [
             "CMPN",
@@ -2884,23 +2976,36 @@
         },
         {
           "section_id": "STDS0000056_2DPI_2",
-          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_2DPI_2.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\STDS0000056\\STDS0000056_2DPI_2.h5ad",
+          "spatial_calibration": {
+            "obsm_spatial_units": "micrometres",
+            "conversion": "Registered ARTISTA cell positions in DNB grid units x 0.5 um (SS200000147BL_D5)",
+            "chip_serial": "SS200000147BL_D5",
+            "dnb_pitch_um": 0.5,
+            "registration_max_error_grid_units": 1.4380373887290168e-12,
+            "source": "STOmics/geftools 91998d84, utils.cpp parseResolutin",
+            "pixel_axes": [
+              "spatial[:,0] (x)",
+              "spatial[:,1] (y)"
+            ],
+            "counts_source": "layers['counts'] (raw integer counts as deposited)"
+          },
           "n_obs": 8192,
           "n_vars": 28365,
           "counts_total": 32584074.0,
           "counts_nnz": 12736014,
           "median_counts_per_obs": 3880.0,
           "spatial_extent_um": [
-            5621.0,
-            4504.0
+            2810.5,
+            2252.0
           ],
           "spatial_x_um": [
             0.0,
-            5621.0
+            2810.5
           ],
           "spatial_y_um": [
             0.0,
-            4504.0
+            2252.0
           ],
           "cell_types": [
             "CMPN",
@@ -2924,23 +3029,36 @@
         },
         {
           "section_id": "STDS0000056_15DPI_2",
-          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_15DPI_2.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\STDS0000056\\STDS0000056_15DPI_2.h5ad",
+          "spatial_calibration": {
+            "obsm_spatial_units": "micrometres",
+            "conversion": "Registered ARTISTA cell positions in DNB grid units x 0.5 um (FP200000266TR_E3)",
+            "chip_serial": "FP200000266TR_E3",
+            "dnb_pitch_um": 0.5,
+            "registration_max_error_grid_units": 1.1746661905899136e-11,
+            "source": "STOmics/geftools 91998d84, utils.cpp parseResolutin",
+            "pixel_axes": [
+              "spatial[:,0] (x)",
+              "spatial[:,1] (y)"
+            ],
+            "counts_source": "layers['counts'] (raw integer counts as deposited)"
+          },
           "n_obs": 9639,
           "n_vars": 23885,
           "counts_total": 52934601.0,
           "counts_nnz": 17773154,
           "median_counts_per_obs": 5404.0,
           "spatial_extent_um": [
-            5846.8859492140855,
-            4835.4464987292795
+            2923.4429746070427,
+            2417.7232493646397
           ],
           "spatial_x_um": [
             0.0,
-            5846.8859492140855
+            2923.4429746070427
           ],
           "spatial_y_um": [
             0.0,
-            4835.4464987292795
+            2417.7232493646397
           ],
           "cell_types": [
             "CMPN",
@@ -2967,23 +3085,36 @@
         },
         {
           "section_id": "STDS0000056_2DPI_3",
-          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_2DPI_3.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\STDS0000056\\STDS0000056_2DPI_3.h5ad",
+          "spatial_calibration": {
+            "obsm_spatial_units": "micrometres",
+            "conversion": "Registered ARTISTA cell positions in DNB grid units x 0.5 um (SS200000147BL_D4)",
+            "chip_serial": "SS200000147BL_D4",
+            "dnb_pitch_um": 0.5,
+            "registration_max_error_grid_units": 8.198074455012805e-13,
+            "source": "STOmics/geftools 91998d84, utils.cpp parseResolutin",
+            "pixel_axes": [
+              "spatial[:,0] (x)",
+              "spatial[:,1] (y)"
+            ],
+            "counts_source": "layers['counts'] (raw integer counts as deposited)"
+          },
           "n_obs": 8738,
           "n_vars": 28371,
           "counts_total": 42842212.0,
           "counts_nnz": 14083670,
           "median_counts_per_obs": 4835.0,
           "spatial_extent_um": [
-            5580.0,
-            4743.0
+            2790.0,
+            2371.5
           ],
           "spatial_x_um": [
             0.0,
-            5580.0
+            2790.0
           ],
           "spatial_y_um": [
             0.0,
-            4743.0
+            2371.5
           ],
           "cell_types": [
             "CMPN",
@@ -3008,23 +3139,36 @@
         },
         {
           "section_id": "STDS0000056_15DPI_3",
-          "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_15DPI_3.h5ad",
+          "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\STDS0000056\\STDS0000056_15DPI_3.h5ad",
+          "spatial_calibration": {
+            "obsm_spatial_units": "micrometres",
+            "conversion": "Registered ARTISTA cell positions in DNB grid units x 0.5 um (FP200000266TR_E4)",
+            "chip_serial": "FP200000266TR_E4",
+            "dnb_pitch_um": 0.5,
+            "registration_max_error_grid_units": 6.323750511498487e-12,
+            "source": "STOmics/geftools 91998d84, utils.cpp parseResolutin",
+            "pixel_axes": [
+              "spatial[:,0] (x)",
+              "spatial[:,1] (y)"
+            ],
+            "counts_source": "layers['counts'] (raw integer counts as deposited)"
+          },
           "n_obs": 9676,
           "n_vars": 22297,
           "counts_total": 38437298.0,
           "counts_nnz": 13435152,
           "median_counts_per_obs": 3904.0,
           "spatial_extent_um": [
-            6207.0735845748295,
-            5241.688738956162
+            3103.5367922874148,
+            2620.844369478081
           ],
           "spatial_x_um": [
             0.0,
-            6207.0735845748295
+            3103.5367922874148
           ],
           "spatial_y_um": [
             0.0,
-            5241.688738956162
+            2620.844369478081
           ],
           "cell_types": [
             "CMPN",
@@ -3052,10 +3196,10 @@
         }
       ],
       "combined": {
-        "path": "D:\\physwave_paper\\data\\processed\\STDS0000056\\STDS0000056_cohort.h5ad",
+        "path": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\processed\\STDS0000056\\STDS0000056_cohort.h5ad",
         "n_obs": 52909,
         "n_vars": 33287,
-        "size_bytes": 505628534
+        "size_bytes": 505626041
       },
       "cell_type_available": true,
       "failures": []

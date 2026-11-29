@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-24T17:21:29Z",
+  "generated_at_utc": "2026-11-29T09:42:48Z",
   "schema": "phase3_baselines_v1",
   "suite": "python_baselines (Moran, variogram, pseudobulk eBayes/NB-GLM, naive spot Wilcoxon, KMeans domain interaction)",
   "cohort_order": [
@@ -24,9 +24,9 @@
       "spatial_genefilter": {
         "genes_tested": 150,
         "radii_um": [
-          126.713,
-          253.425,
-          506.851
+          149.399,
+          298.799,
+          597.598
         ],
         "tile_um": null,
         "n_cells_spatial_used": 25293
@@ -35,9 +35,9 @@
         "n_test": 22864,
         "n_fdr05_ebayes": 689,
         "n_fdr05_nbglm": 0,
-        "elapsed_sec": 1.42,
+        "elapsed_sec": 1.63,
         "case_label": "AD",
-        "runtime_sec": 1.42
+        "runtime_sec": 1.63
       },
       "modules": {
         "moran": {
@@ -45,11 +45,11 @@
           "n_fdr05": 0,
           "n_fdr05_patient_parametric": 0,
           "permutation_p_floor": 0.142857,
-          "elapsed_sec": 1.31,
+          "elapsed_sec": 1.46,
           "radii_um": [
-            126.713,
-            253.425,
-            506.851
+            149.399,
+            298.799,
+            597.598
           ],
           "permutation": {
             "mode": "exact",
@@ -58,42 +58,42 @@
           },
           "case_label": "AD",
           "composition_residualized": true,
-          "runtime_sec": 1.31
+          "runtime_sec": 1.46
         },
         "variogram": {
           "n_test": 600,
           "n_fdr05": 0,
           "n_fdr05_patient_parametric": 0,
-          "elapsed_sec": 3.41,
-          "max_lag_um": 506.8509625242795,
+          "elapsed_sec": 4.13,
+          "max_lag_um": 597.597707517747,
           "n_bins": 4,
           "case_label": "AD",
-          "runtime_sec": 3.41
+          "runtime_sec": 4.13
         },
         "pseudobulk": {
           "n_test": 22864,
           "n_fdr05_ebayes": 689,
           "n_fdr05_nbglm": 0,
-          "elapsed_sec": 1.42,
+          "elapsed_sec": 1.63,
           "case_label": "AD",
-          "runtime_sec": 1.42
+          "runtime_sec": 1.63
         },
         "naive": {
           "n_test": 450,
           "n_genes_spot_wilcoxon": 150,
           "n_fdr05_spot": 137,
           "n_fdr05_section_moran": 0,
-          "elapsed_sec": 2.79,
-          "runtime_sec": 2.79
+          "elapsed_sec": 2.82,
+          "runtime_sec": 2.82
         },
         "domain": {
           "n_test": 150,
           "n_fdr05": 140,
-          "elapsed_sec": 1.04,
+          "elapsed_sec": 0.74,
           "k_domains": 5,
           "n_patients_used": 6,
           "dropped_patients": 0,
-          "runtime_sec": 1.04
+          "runtime_sec": 0.74
         }
       },
       "naive_calibration": {
@@ -228,10 +228,10 @@
           "direction": "down_in_case"
         }
       ],
-      "runtime_sec_total": 11.79,
+      "runtime_sec_total": 13.12,
       "peak_rss_mb": null,
-      "output_dir": "D:\\physwave_paper\\data\\derived\\baselines_GSE220442",
-      "source": "D:\\physwave_paper\\data\\derived\\baselines_GSE220442\\summary.json"
+      "output_dir": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\derived\\baselines_GSE220442",
+      "source": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\derived\\baselines_GSE220442\\summary.json"
     },
     "GSE346380": {
       "platform": "CosMx SMI (NanoString)",
@@ -454,8 +454,8 @@
       ],
       "runtime_sec_total": 20.04,
       "peak_rss_mb": null,
-      "output_dir": "D:\\physwave_paper\\data\\derived\\baselines_GSE346380",
-      "source": "D:\\physwave_paper\\data\\derived\\baselines_GSE346380\\summary.json"
+      "output_dir": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\derived\\baselines_GSE346380",
+      "source": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\derived\\baselines_GSE346380\\summary.json"
     },
     "GSE348499": {
       "platform": "Xenium (10x, 5K panel)",
@@ -679,8 +679,8 @@
       ],
       "runtime_sec_total": 94.57,
       "peak_rss_mb": 1126.8,
-      "output_dir": "D:\\physwave_paper\\data\\derived\\baselines_GSE348499",
-      "source": "D:\\physwave_paper\\data\\derived\\baselines_GSE348499\\summary.json"
+      "output_dir": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\derived\\baselines_GSE348499",
+      "source": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\derived\\baselines_GSE348499\\summary.json"
     },
     "STDS0000056": {
       "platform": "Stereo-seq (BGI)",
@@ -724,9 +724,9 @@
         "moran": {
           "n_test": 900,
           "n_fdr05": 0,
-          "n_fdr05_patient_parametric": 2,
+          "n_fdr05_patient_parametric": 1,
           "permutation_p_floor": 0.142857,
-          "elapsed_sec": 9.29,
+          "elapsed_sec": 31.3,
           "radii_um": [
             75.0,
             200.0,
@@ -739,35 +739,35 @@
           },
           "case_label": "15DPI",
           "composition_residualized": true,
-          "runtime_sec": 9.29
+          "runtime_sec": 31.3
         },
         "variogram": {
           "n_test": 1800,
           "n_fdr05": 0,
-          "n_fdr05_patient_parametric": 260,
-          "elapsed_sec": 13.48,
+          "n_fdr05_patient_parametric": 163,
+          "elapsed_sec": 15.85,
           "max_lag_um": 500.0,
           "n_bins": 6,
           "case_label": "15DPI",
-          "runtime_sec": 13.48
+          "runtime_sec": 15.85
         },
         "naive": {
           "n_test": 900,
           "n_genes_spot_wilcoxon": 300,
           "n_fdr05_spot": 289,
-          "n_fdr05_section_moran": 1,
-          "elapsed_sec": 11.92,
+          "n_fdr05_section_moran": 79,
+          "elapsed_sec": 35.93,
           "n_spots_used": 52909,
-          "runtime_sec": 11.92
+          "runtime_sec": 35.93
         },
         "domain": {
           "n_test": 300,
           "n_fdr05": 0,
-          "elapsed_sec": 0.82,
+          "elapsed_sec": 0.77,
           "k_domains": 5,
           "n_patients_used": 6,
           "dropped_patients": 0,
-          "runtime_sec": 0.82
+          "runtime_sec": 0.77
         }
       },
       "naive_calibration": {
@@ -902,10 +902,10 @@
           "direction": "up_in_case"
         }
       ],
-      "runtime_sec_total": 60.43,
-      "peak_rss_mb": 696.0,
-      "output_dir": "D:\\physwave_paper\\data\\derived\\baselines_STDS0000056",
-      "source": "D:\\physwave_paper\\data\\derived\\baselines_STDS0000056\\summary.json"
+      "runtime_sec_total": 107.4,
+      "peak_rss_mb": 1089.9,
+      "output_dir": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\derived\\baselines_STDS0000056",
+      "source": "E:\\各种论文抽卡\\PhysWave_NCS\\data\\derived\\baselines_STDS0000056\\summary.json"
     }
   },
   "platform_table": [
@@ -921,9 +921,9 @@
       "n_cells_spatial_used": 25293,
       "genes_spatial": 150,
       "radii_um": [
-        126.713,
-        253.425,
-        506.851
+        149.399,
+        298.799,
+        597.598
       ],
       "pseudobulk_genes_tested": 22864,
       "moran_fdr05": 0,
@@ -938,7 +938,7 @@
       "naive_section_moran_fdr05": 0,
       "naive_fpr": 0.935,
       "patient_fpr": 0.025,
-      "runtime_sec": 11.79,
+      "runtime_sec": 13.12,
       "peak_rss_mb": null
     },
     {
@@ -1023,148 +1023,148 @@
       ],
       "pseudobulk_genes_tested": 18804,
       "moran_fdr05": 0,
-      "moran_patient_t_fdr05": 2,
+      "moran_patient_t_fdr05": 1,
       "variogram_fdr05": 0,
-      "variogram_patient_t_fdr05": 260,
+      "variogram_patient_t_fdr05": 163,
       "pseudobulk_ebayes_fdr05": 9086,
       "pseudobulk_nbglm_fdr05": 4307,
       "domain_fdr05": 0,
       "naive_spot_fdr05": 289,
       "naive_spot_n_genes": 300,
-      "naive_section_moran_fdr05": 1,
+      "naive_section_moran_fdr05": 79,
       "naive_fpr": 0.935,
       "patient_fpr": 0.025,
-      "runtime_sec": 60.43,
-      "peak_rss_mb": 696.0
+      "runtime_sec": 107.4,
+      "peak_rss_mb": 1089.9
     }
   ],
   "physwave_reference": {
     "GSE220442": {
-      "source": "D:\\physwave_paper\\results\\ad_gse220442_summary.json",
+      "source": "E:\\各种论文抽卡\\PhysWave_NCS\\results\\ad_gse220442_summary.json",
       "genes": 2512,
       "band_stats": {
         "250.0": {
-          "p_lt_005": 31,
-          "p_lt_001": 1,
+          "p_lt_005": 33,
+          "p_lt_001": 0,
           "fdr_lt_010": 0,
           "fdr_lt_005": 0
         },
         "600.0": {
-          "p_lt_005": 42,
-          "p_lt_001": 8,
+          "p_lt_005": 53,
+          "p_lt_001": 5,
           "fdr_lt_010": 0,
           "fdr_lt_005": 0
         },
         "1400.0": {
-          "p_lt_005": 57,
-          "p_lt_001": 8,
+          "p_lt_005": 51,
+          "p_lt_001": 5,
           "fdr_lt_010": 0,
           "fdr_lt_005": 0
         }
       },
       "eb_top_30_first5": [
         {
-          "gene": "RPL13",
+          "gene": "MORF4L1",
           "n_case": 3.0,
           "n_ctrl": 3.0,
           "assignments": 20.0,
-          "effect": 3.5853858768276208,
-          "t": 6.013467473193481,
+          "effect": 1.2393870901319077,
+          "t": 8.109238898282848,
           "p": 0.1,
-          "eb_t": 6.611263921200783,
-          "eb_p": 0.0012321554158638743,
-          "eb_prior_df": 0.9560160740645101,
-          "eb_prior_variance": 0.055932956728802746,
+          "eb_t": 6.847180082724377,
+          "eb_p": 0.0010393557612673405,
+          "eb_prior_df": 0.9698763392672921,
+          "eb_prior_variance": 0.1073250833750502,
           "eb_residual_df": 4.0,
-          "eb_posterior_variance": 0.4411579164053423,
+          "eb_posterior_variance": 0.04914526656741705,
           "exact": true,
-          "bh": 0.7520958083832335,
+          "bh": 0.7218390804597702,
           "holm": 1.0,
-          "eb_bh": 0.754583429265147,
+          "eb_bh": 0.7461729260713734,
           "eb_holm": 1.0,
           "wavelength": 600.0
         },
         {
-          "gene": "MT-ATP8",
+          "gene": "PEBP1",
           "n_case": 3.0,
           "n_ctrl": 3.0,
           "assignments": 20.0,
-          "effect": -0.9305178635084295,
-          "t": -5.534623002132511,
+          "effect": -4.180337289247133,
+          "t": -5.989952490192751,
           "p": 0.1,
-          "eb_t": -6.083319997209794,
-          "eb_p": 0.0018191200575749824,
-          "eb_prior_df": 0.9333537212920635,
-          "eb_prior_variance": 0.003795096489630407,
+          "eb_t": -6.560939279649938,
+          "eb_p": 0.001261949810169005,
+          "eb_prior_df": 0.9698763392672921,
+          "eb_prior_variance": 0.1073250833750502,
           "eb_residual_df": 4.0,
-          "eb_posterior_variance": 0.035096140887053644,
+          "eb_posterior_variance": 0.6089503302794302,
           "exact": true,
-          "bh": 0.9035971223021584,
+          "bh": 0.7218390804597702,
           "holm": 1.0,
-          "eb_bh": 0.8306335310253857,
+          "eb_bh": 0.7461729260713734,
+          "eb_holm": 1.0,
+          "wavelength": 600.0
+        },
+        {
+          "gene": "ATP1A3",
+          "n_case": 3.0,
+          "n_ctrl": 3.0,
+          "assignments": 20.0,
+          "effect": -0.15660666012874036,
+          "t": -21.729725776596776,
+          "p": 0.1,
+          "eb_t": -5.47487133211143,
+          "eb_p": 0.0028711929040794266,
+          "eb_prior_df": 0.9425799919992978,
+          "eb_prior_variance": 0.006105120950409267,
+          "eb_residual_df": 4.0,
+          "eb_posterior_variance": 0.00122733715098293,
+          "exact": true,
+          "bh": 0.910144927536232,
+          "holm": 1.0,
+          "eb_bh": 0.8270011735084117,
           "eb_holm": 1.0,
           "wavelength": 1400.0
         },
         {
-          "gene": "RPS7",
+          "gene": "GDI1",
           "n_case": 3.0,
           "n_ctrl": 3.0,
           "assignments": 20.0,
-          "effect": -0.5982523189589212,
-          "t": -5.123432442458274,
+          "effect": -0.4704686208589671,
+          "t": -4.32988936838207,
           "p": 0.1,
-          "eb_t": -5.570547621541428,
-          "eb_p": 0.002678551987197855,
-          "eb_prior_df": 0.9333537212920635,
-          "eb_prior_variance": 0.003795096489630407,
+          "eb_t": -4.628744637314495,
+          "eb_p": 0.005856740903210112,
+          "eb_prior_df": 0.9425799919992978,
+          "eb_prior_variance": 0.006105120950409267,
           "eb_residual_df": 4.0,
-          "eb_posterior_variance": 0.017300723205897848,
+          "eb_posterior_variance": 0.015496233075462579,
           "exact": true,
-          "bh": 0.9035971223021584,
+          "bh": 0.910144927536232,
           "holm": 1.0,
-          "eb_bh": 0.8306335310253857,
+          "eb_bh": 0.8270011735084117,
           "eb_holm": 1.0,
           "wavelength": 1400.0
         },
         {
-          "gene": "ITM2B",
+          "gene": "UBE2D3",
           "n_case": 3.0,
           "n_ctrl": 3.0,
           "assignments": 20.0,
-          "effect": -1.0857121308268938,
-          "t": -4.8999532024328945,
+          "effect": -0.15344474075833817,
+          "t": -6.62417814181786,
           "p": 0.1,
-          "eb_t": -5.409255803420677,
-          "eb_p": 0.0030425242793368896,
-          "eb_prior_df": 0.9333537212920635,
-          "eb_prior_variance": 0.003795096489630407,
+          "eb_t": -4.410414234208094,
+          "eb_p": 0.007143972383279138,
+          "eb_prior_df": 0.9425799919992978,
+          "eb_prior_variance": 0.006105120950409267,
           "eb_residual_df": 4.0,
-          "eb_posterior_variance": 0.0604290268279052,
+          "eb_posterior_variance": 0.0018156683049184198,
           "exact": true,
-          "bh": 0.9035971223021584,
+          "bh": 0.910144927536232,
           "holm": 1.0,
-          "eb_bh": 0.8306335310253857,
-          "eb_holm": 1.0,
-          "wavelength": 1400.0
-        },
-        {
-          "gene": "RPL29",
-          "n_case": 3.0,
-          "n_ctrl": 3.0,
-          "assignments": 20.0,
-          "effect": 0.30132558199293996,
-          "t": 4.7640835835395885,
-          "p": 0.1,
-          "eb_t": 4.938902965837924,
-          "eb_p": 0.004487159308520088,
-          "eb_prior_df": 0.9333537212920635,
-          "eb_prior_variance": 0.003795096489630407,
-          "eb_residual_df": 4.0,
-          "eb_posterior_variance": 0.00558344547944432,
-          "exact": true,
-          "bh": 0.9035971223021584,
-          "holm": 1.0,
-          "eb_bh": 0.8306335310253857,
+          "eb_bh": 0.8270011735084117,
           "eb_holm": 1.0,
           "wavelength": 1400.0
         }
@@ -1173,27 +1173,29 @@
     "GSE346380": {
       "available": true,
       "files": [
-        "D:\\physwave_paper\\results\\cosmx_gse346380_explorer.json",
-        "D:\\physwave_paper\\results\\cosmx_gse346380_physwave.json",
-        "D:\\physwave_paper\\results\\cosmx_gse346380_summary.json"
+        "E:\\各种论文抽卡\\PhysWave_NCS\\results\\cosmx_gse346380_explorer.json",
+        "E:\\各种论文抽卡\\PhysWave_NCS\\results\\cosmx_gse346380_physwave.json",
+        "E:\\各种论文抽卡\\PhysWave_NCS\\results\\cosmx_gse346380_summary.json"
       ],
       "note": "Phase-3 PhysWave GSE346380 results present in results/."
     },
     "GSE348499": {
       "available": true,
       "files": [
-        "D:\\physwave_paper\\results\\xenium_gse348499_explorer.json",
-        "D:\\physwave_paper\\results\\xenium_gse348499_physwave.json",
-        "D:\\physwave_paper\\results\\xenium_gse348499_summary.json"
+        "E:\\各种论文抽卡\\PhysWave_NCS\\results\\v2_gse348499_full44_manifest.json",
+        "E:\\各种论文抽卡\\PhysWave_NCS\\results\\xenium_gse348499_explorer.json",
+        "E:\\各种论文抽卡\\PhysWave_NCS\\results\\xenium_gse348499_physwave.json",
+        "E:\\各种论文抽卡\\PhysWave_NCS\\results\\xenium_gse348499_summary.json"
       ],
       "note": "Phase-3 PhysWave GSE348499 results present in results/."
     },
     "STDS0000056": {
       "available": true,
       "files": [
-        "D:\\physwave_paper\\results\\stereoseq_stds0000056_explorer.json",
-        "D:\\physwave_paper\\results\\stereoseq_stds0000056_physwave.json",
-        "D:\\physwave_paper\\results\\stereoseq_stds0000056_summary.json"
+        "E:\\各种论文抽卡\\PhysWave_NCS\\results\\stereoseq_stds0000056_calibration.json",
+        "E:\\各种论文抽卡\\PhysWave_NCS\\results\\stereoseq_stds0000056_explorer.json",
+        "E:\\各种论文抽卡\\PhysWave_NCS\\results\\stereoseq_stds0000056_physwave.json",
+        "E:\\各种论文抽卡\\PhysWave_NCS\\results\\stereoseq_stds0000056_summary.json"
       ],
       "note": "Phase-3 PhysWave STDS0000056 results present in results/."
     }
@@ -1202,5 +1204,5 @@
   "permutation_resolution_note": "For balanced two-sided designs with complement symmetry, exact randomization p-value floors are 2/20 = 0.10 (3v3) and 2/924 = 0.002165 (6v6), as implemented in PhysWave. The Python baseline helper retains add-one smoothing (b+1)/(M+1) after exhaustive enumeration, yielding floors 3/21 = 0.142857 (3v3) and 3/925 = 0.003243 (6v6). Moran BH adjustment is applied per radius across genes. Naive spot Wilcoxon counts are deduplicated per gene.",
   "domain_proxy_note": "The domain-interaction proxy runs KMeans on each section's spatial coordinates independently, so domain indices are not aligned across patients. Its F-test therefore captures condition x spatial-domain profile shape but can also pick up arbitrary label geometry differences between slides; treat domain hits as a screening proxy, not a calibrated spatial-domain test.",
   "naive_calibration_note": "null_calibration_demo simulates a strict null with patient-level shifts (6 patients, 2 sections each, tau=1.2). The pooled naive spot Wilcoxon treats patient shifts as independent spot evidence, so its FPR is far above alpha; the patient-level pseudobulk test is calibrated near alpha.",
-  "driver_peak_rss_mb": 1127.1
+  "driver_peak_rss_mb": 1089.9
 }

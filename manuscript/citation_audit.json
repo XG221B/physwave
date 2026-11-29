@@ -168,6 +168,30 @@
     "title": "Ecotypes of triple-negative breast cancer in response to chemotherapy"
   },
   {
+    "key": "peng2026luad",
+    "doi": "10.1016/j.ccell.2025.10.004",
+    "status": "VERIFIED",
+    "year": 2026,
+    "journal": "Cancer Cell",
+    "title": "Multimodal spatial-omics reveal co-evolution of alveolar progenitors and proinflammatory niches in progression of lung precursor lesions"
+  },
+  {
+    "key": "zhu2022luad",
+    "doi": "10.1038/s12276-022-00896-9",
+    "status": "VERIFIED",
+    "year": 2022,
+    "journal": "Experimental & Molecular Medicine",
+    "title": "Delineating the dynamic evolution from preneoplasia to invasive lung adenocarcinoma by integrating single-cell RNA sequencing and spatial transcriptomics"
+  },
+  {
+    "key": "takano2024luad",
+    "doi": "10.1038/s41467-024-54671-7",
+    "status": "VERIFIED",
+    "year": 2024,
+    "journal": "Nature Communications",
+    "title": "Spatially resolved gene expression profiling of tumor microenvironment reveals key steps of lung adenocarcinoma development"
+  },
+  {
     "key": "holm1979",
     "doi": "JSTOR:4615733",
     "status": "VERIFIED",

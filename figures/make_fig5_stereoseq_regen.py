@@ -1,5 +1,5 @@
 """Generate Figure 5: Stereo-seq Axolotl Brain Regeneration (STDS0000056, 52,909 cells, 26 author cell types).
-Reads 100% real measured outputs from D:/physwave_paper/results/stereoseq_stds0000056_*.json.
+Reads 100% real measured outputs from results/stereoseq_stds0000056_*.json.
 """
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from matplotlib.transforms import blended_transform_factory
 
 from plot_style import PALETTE, apply_pub_style, save_figure
 
@@ -51,15 +52,15 @@ def main() -> None:
     ax_a.set_xticks(xa)
     ax_a.set_xticklabels(["150 µm\n(micro)", "400 µm\n(meso)", "1,000 µm\n(macro)"])
     ax_a.set_ylabel(r"26-cell-type composition share $E_{\mathrm{comp}}/E_{\mathrm{tot}}$ (%)")
-    ax_a.set_ylim(0, 52)
+    ax_a.set_ylim(0, max(qs[:, 4])*1.18)
     ax_a.set_title("a   Exact 26-cell-type composition split", loc="left", fontsize=8.3)
     ax_a.legend(loc="upper left", fontsize=5.8, frameon=True, facecolor="white", edgecolor="#E5E7EB")
 
-    # --- Panel B: Multi-Scale EB Remodeling Volcano (22 FDR < 0.05 genes!) ---
+    # Panel B displays the smallest band-wise adjusted value for each gene.
     ax_b = fig.add_subplot(gs[0, 1])
     en_bands = pd.DataFrame(sfull["primary"]["energy"]["bands"])
     # Take best EB BH per gene across the 3 wavelengths
-    best = en_bands.sort_values("eb_p").drop_duplicates("gene").copy()
+    best = en_bands.sort_values(["eb_bh", "eb_p", "wavelength"]).drop_duplicates("gene").copy()
     bx = best["eb_t"].to_numpy(float)
     by = -np.log10(np.clip(best["eb_bh"].to_numpy(float), 1e-6, 1.0))
     sig = best["eb_bh"] < 0.05
@@ -72,24 +73,18 @@ def main() -> None:
     ax_b.axhline(-np.log10(0.05), color="#111827", ls="--", lw=0.85, label="EB BH-FDR = 0.05")
     ax_b.axvline(0.0, color="#94A3B8", ls=":", lw=0.8)
 
-    # Annotate top FDR-significant genes cleanly inside axes
-    top_sig = best[sig].sort_values("eb_bh").head(6)
-    offsets = [(-13.5, -0.10), (-9.0, 0.36), (3.5, 0.48), (3.0, 0.14), (2.5, -0.35), (3.0, -0.32)]
-    for (_, row), (dx, dy) in zip(top_sig.iterrows(), offsets):
-        lbl = _short_gene(row["gene"])
-        gx = float(row["eb_t"])
-        gy = -np.log10(max(float(row["eb_bh"]), 1e-6))
-        ax_b.annotate(
-            lbl, xy=(gx, gy), xytext=(gx + dx, gy + dy),
-            fontsize=5.6, fontweight="bold", color=PALETTE["dark"],
-            arrowprops=dict(arrowstyle="-", color="#94A3B8", lw=0.5),
-        )
-    ax_b.set_xlim(-22, 46)
-    ax_b.set_xlabel(r"PhysWave HF-nugget $t_{\mathrm{EB}}$ (15 DPI − 2 DPI)")
-    ax_b.set_ylabel(r"$-\log_{10}(\mathrm{EB\ BH\text{-}FDR})$")
-    ax_b.set_ylim(-0.05, 4.15)
-    ax_b.set_title("b   22 per-scale FDR<0.05 genes (26-type adj.)", loc="left", fontsize=8.3)
-    ax_b.legend(loc="upper left", fontsize=5.5, frameon=True, facecolor="white", edgecolor="#E5E7EB")
+    strongest = best.loc[best.eb_bh.idxmin()]
+    ax_b.annotate(_short_gene(strongest.gene), (strongest.eb_t, -np.log10(strongest.eb_bh)),
+                  xytext=(5, 2), textcoords="offset points", fontsize=6.2, color=PALETTE["dark"])
+    ax_b.set_xscale("symlog", linthresh=10)
+    ax_b.set_xlim(bx.min()*1.65, bx.max()*1.4)
+    ticks = [v for v in (-100, -30, -10, 0, 10, 30, 100) if bx.min() <= v <= bx.max()]
+    ax_b.set_xticks(ticks, [str(v) for v in ticks])
+    ax_b.set_xlabel(r"Moderated $t$, 15 vs 2 DPI (symmetric log scale)")
+    ax_b.set_ylabel(r"$-\log_{10}$(smallest band-wise BH $q$)")
+    ax_b.set_ylim(-0.05, max(by)*1.18)
+    ax_b.set_title(f"b   Band-wise BH discoveries ({int(sig.sum())} genes)", loc="left", fontsize=8.3)
+    ax_b.legend(loc="upper right", fontsize=5.5, frameon=True, facecolor="white", edgecolor="#E5E7EB")
 
     # --- Panel C: Fine-vs-Coarse Scale Shift (150 vs 1,000 um) ---
     ax_c = fig.add_subplot(gs[1, 0])
@@ -98,33 +93,26 @@ def main() -> None:
     fy = -np.log10(np.clip(fvc["eb_p"].to_numpy(float), 1e-7, 1.0))
     sig_f = fvc["eb_p"] < 0.01
     ax_c.scatter(fx[~sig_f], fy[~sig_f], s=6, color="#CBD5E1", alpha=0.55, rasterized=True)
-    ax_c.scatter(fx[sig_f & (fx > 0)], fy[sig_f & (fx > 0)], s=16, color=PALETTE["case"], label="150 µm micro-shift")
-    ax_c.scatter(fx[sig_f & (fx < 0)], fy[sig_f & (fx < 0)], s=16, color=PALETTE["physwave"], label="1,000 µm macro-shift")
+    ax_c.scatter(fx[sig_f & (fx > 0)], fy[sig_f & (fx > 0)], s=16, color=PALETTE["case"], label="Fine minus coarse > 0")
+    ax_c.scatter(fx[sig_f & (fx < 0)], fy[sig_f & (fx < 0)], s=16, color=PALETTE["physwave"], label="Fine minus coarse < 0")
     ax_c.axhline(-np.log10(0.01), color="#64748B", ls="--", lw=0.8)
     ax_c.axvline(0.0, color="#94A3B8", ls=":", lw=0.8)
 
-    top_fvc = fvc.sort_values("eb_p").head(6)
-    f_offsets = [(-9.0, -0.15), (2.2, 0.22), (2.0, -0.35), (2.2, 0.28), (2.2, -0.45), (2.0, 0.25)]
-    for (_, row), (dx, dy) in zip(top_fvc.iterrows(), f_offsets):
-        lbl = _short_gene(row["gene"])
-        gx, gy = float(row["eb_t"]), -np.log10(max(float(row["eb_p"]), 1e-7))
-        ax_c.annotate(
-            lbl, xy=(gx, gy), xytext=(gx + dx, gy + dy),
-            fontsize=5.6, fontweight="bold", color=PALETTE["dark"],
-            arrowprops=dict(arrowstyle="-", color="#94A3B8", lw=0.5),
-        )
-    ax_c.set_xlim(-14, 28)
-    ax_c.set_xlabel(r"Fine-vs-coarse $t_{\mathrm{EB}}$ (150 vs. 1,000 $\mu$m)")
-    ax_c.set_ylabel(r"$-\log_{10}(p_{\mathrm{EB}})$")
-    ax_c.set_ylim(-0.05, 6.5)
-    ax_c.set_title("c   Regeneration scale shift (15 vs 2 DPI)", loc="left", fontsize=8.3)
+    marker = fvc.loc[fvc.gene.str.contains("AMEX60DD004419")].iloc[0]
+    ax_c.annotate("PIDD1", (marker.eb_t, -np.log10(marker.eb_p)), xytext=(10, -12),
+                  textcoords="offset points", fontsize=6.2,
+                  arrowprops=dict(arrowstyle="-", lw=.6, color=PALETTE["neutral"]))
+    ax_c.set_xlabel(r"Fine-minus-coarse $t_{\mathrm{EB}}$ (150 vs 1,000 $\mu$m)")
+    ax_c.set_ylabel(r"$-\log_{10}$(nominal $p_{\mathrm{EB}}$)")
+    ax_c.set_ylim(-0.05, max(fy)*1.22)
+    ax_c.set_title("c   Direct scale contrast (15 vs 2 DPI)", loc="left", fontsize=8.3)
     ax_c.legend(loc="upper left", fontsize=5.6, frameon=True, facecolor="white", edgecolor="#E5E7EB")
 
     # --- Panel D: Real Stereo-seq Representative Spatial Maps (2 DPI vs 15 DPI, PIDD1) ---
     gs_d = gs[1, 1].subgridspec(1, 2, wspace=0.10)
     reps = ssum["representative_sections"]
     avail_genes = list(reps[0]["gene_cp10k"].keys())
-    plot_gene = next((g for g in avail_genes if "PIDD1" in g), avail_genes[0])
+    plot_gene = next(g for g in avail_genes if "AMEX60DD004419" in g)
     all_vals = np.concatenate([np.log1p(np.asarray(r["gene_cp10k"][plot_gene], dtype=float)) for r in reps])
     vmin, vmax = float(np.percentile(all_vals, 5)), float(np.percentile(all_vals, 98))
 
@@ -135,7 +123,12 @@ def main() -> None:
         vals = np.log1p(np.asarray(rep["gene_cp10k"][plot_gene], dtype=float))
         sc = ax_s.scatter(xy[:, 0], xy[:, 1], c=vals, cmap="viridis", vmin=vmin, vmax=vmax, s=6.5, linewidths=0, rasterized=True)
         ax_s.set_aspect("equal")
-        ax_s.invert_yaxis()
+        height = np.ptp(xy[:, 1])
+        ax_s.set_ylim(xy[:, 1].max()+.23*height, xy[:, 1].min()-.05*height)
+        transform = blended_transform_factory(ax_s.transData, ax_s.transAxes)
+        left = ax_s.get_xlim()[0] + .06 * np.ptp(ax_s.get_xlim())
+        ax_s.plot([left, left+.5], [.045, .045], transform=transform, color="black", lw=1.5)
+        ax_s.text(left+.25, .075, "0.5 mm", ha="center", transform=transform, fontsize=5.5)
         ax_s.set_xticks([])
         ax_s.set_yticks([])
         for sp in ax_s.spines.values():

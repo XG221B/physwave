@@ -549,7 +549,8 @@ def run_cohort(ds):
                     comp_share="ratio of equal-section mean E_comp to equal-section mean E_tot per gene and scale; quantiles across genes with positive total",
                     composition={A:"section-local marker-free NMF rank 6 proxy",B:"exact author cell_type proportions per tile",C:"section-local marker-free NMF rank 5 proxy"}[ds])
     if ds==B:
-        metadata.update(cell_types=types, coordinate_caveat="Deposited spatial units assumed micrometres in staging; physical scale calibration unverified.")
+        metadata.update(cell_types=types, coordinate_calibration="Registered ARTISTA coordinates x 0.5 um per DNB for SS2 and FP2 chips.",
+                        condition_caveat="Time points have different chip series. Independent animal identities are unavailable; contrasts describe the six sections.")
     if ds==C:
         metadata.update(condition_caveat="Six spatial sections from one unannotated merged GEO slide. LUAD/Normal were inferred using markers. Independent donor identity is unverified; permutations are descriptive section-level comparisons.")
     if ds==A:
@@ -596,6 +597,8 @@ def run_cohort(ds):
     view["metadata"] = metadata
     if previews:
         top = list(dict.fromkeys(row["gene"] for row in summary["energy"]["eb_band_top"]))[:5]
+        if ds == B and "PIDD1 | AMEX60DD004419" not in top:
+            top.append("PIDD1 | AMEX60DD004419")
         for preview in previews:
             values = preview.pop("gene_cp10k")
             preview["gene_cp10k"] = {g:values[g].tolist() for g in top}

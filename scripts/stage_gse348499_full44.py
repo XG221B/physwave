@@ -31,7 +31,7 @@ Usage
     python scripts/stage_gse348499_full44.py
     python scripts/stage_gse348499_full44.py --verify   # verify existing output only
 
-All paths resolve against ``PHYSWAVE_ROOT`` (default ``D:\\physwave_paper``).
+All paths resolve against ``PHYSWAVE_ROOT`` (default: the repository root).
 """
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ from stage_additional_cohorts import (  # noqa: E402
     utc_now,
 )
 
-PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", r"D:\physwave_paper"))
+PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", Path(__file__).resolve().parents[1]))
 DATA_ROOT = PROJECT_ROOT / "data"
 RAW_ROOT = DATA_ROOT / "raw"
 PROCESSED_ROOT = DATA_ROOT / "processed"

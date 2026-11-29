@@ -27,7 +27,7 @@ Usage
     python scripts/stage_additional_cohorts.py --cohort STDS0000056
     python scripts/stage_additional_cohorts.py --manifest-only
 
-All paths are resolved against ``PHYSWAVE_ROOT`` (default ``D:\\physwave_paper``).
+All paths are resolved against ``PHYSWAVE_ROOT`` (default: the repository root).
 """
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", r"D:\physwave_paper"))
+PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", Path(__file__).resolve().parents[1]))
 DATA_ROOT = PROJECT_ROOT / "data"
 RAW_ROOT = DATA_ROOT / "raw"
 PROCESSED_ROOT = DATA_ROOT / "processed"
@@ -780,63 +780,51 @@ def standardize_stereoseq(adata, *, patient_id: str, section_id: str,
 
     a = adata
     obs = a.obs
-    # Stereo-seq h5ad from CNGB stores bin positions as 'x'/'y' (bin units).
-    xcol = next((c for c in ("x", "x_pixel", "pxl_col_in_fullres") if c in obs), None)
-    ycol = next((c for c in ("y", "y_pixel", "pxl_row_in_fullres") if c in obs), None)
-    if xcol is None or ycol is None:
-        # obsm spatial may already exist
-        if "spatial" in a.obsm:
-            coords = np.asarray(a.obsm["spatial"], dtype=np.float64)
-            conv = "used obsm['spatial'] as shipped"
-        else:
-            raise RuntimeError(f"{section_id}: no x/y columns in obs")
-    else:
-        coords = np.column_stack([obs[xcol].to_numpy(float), obs[ycol].to_numpy(float)])
-        conv = f"used obs['{xcol}']/obs['{ycol}'] as shipped"
-
-    # Stereo-seq bins: resolution recorded in uns (µm per bin). Apply if present.
-    res = None
-    for key in ("resolution", "bin_size", "bin_size_um", "spatial_resolution"):
-        if key in a.uns:
-            try:
-                res = float(np.asarray(a.uns[key]).ravel()[0])
-            except Exception:
-                res = None
-            if res:
-                conv = f"{conv}; multiplied by uns['{key}']={res} to reach microns"
-                coords = coords * res
-                break
-    if res is None:
-        conv += "; no bin resolution found in uns -- coordinates left as deposited (assumed um)"
+    batch = str(obs["Batch"].iloc[0])
+    if obs["Batch"].astype(str).nunique() != 1 or batch not in a.uns:
+        raise ValueError(f"{section_id}: expected one ARTISTA batch with its segmentation record")
+    chip = batch.split("_", 3)[-1]
+    if not chip.startswith(("FP2", "SS2")):
+        raise ValueError(f"{section_id}: verify the chip pitch for {chip}")
+    # STOmics geftools parseResolutin maps both chip series to 500 nm per DNB.
+    # The deposited registration only rotates/translates the native GEM coordinates.
+    grid = np.asarray(a.obsm["X_spatial"], dtype=float)
+    registered = np.asarray(a.obsm["spatial"], dtype=float)
+    grid_centered = grid - grid.mean(axis=0)
+    registered_centered = registered - registered.mean(axis=0)
+    u, _, vt = np.linalg.svd(grid_centered.T @ registered_centered)
+    error = np.linalg.norm(grid_centered @ (u @ vt) - registered_centered, axis=1).max()
+    if not np.isfinite(error) or error > 1e-5:
+        raise ValueError(f"{section_id}: deposited registration changes distances ({error:g} grid units)")
+    pitch_um = 0.5
+    coords = registered * pitch_um
+    conv = f"Registered ARTISTA cell positions in DNB grid units x {pitch_um} um ({chip})"
 
     # The CNGB deposit stores log-normalised values in .X and the true integer
     # counts in layers['counts']; never treat .X as counts.
-    if "counts" in a.layers:
-        counts = a.layers["counts"]
-        counts_source = "layers['counts'] (raw integer counts as deposited)"
-    else:
-        counts = a.X
-        counts_source = ".X (no layers['counts']; assumed raw counts)"
+    if "counts" not in a.layers:
+        raise ValueError(f"{section_id}: the ARTISTA raw counts layer is missing")
+    counts = a.layers["counts"]
+    counts_source = "layers['counts'] (raw integer counts as deposited)"
     import scipy.sparse as sp
 
     if not sp.issparse(counts):
         counts = sp.csr_matrix(np.asarray(counts))
     counts = counts.tocsr()
-    counts.data = np.rint(counts.data).astype(np.float32)
+    values = counts.data
+    if not (np.isfinite(values).all() and (values >= 0).all()
+            and (values <= np.iinfo(np.int32).max).all() and np.equal(values, np.floor(values)).all()):
+        raise ValueError(f"{section_id}: invalid raw count in ARTISTA counts layer")
     counts = counts.astype(np.int32)
 
     # Slide identity is carried by obs['Batch'] (one slide per deposited file).
-    batches = obs["Batch"].astype(str).unique() if "Batch" in obs.columns else []
-    pid = str(batches[0]) if len(batches) == 1 else patient_id
-
     obs_new = pd.DataFrame(index=a.obs_names.copy())
-    obs_new["patient_id"] = pd.Categorical([pid] * a.n_obs)
+    obs_new["patient_id"] = pd.Categorical([batch] * a.n_obs)
     obs_new["section_id"] = pd.Categorical([section_id] * a.n_obs)
     obs_new["condition"] = pd.Categorical([condition] * a.n_obs)
     obs_new["sample_name"] = section_id
     obs_new["total_counts"] = np.asarray(counts.sum(axis=1)).ravel().astype(np.int64)
-    if "Batch" in obs.columns:
-        obs_new["batch"] = pd.Categorical(obs["Batch"].astype(str).to_numpy())
+    obs_new["batch"] = pd.Categorical(obs["Batch"].astype(str).to_numpy())
     for col in ("Annotation", "cell_type", "annotation", "cluster", "celltype"):
         if col in obs.columns:
             obs_new["cell_type"] = pd.Categorical(obs[col].astype(str).to_numpy())
@@ -850,11 +838,12 @@ def standardize_stereoseq(adata, *, patient_id: str, section_id: str,
     out.var_names_make_unique()
     out.layers["counts"] = counts
     out.obsm["spatial"] = coords.astype(np.float64)
-    if "X_spatial" in a.obsm:
-        out.obsm["spatial_alt"] = np.asarray(a.obsm["X_spatial"], dtype=np.float64)
+    out.obsm["spatial_alt"] = grid * pitch_um
     out.uns["spatial_units"] = {
         "obsm_spatial_units": "micrometres",
-        "conversion": conv,
+        "conversion": conv, "chip_serial": chip, "dnb_pitch_um": pitch_um,
+        "registration_max_error_grid_units": float(error),
+        "source": "STOmics/geftools 91998d84, utils.cpp parseResolutin",
         "pixel_axes": ["spatial[:,0] (x)", "spatial[:,1] (y)"],
         "counts_source": counts_source,
     }
@@ -864,12 +853,10 @@ def standardize_stereoseq(adata, *, patient_id: str, section_id: str,
         "normalization": "log1p(CP10K) in X; raw counts in layers['counts']",
         **source,
     }
-    if a.var is not None and len(a.var.columns):
-        out.var = a.var.copy()
     return out
 
 
-def _download_stds(url: str, dest: Path, sess, *, overwrite: bool) -> dict:
+def _download_stds(url: str, dest: Path, sess, *, overwrite: bool, connections: int) -> dict:
     """CNGB throttles single streams hard (~40 KB/s); use parallel ranges."""
     if dest.exists() and not overwrite:
         return {"url": url, "path": str(dest), "size_bytes": dest.stat().st_size,
@@ -878,7 +865,7 @@ def _download_stds(url: str, dest: Path, sess, *, overwrite: bool) -> dict:
         import data_router as router  # sibling script, same directory
 
         probe = router.probe_remote(url, session=sess)
-        rec = router.download_segmented(url, dest, probe=probe, connections=16,
+        rec = router.download_segmented(url, dest, probe=probe, connections=connections,
                                         session=sess, verify_hash=True)
         return {"url": url, "path": str(dest), "size_bytes": dest.stat().st_size,
                 "status": "downloaded_segmented", "attempts": 1,
@@ -891,7 +878,7 @@ def _download_stds(url: str, dest: Path, sess, *, overwrite: bool) -> dict:
 
 
 def stage_stds0000056(timepoints: Iterable[str] = ("2DPI", "15DPI"),
-                      overwrite: bool = False, max_free_gb_check: bool = True) -> dict:
+                      overwrite: bool = False, max_free_gb_check: bool = True, connections: int = 16) -> dict:
     import anndata as ad
 
     raw_dir = RAW_ROOT / "STDS0000056"
@@ -913,7 +900,7 @@ def stage_stds0000056(timepoints: Iterable[str] = ("2DPI", "15DPI"),
         sid = f"STDS0000056_{fn.replace('.h5ad', '')}"
         print(f"[STDS0000056] fetching {fn}", flush=True)
         try:
-            _download_stds(url, dest, sess, overwrite=overwrite)
+            _download_stds(url, dest, sess, overwrite=overwrite, connections=connections)
             downloads.append(record_sha256(dest, url))
             if not h5_ok(dest):
                 raise RuntimeError(f"not a readable h5ad: {dest}")
@@ -928,7 +915,7 @@ def stage_stds0000056(timepoints: Iterable[str] = ("2DPI", "15DPI"),
             out = out_dir / f"{sid}.h5ad"
             a.write_h5ad(out, compression="gzip")
             sections.append((sid, out, a))
-            print(f"[STDS0000056] {sid} [{tp}] {a.n_obs} bins x {a.n_vars} genes "
+            print(f"[STDS0000056] {sid} [{tp}] {a.n_obs} cells x {a.n_vars} genes "
                   f"extent={adata_stats(a)['spatial_extent_um']}", flush=True)
         except Exception as exc:  # noqa: BLE001
             print(f"[STDS0000056][error] {fn}: {exc}", flush=True)
@@ -945,7 +932,8 @@ def stage_stds0000056(timepoints: Iterable[str] = ("2DPI", "15DPI"),
         "design": "axolotl telencephalon regeneration, 2 DPI vs 15 DPI (3 slides each)",
         "normalization": "log1p(CP10K) in X; raw counts in layers['counts']",
     }
-    combined.uns["spatial_units"] = sections[0][2].uns["spatial_units"]
+    combined.uns["spatial_units"] = {"obsm_spatial_units": "micrometres", "dnb_pitch_um": 0.5,
+                                     "conversion": "Section-specific registered DNB coordinates x 0.5 um"}
     combined_path = out_dir / "STDS0000056_cohort.h5ad"
     combined.write_h5ad(combined_path, compression="gzip")
 
@@ -956,7 +944,7 @@ def stage_stds0000056(timepoints: Iterable[str] = ("2DPI", "15DPI"),
         "raw_dir": str(raw_dir), "processed_dir": str(out_dir),
         "downloads": downloads,
         "total_download_bytes": total,
-        "sections": [{"section_id": sid, "path": str(p), **adata_stats(a)}
+        "sections": [{"section_id": sid, "path": str(p), "spatial_calibration": a.uns["spatial_units"], **adata_stats(a)}
                      for sid, p, a in sections],
         "combined": {"path": str(combined_path), "n_obs": int(combined.n_obs),
                      "n_vars": int(combined.n_vars),

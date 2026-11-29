@@ -1,5 +1,9 @@
 # PhysWave 修订稿的 Gemini Neon 审核记录
 
+## 历史审核：物理尺度更正前的版本
+
+下文的 12 个肺癌基因、旧版 POSTN 统计量及 72 项测试均属于 `07c70c3`。当时的审核主要从已处理数据重新计算统计结果。后来与原始坐标和芯片间距逐项对照，发现 Visium 和 Stereo-seq 的长度换算需要更正。现行数字见[修订证据摘要](V2_UPGRADE_SUMMARY.md)。
+
 2026 年 11 月 29 日。首轮审核对象为本地提交 `9c2d144`，复审对象为 `07c70c3c14c9773d542d422af642584e5177b070`。本记录对应投稿后的本地修订，原 NCS 稿对应 `56ba3b7`。[正文](../manuscript/main.pdf) · [补充材料](../manuscript/supplementary.pdf)
 
 **Gemini Neon 的复审结论为「通过（可作为本地候选修订稿）」。** 它在 `07c70c3` 上逐项核对首轮提出的问题，认定修订稿的实测数值、方法说明和图表一致。[Gemini Neon 复审修正后的 PhysWave 版本](t3-thread://v2/a6705a29-0aaf-4b16-85a4-d22d2172b72a/thread:delegated-task:command%3Amcp%3A3c414746-2027-4cf5-b1cd-61ebd4823344%3Adelegate-task%3A61d28db1-e188-4d46-9917-863a035edd5e)

@@ -71,8 +71,12 @@ def main():
         d.hlines(np.median(times), idx-.2, idx+.2, color=PALETTE[color], lw=1.8)
     d.set_xlim(-.55,1.55)
     d.set_yscale("log")
-    d.set_ylim(5, 110)
-    d.set_yticks([5, 10, 20, 50, 100], ["5", "10", "20", "50", "100"])
+    times_all = [s for key in ("physwave_single_section", "nnSVG_single_section")
+                 for s in real[key]["repetitions_seconds"]]
+    lo, hi = min(times_all)*.8, max(times_all)*1.25
+    ticks = [base*10.**k for k in range(-2, 5) for base in (1, 2, 5) if lo <= base*10.**k <= hi]
+    d.set_ylim(lo, hi)
+    d.set_yticks(ticks, [f"{v:g}" for v in ticks])
     d.yaxis.set_minor_formatter(NullFormatter())
     d.set_xticks([0,1], ["PhysWave\n3 band energies", "nnSVG\nsingle-slide SVG fit"])
     d.set_ylabel("Single-thread wall time (s, log scale)")

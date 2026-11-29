@@ -36,20 +36,46 @@ pytest -v
 
 The public baseline and the current working revision have separate release histories. The paired lung cohort uses one within-patient contrast per gene and band. Repeated sections are averaged within each stage. Across-band and band-specific BH families are reported separately.
 
+For your own paired AnnData sections, supply physical coordinates, a unique section ID, a patient ID shared across stages and a stage label in `obs`. This example uses a Visium array and a supplied composition matrix in `obsm["composition"]`. Replace the stage labels with those in your files.
+
+~~~shell
+python scripts/run_real_cohort.py --paired --input-dir data/my_sections --cohort-name lung --case-label IAC --ctrl-label AIS --wavelengths 250 600 1400 --mesh visium --composition-key composition --out-json results/my_pairs.json --explorer-json results/my_pairs_view.json
+~~~
+
+The report includes patient-stage means and the number of complete pairs for each test. Each test uses patients with both stages measured at the required bands. The paired mode enumerates two-sided sign patterns through 20 patients by default and uses Monte Carlo draws above that size. Whole-patient sign symmetry is required under the null. For the classic Visium and CytAssist slides analyzed here, registered coordinates use 100 µm between adjacent array centres and a 55 µm capture diameter. The follow-up gene list was fixed before the calibration correction. [Lung follow-up protocol and data sources](docs/LUAD_EXTERNAL_VALIDATION.md)
+
 With the public cohorts staged and the R dependencies installed, run these commands from the repository root. Rscript is resolved from RSCRIPT, PATH or the Windows R registry. The simulation writes small resumable fit records and removes them after successful aggregation.
 
 ~~~shell
 python scripts/run_v2_despace2_full_ablation.py
 python scripts/run_v2_despace16_strict_null.py
+python scripts/verify_and_stage_cohorts.py --stage GSE220442
+python scripts/python_baselines.py --cohort data/processed/GSE220442 --out data/derived/baselines_GSE220442 --max-genes 150 --bins 4 --case-label AD
+python scripts/run_gse220442_analysis.py
+python scripts/summarize_ad_discoveries.py
+python scripts/ad_crosscheck_and_enrichment.py
+python scripts/stage_additional_cohorts.py --cohort STDS0000056
+python scripts/verify_stereoseq_geometry.py
+python scripts/run_phase3_multiplatform.py --cohort STDS0000056
+python scripts/run_phase3_baselines.py --cohorts STDS0000056
 python scripts/run_v2_r_sota_benchmark.py
+python scripts/stage_cohort5_luad_gse307534.py
 python scripts/run_v2_cohort5_luad_gse307534.py
 python scripts/run_v2_cohort5_enrichment.py
 python scripts/export_v2_lung_tests.py
 python scripts/verify_v2_evidence.py
+python scripts/check_postn_gse189487.py
+python scripts/stage_luad_validation.py
+python scripts/run_luad_validation.py
+python scripts/run_luad_footprint.py
+python scripts/verify_luad_validation.py
 python scripts/render_v2_evidence.py
+python figures/make_fig3_ad_visium.py
+python figures/make_fig5_stereoseq_regen.py
 python figures/make_fig6_luad_progression.py
 python figures/make_fig6_crossplatform.py
 python figures/make_figs2_v2_benchmarks.py
+python figures/make_figs3_luad_validation.py
 ~~~
 
 See the [revision evidence summary](docs/V2_UPGRADE_SUMMARY.md) for the benchmark design, source files and limitations. Both PDFs draw their numerical fields from the measured JSON outputs and the complete paired lung test table. The 16-domain global-null sensitivity uses the original 100 strict-null cohorts. The lung table reports invasive-minus-pre-invasive mean energy, paired statistics, exact probabilities and separate BH corrections for each wavelength, the omnibus test and the fine-minus-coarse contrast.

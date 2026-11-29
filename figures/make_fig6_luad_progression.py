@@ -19,7 +19,7 @@ def main():
     domain = table.domain_qlf_fdr < .05
     with np.load(ROOT / "results/v2_cohort5_paired_effects.npz") as effects:
         waves = effects["wavelengths_um"].astype(int)
-        gene = "MX1"
+        gene = "POSTN"
         diff = effects["differences"][:, list(effects["genes"]).index(gene), :]
     fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.8))
     fig.subplots_adjust(left=.10, right=.97, bottom=.12, top=.92, wspace=.40, hspace=.57)

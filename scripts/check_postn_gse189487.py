@@ -20,6 +20,7 @@ import requests
 from threadpoolctl import threadpool_limits
 
 from run_real_cohort import coordinates
+from run_luad_validation import gene_panel_digest
 from run_v2_cohort5_luad_gse307534 import make_nmf_basis, read_10x_mtx
 import physwave as pw
 
@@ -133,11 +134,10 @@ def main():
         "physical_calibration": "Classic Visium hexagonal array indices, nominal 100 um centre spacing.",
         "analysis": "Log1p CP10K from the section library. Fit rank-six NMF on the available discovery panel within each section. Use the signed debiased band energy with nugget power 2. Give each patient equal weight.",
         "test": "Exact two-sided test of the absolute difference in group means of the within-section 1400-minus-250 um contrast under all two-of-four label allocations.",
-        "discovery_panel_sha256": hashlib.sha256(panel_path.read_bytes()).hexdigest(),
+        "discovery_gene_list_sha256": gene_panel_digest(discovery.index),
         "discovery_panel_genes_available_for_nmf": len(panel),
         "discovery_panel_genes_missing": sorted(set(discovery.index) - common),
         "patients": rows, "iac_minus_ais": effect.to_dict(),
-        "discovery_paired_coarse_minus_fine": -float(discovery.at["POSTN", "mean_250_minus_1400"]),
         "label_allocations": len(contrasts), "two_sided_permutation_p": float(extreme.mean()),
         "geo_file_list": FILE_LIST, "inputs": sources,
     }

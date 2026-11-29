@@ -6,17 +6,19 @@ Downloads each GSM .tar.gz, verifies SHA-256, extracts only counts + spatial geo
 from __future__ import annotations
 
 import concurrent.futures
-import hashlib
 import json
 import re
-import subprocess
+import shutil
 import tarfile
 import time
 import urllib.request
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from tempfile import TemporaryDirectory
+
+import requests
+from stage_luad_validation import atomic_json, digest
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW_DIR = ROOT / "data" / "raw" / "GSE307534"
 PROC_DIR = ROOT / "data" / "processed" / "GSE307534"
 MANIFEST_PATH = ROOT / "results" / "v2_cohort5_gse307534_manifest.json"
 
@@ -58,73 +60,61 @@ def fetch_paired_metadata() -> list[dict]:
 
 
 def download_and_extract(rec: dict) -> dict:
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
     out_dir = PROC_DIR / rec["gsm"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    needed = ("features.tsv.gz", "barcodes.tsv.gz", "matrix.mtx.gz", "scalefactors_json.json", "tissue_positions.csv", "tissue_positions_list.csv")
-    tar_path = RAW_DIR / rec["filename"]
-
-    # Skip download if already extracted
-    already = [f.name for f in out_dir.iterdir() if f.is_file()]
-    if "matrix.mtx.gz" in already and "scalefactors_json.json" in already and ("tissue_positions.csv" in already or "tissue_positions_list.csv" in already):
-        return {**rec, "bytes": 0, "sha256": "cached_extracted", "extracted_files": sorted(already)}
-
-    if not tar_path.exists():
-        tmp = tar_path.with_suffix(".tmp")
-        for attempt in range(1, 4):
-            cmd = [
-                "curl.exe", "-L", "--fail", "--silent", "--show-error",
-                "--connect-timeout", "20", "--speed-limit", "20000", "--speed-time", "30",
-                "--retry", "3", "--retry-delay", "3",
-                "-o", str(tmp), rec["url"],
-            ]
-            proc = subprocess.run(cmd, capture_output=True, text=True)
-            if proc.returncode == 0 and tmp.exists() and tmp.stat().st_size > 10000:
-                tmp.replace(tar_path)
+    expected = rec.get("file_checksums", {})
+    if expected and all((out_dir / n).is_file() and digest(out_dir / n) == v["sha256"]
+                        for n, v in expected.items()):
+        return rec
+    counts = {"features.tsv.gz", "barcodes.tsv.gz", "matrix.mtx.gz"}
+    geometry = {"scalefactors_json.json", "tissue_positions.csv", "tissue_positions_list.csv"}
+    with TemporaryDirectory(dir=out_dir) as scratch:
+        work = Path(scratch)
+        archive = work / "section.tar.gz"
+        for attempt in range(3):
+            try:
+                with requests.get(rec["url"], stream=True, timeout=(20, 120)) as response:
+                    response.raise_for_status()
+                    with archive.open("wb") as out:
+                        for block in response.iter_content(1 << 20):
+                            out.write(block)
+                with tarfile.open(archive, "r|gz") as tar:
+                    files = {}
+                    for member in tar:
+                        path = PurePosixPath(member.name)
+                        name = path.name
+                        if not member.isfile() or not ((path.parent.name == "filtered_feature_bc_matrix" and name in counts)
+                                                       or (path.parent.name == "spatial" and name in geometry)):
+                            continue
+                        if name in files:
+                            raise ValueError(f"More than one source for {name} in {archive}")
+                        target = work / name
+                        with tar.extractfile(member) as stream, target.open("wb") as out:
+                            shutil.copyfileobj(stream, out)
+                        files[name] = {"bytes": target.stat().st_size, "sha256": digest(target)}
                 break
-            tmp.unlink(missing_ok=True)
-            if attempt == 3:
-                raise RuntimeError(f"Failed downloading {rec['gsm']}: {proc.stderr.strip()}")
-            time.sleep(3)
-
-    sha = hashlib.sha256()
-    with open(tar_path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            sha.update(chunk)
-    sha_hex = sha.hexdigest()
-    size_bytes = tar_path.stat().st_size
-
-    extracted = []
-    with tarfile.open(tar_path, "r:gz") as tf:
-        for m in tf.getmembers():
-            if not m.isfile():
-                continue
-            base = Path(m.name).name
-            if base.startswith("._"):
-                continue
-            if base in needed:
-                dest = out_dir / base
-                if not dest.exists():
-                    with tf.extractfile(m) as src, open(dest, "wb") as dst:
-                        dst.write(src.read())
-                extracted.append(base)
-
-    # Remove bulky tarball after extracting needed matrices/geometry
-    tar_path.unlink(missing_ok=True)
-
-    return {
-        **rec,
-        "bytes": size_bytes,
-        "sha256": sha_hex,
-        "extracted_files": sorted(set(extracted)),
-    }
+            except (requests.RequestException, OSError, tarfile.ReadError, EOFError):
+                if attempt == 2:
+                    raise
+                time.sleep(2**attempt)
+        if not counts.issubset(files) or "scalefactors_json.json" not in files or not any(n.startswith("tissue_positions") for n in files):
+            raise ValueError(f"Incomplete counts or coordinates for {rec['gsm']}")
+        if expected and any(files.get(n) != v for n, v in expected.items()):
+            raise ValueError(f"GEO files disagree with the recorded checksums for {rec['gsm']}")
+        for name in files:
+            (work / name).replace(out_dir / name)
+        if expected:
+            return rec
+        return dict(rec, bytes=archive.stat().st_size, sha256=digest(archive), file_checksums=files,
+                    extracted_files=sorted(files), extracted_bytes=sum(v["bytes"] for v in files.values()))
 
 
 def main() -> None:
     t0 = time.perf_counter()
-    recs = fetch_paired_metadata()
+    archived = json.loads(MANIFEST_PATH.read_bytes()) if MANIFEST_PATH.is_file() else {}
+    recs = archived.get("sections") or fetch_paired_metadata()
     pats = sorted(set(r["patient_id"] for r in recs), key=lambda x: int(x[1:]))
-    print(f"Found {len(recs)} paired sections across {len(pats)} patients in GSE307534; downloading with 6 workers...")
+    print(f"Found {len(recs)} paired sections across {len(pats)} patients in GSE307534; checking inputs with four workers...")
     results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         futs = {ex.submit(download_and_extract, r): r["gsm"] for r in recs}
@@ -133,6 +123,9 @@ def main() -> None:
             results.append(res)
             print(f"  [OK] {res['gsm']} ({res['patient_id']} {res['stage']}): {res['bytes']/1024**2:.1f} MB -> {len(res['extracted_files'])} files")
 
+    if archived and all(r.get("file_checksums") for r in recs):
+        print("All recorded inputs verified against their member checksums.")
+        return
     results.sort(key=lambda r: (int(r["patient_id"][1:]), r["group"], r["gsm"]))
     manifest = {
         "accession": "GSE307534",
@@ -146,7 +139,7 @@ def main() -> None:
         "wall_seconds": round(time.perf_counter() - t0, 2),
         "sections": results,
     }
-    MANIFEST_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    atomic_json(MANIFEST_PATH, manifest)
     print(f"DONE: {len(results)} sections across {len(pats)} paired patients, "
           f"{manifest['total_downloaded_bytes']/1024**3:.2f} GiB in {manifest['wall_seconds']} s")
 

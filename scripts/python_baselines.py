@@ -55,7 +55,7 @@ from scipy.spatial import cKDTree
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
-PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", r"D:\physwave_paper"))
+PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", Path(__file__).resolve().parents[1]))
 DERIVED_DIR = PROJECT_ROOT / "data" / "derived"
 
 

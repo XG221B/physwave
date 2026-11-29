@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import sys
+import os
 from pathlib import Path
 
 import anndata as ad
@@ -11,13 +12,14 @@ import pandas as pd
 from scipy import sparse
 from scipy.stats import ttest_ind
 
-sys.path.insert(0, str((Path(__file__).resolve().parent.parent / r"src")))
+sys.path.insert(0, str((Path(__file__).resolve().parents[1] / "src")))
 import physwave as pw
 
-RES_PATH = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_physwave.json")
-READY_DIR = (Path(__file__).resolve().parent.parent / r"data\derived\GSE220442_ready")
-PB_DIR = (Path(__file__).resolve().parent.parent / r"data\derived\baselines_GSE220442")
-SUMMARY_OUT = (Path(__file__).resolve().parent.parent / r"results\ad_gse220442_summary.json")
+ROOT = Path(os.environ.get("PHYSWAVE_ROOT", Path(__file__).resolve().parents[1]))
+RES_PATH = ROOT / "results/ad_gse220442_physwave.json"
+READY_DIR = ROOT / "data/derived/GSE220442_ready"
+PB_DIR = ROOT / "data/derived/baselines_GSE220442"
+SUMMARY_OUT = ROOT / "results/ad_gse220442_summary.json"
 
 AD_PATHWAYS: dict[str, dict[str, float]] = {
     "Microglia_Neuroinflammation": {
@@ -82,26 +84,12 @@ def inspect_main_json() -> dict:
     print(df_bd.sort_values(bd_p).head(15)[bd_cols].to_string(index=False))
 
     # Inspect baseline directory & cross-compare with Pseudobulk Mean DE
-    all_pb = list(PB_DIR.rglob("*")) if PB_DIR.exists() else []
-    print("\nBaseline files:", [p.name for p in all_pb if p.is_file()])
-    pb_df = None
-    for pf in all_pb:
-        if pf.is_file() and pf.suffix == ".csv" and "pseudobulk" in pf.name.lower():
-            pb_df = pd.read_csv(pf)
-            print(f"Loaded Pseudobulk: {pf.name} ({len(pb_df)} rows, cols={list(pb_df.columns)})")
-            break
-    if pb_df is None:
-        for pf in all_pb:
-            if pf.is_file() and pf.suffix == ".parquet" and "pseudobulk" in pf.name.lower():
-                pb_df = pd.read_parquet(pf)
-                print(f"Loaded Pseudobulk: {pf.name} ({len(pb_df)} rows, cols={list(pb_df.columns)})")
-                break
-
+    pb_df = pd.read_csv(PB_DIR / "pseudobulk_table.csv.gz")
     mean_invariant = []
     if pb_df is not None:
         gcol = next(c for c in ["gene", "feature", "var_name"] if c in pb_df.columns)
-        pb_pcol = next((c for c in ["eb_pvalue", "ebayes_p", "pvalue", "p_value", "p_eb", "p"] if c in pb_df.columns), None)
-        pb_qcol = next((c for c in ["eb_fdr", "ebayes_fdr", "fdr", "q_bh", "qvalue", "padj"] if c in pb_df.columns), None)
+        pb_pcol = next((c for c in ["p_ebayes", "eb_pvalue", "ebayes_p", "pvalue", "p_value", "p_eb", "p"] if c in pb_df.columns), None)
+        pb_qcol = next((c for c in ["fdr_ebayes", "eb_fdr", "ebayes_fdr", "fdr", "q_bh", "qvalue", "padj"] if c in pb_df.columns), None)
         if pb_pcol:
             pb_map = pb_df.set_index(gcol)[[pb_pcol] + ([pb_qcol] if pb_qcol else [])].to_dict("index")
             best_pw = df_bands.sort_values(pcol).drop_duplicates("gene")
@@ -119,22 +107,25 @@ def inspect_main_json() -> dict:
                         "pseudobulk_p": float(info[pb_pcol]),
                         "pseudobulk_fdr": float(info[pb_qcol]) if pb_qcol and pd.notna(info[pb_qcol]) else None,
                     })
-            print(f"\nMEAN-INVARIANT SPATIALLY REMODELED AD GENES (PhysWave EB p<0.01 & Pseudobulk p>0.20): {len(mean_invariant)}")
+            print(f"\nEXPLORATORY SPATIAL CANDIDATES WITH PSEUDOBULK p>0.20 (PhysWave EB p<0.01 & Pseudobulk p>0.20): {len(mean_invariant)}")
             if mean_invariant:
                 print(pd.DataFrame(mean_invariant).head(20).to_string(index=False))
 
     return {
         "n_genes": int(df_bands["gene"].nunique()),
+        "minimum_band_eb_bh": {"energy": float(df_bands.eb_bh.min()),
+                                "boundary": float(df_bd.eb_bh.min())},
         "band_stats": band_stats,
         "eb_top_30": df_bands.sort_values(pcol).head(30).to_dict("records"),
         "fine_vs_coarse_top_20": df_fvc.sort_values(fvc_p).head(20).to_dict("records"),
         "boundary_top_20": df_bd.sort_values(bd_p).head(20).to_dict("records"),
         "mean_invariant_hits": mean_invariant[:50],
+        "screen_definition": "Minimum nominal spatial EB p<0.01 and pseudobulk p>0.20; mean equivalence was not tested.",
     }
 
 
-def run_ad_pathways() -> dict:
-    slide_files = sorted(READY_DIR.glob("GSE220442_*.h5ad"))
+def ad_pathway_sections(ready_dir):
+    slide_files = sorted(ready_dir.glob("GSE220442_*.h5ad"))
     wavelengths = [250.0, 600.0, 1400.0]
     pw_names = list(AD_PATHWAYS.keys())
     dfs = []
@@ -196,7 +187,11 @@ def run_ad_pathways() -> dict:
         )
         dfs.append(df_sec)
 
-    all_sec = pd.concat(dfs, ignore_index=True)
+    return pd.concat(dfs, ignore_index=True), pw_cov
+
+
+def run_ad_pathways() -> dict:
+    all_sec, pw_cov = ad_pathway_sections(READY_DIR)
     pt_df = all_sec.groupby(["patient_id", "group", "gene", "wavelength"], as_index=False)[
         ["debiased", "adjusted", "composition", "total", "boundary_debiased"]
     ].mean()
@@ -235,7 +230,7 @@ def run_ad_pathways() -> dict:
 def main() -> None:
     main_sum = inspect_main_json()
     pw_sum = run_ad_pathways()
-    SUMMARY_OUT.write_text(json.dumps({"genes": main_sum, "pathways": pw_sum}, indent=2), encoding="utf-8")
+    SUMMARY_OUT.write_text(json.dumps({"genes": main_sum, "pathways": pw_sum}, indent=2, allow_nan=False), encoding="utf-8")
     print("\nSAVED:", SUMMARY_OUT)
 
 

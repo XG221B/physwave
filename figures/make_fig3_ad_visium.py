@@ -1,5 +1,5 @@
 """Generate Figure 3: Real Human Alzheimer's Disease Visium Cohort (GSE220442) Discoveries.
-Reads 100% real processed data & JSON outputs from D:/physwave_paper/.
+Reads 100% real processed data & JSON outputs from the repository.
 """
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import anndata as ad
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from mpl_toolkits.axes_grid1.anchored_artists import AnchoredSizeBar
 from scipy import sparse
 
 from plot_style import PALETTE, apply_pub_style, save_figure
@@ -88,17 +89,11 @@ def main() -> None:
     ax_b.axvline(-np.log10(0.05), color="#64748B", ls="--", lw=0.8)
 
     label_genes = {
-        "ITM2B": (0.85, 0.08),
-        "APOE": (1.45, 0.06),
-        "APP": (1.65, -0.06),
-        "HSP90AA1": (2.25, 0.16),
-        "NEFL": (2.20, -0.18),
-        "PTGDS": (2.40, -0.03),
+        "APOE": (1.60, 0.13),
+        "APP": (1.60, -0.12),
+        "HSP90AA1": (2.00, 0.14),
         "CHI3L1": (-2.15, 0.12),
-        "C1QA": (-2.05, 0.22),
         "TREM2": (-1.10, 0.16),
-        "GFAP": (-0.65, 0.18),
-        "GJA1": (1.65, -0.02),
     }
     sc_idx = sc_df.set_index("gene")
     for g, (dx, dy) in label_genes.items():
@@ -123,7 +118,7 @@ def main() -> None:
               ha="right", va="top", fontsize=6.1,
               bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#CBD5E1", alpha=0.92))
     ax_b.set_xlim(-0.3, 14.8)
-    ax_b.set_ylim(0, 3.35)
+    ax_b.set_ylim(0, max(3.35, 1.08*y_pw.max()))
     ax_b.set_xlabel(r"Pseudobulk mean DE $-\log_{10}(p)$ (capped at 14)")
     ax_b.set_ylabel(r"PhysWave HF-nugget $-\log_{10}(p_{\mathrm{EB}})$")
     ax_b.set_title("b   Spatial vs. mean DE (2,512 AD genes)", loc="left", fontsize=8.3)
@@ -139,8 +134,8 @@ def main() -> None:
     bg_f = ~(sig_pos | sig_neg)
 
     ax_c.scatter(fx[bg_f], fy[bg_f], s=6, color="#CBD5E1", alpha=0.55, rasterized=True)
-    ax_c.scatter(fx[sig_pos], fy[sig_pos], s=15, color=PALETTE["case"], alpha=0.9, label=f"Micro-shift 250µm (n={int(sig_pos.sum())})")
-    ax_c.scatter(fx[sig_neg], fy[sig_neg], s=15, color=PALETTE["physwave"], alpha=0.9, label=f"Macro-shift 1400µm (n={int(sig_neg.sum())})")
+    ax_c.scatter(fx[sig_pos], fy[sig_pos], s=15, color=PALETTE["case"], alpha=0.9, label=f"Positive, nominal p < 0.05 (n={int(sig_pos.sum())})")
+    ax_c.scatter(fx[sig_neg], fy[sig_neg], s=15, color=PALETTE["physwave"], alpha=0.9, label=f"Negative, nominal p < 0.05 (n={int(sig_neg.sum())})")
     ax_c.axhline(-np.log10(0.05), color="#64748B", ls="--", lw=0.8)
     ax_c.axvline(0.0, color="#94A3B8", ls=":", lw=0.8)
 
@@ -148,13 +143,7 @@ def main() -> None:
     fvc_labels = {
         "HSP90AA1": (-1.40, 0.08),
         "NEFL": (-1.20, 0.14),
-        "YWHAE": (-1.25, -0.10),
-        "CIRBP": (0.28, 0.08),
-        "HSPA9": (-1.35, 0.05),
         "OLIG1": (0.32, -0.14),
-        "SIRT2": (0.35, 0.04),
-        "ARL3": (-0.25, 0.14),
-        "ATP5MPL": (-0.10, -0.22),
     }
     for g, (dx, dy) in fvc_labels.items():
         if g not in fvc_idx.index:
@@ -172,7 +161,7 @@ def main() -> None:
         )
     ax_c.set_xlabel(r"Fine-vs-coarse scale shift $t_{\mathrm{EB}}$ (250 vs. 1,400 $\mu$m)")
     ax_c.set_ylabel(r"$-\log_{10}(p_{\mathrm{EB}})$")
-    ax_c.set_ylim(0, 2.75)
+    ax_c.set_ylim(0, max(2.75, 1.12*fy.max()))
     ax_c.set_title("c   Fine-vs-coarse scale shift (GSE220442)", loc="left", fontsize=8.3)
     ax_c.legend(loc="upper left", fontsize=5.7, frameon=True, facecolor="white", edgecolor="#E5E7EB")
 
@@ -198,6 +187,10 @@ def main() -> None:
         ax_s.invert_yaxis()
         ax_s.set_xticks([])
         ax_s.set_yticks([])
+        bar = AnchoredSizeBar(ax_s.transData, 1., "1 mm", "lower left", pad=.2, sep=1,
+                              size_vertical=.06, frameon=True, fontproperties={"size": 5.5})
+        bar.patch.set(facecolor="white", edgecolor="none", alpha=.88)
+        ax_s.add_artist(bar)
         for sp in ax_s.spines.values():
             sp.set_visible(True)
             sp.set_color("#CBD5E1")

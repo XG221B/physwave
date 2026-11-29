@@ -27,6 +27,13 @@ for (file in list.files(folder, pattern="\\.tsv$", full.names=TRUE)) {
       spe, cluster_col="domain", sample_col="patient", condition_col="stage", test="QLF",
       filter_gene=FALSE, filter_cluster=FALSE, verbose=FALSE))))
     fits[[as.character(k*k)]] <- res$PValue[match(genes[1:12], res$gene_id)]
+    # The primary design retained all fixed domains. Check the package defaults
+    # on the same observations and compare by gene ID in case of reordering.
+    invisible(capture.output(defaults <- suppressMessages(DESpace::dsp_test(
+      spe, cluster_col="domain", sample_col="patient", condition_col="stage", test="QLF",
+      verbose=FALSE))))
+    default_p <- defaults$PValue[match(genes[1:12], defaults$gene_id)]
+    stopifnot(identical(default_p, fits[[as.character(k*k)]]))
   }
   audited[[scenario]] <- fits
 }

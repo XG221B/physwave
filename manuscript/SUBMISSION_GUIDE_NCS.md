@@ -1,9 +1,11 @@
 # Submission Preparation Checklist — *Nature Computational Science* (Primary Target #1)
 
+The bundle below records the submitted version. The local revision has six main figures, four supplementary figures and eight supplementary tables. The current Article limits are 150 words for the abstract, 3,500 for the main text and six main display items. [Journal article specifications](https://www.nature.com/natcomputsci/content)
+
 ## Target Profile
 - **Journal**: *Nature Computational Science* (Nature Portfolio / Springer Nature — CAS Tier 1 Top, JCR Q1)
 - **Publishing Route**: **Traditional Subscription ($0 APC)** — hybrid journal, zero fee for independent researchers.
-- **Backup Target (#2)**: *Genome Research* ($0 APC subscription route, template retained in `manuscript/SUBMISSION_GUIDE_GENOME_RESEARCH.md`).
+- *Genome Research* lists a US$1,500 publication service charge and a separate optional immediate open-access charge. [Publisher fees and waivers](https://genome.cshlp.org/publication_fees)
 
 ## Exact Formatting Specifications (*Nature Computational Science* Article)
 1. **Title**: Concise, no punctuation/acronyms unless standard (≤ 15 words / ~110 characters).

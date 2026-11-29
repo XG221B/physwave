@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 import psutil
 from scipy import io as sio, sparse, stats
-from scipy.spatial import cKDTree
+from _visium_geometry import PITCH_UM, calibrate_registered_positions, visium_edges
 from sklearn.decomposition import NMF
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
@@ -80,12 +80,9 @@ def read_10x_mtx(sdir: Path) -> tuple[sparse.csr_matrix, np.ndarray, np.ndarray]
     return mat, barcodes, names[uniq_idx]
 
 
-def load_section_raw(sec: dict, *, directory=None, positions_name=None,
-                     scalefactors_name="scalefactors_json.json") -> dict:
+def load_section_raw(sec: dict, *, directory=None, positions_name=None) -> dict:
     sdir = PROC_DIR / sec["gsm"] if directory is None else Path(directory)
     mat, barcodes, genes = read_10x_mtx(sdir)
-    sf = json.loads((sdir / scalefactors_name).read_text(encoding="utf-8"))
-    um_per_px = 55.0 / float(sf["spot_diameter_fullres"])
 
     pos_file = sdir / (positions_name or "tissue_positions.csv")
     if not pos_file.exists():
@@ -96,6 +93,8 @@ def load_section_raw(sec: dict, *, directory=None, positions_name=None,
         df_pos.columns = ["barcode", "in_tissue", "array_row", "array_col", "pxl_row", "pxl_col"]
     else:
         df_pos = pd.read_csv(pos_file, header=None, names=["barcode", "in_tissue", "array_row", "array_col", "pxl_row", "pxl_col"])
+    coords, calibration = calibrate_registered_positions(df_pos, "pxl_col", "pxl_row")
+    df_pos[["x_um", "y_um"]] = coords
     df_pos["in_tissue"] = pd.to_numeric(df_pos["in_tissue"], errors="coerce").fillna(0).astype(int)
     df_pos = df_pos[df_pos["in_tissue"] == 1].set_index("barcode")
 
@@ -111,29 +110,15 @@ def load_section_raw(sec: dict, *, directory=None, positions_name=None,
     pos_sub = pos_sub.iloc[pos_mask]
     lib = lib[pos_mask]
 
-    xy_um = np.column_stack([
-        pos_sub["pxl_col"].to_numpy(float) * um_per_px,
-        pos_sub["pxl_row"].to_numpy(float) * um_per_px,
-    ])
-    ij = pos_sub[["array_row", "array_col"]].to_numpy(int)
-
-    tree = cKDTree(xy_um)
-    dists, _ = tree.query(xy_um, k=min(2, len(xy_um)))
-    pitch_um = float(np.median(dists[:, 1])) if dists.shape[1] > 1 else 100.0
-
-    lookup = {(int(r), int(c)): idx for idx, (r, c) in enumerate(ij)}
-    edges = []
-    for idx, (r, c) in enumerate(ij):
-        for dr, dc in ((0, 2), (1, 1), (1, -1)):
-            nb = lookup.get((r + dr, c + dc))
-            if nb is not None:
-                edges.append((idx, nb))
-    edges_arr = np.asarray(edges, dtype=int) if edges else np.zeros((0, 2), dtype=int)
+    xy_um = pos_sub[["x_um", "y_um"]].to_numpy(float)
+    pitch_um = PITCH_UM
+    edges_arr = visium_edges(pos_sub)
     areas = np.full(len(xy_um), (np.sqrt(3.0) / 2.0) * (pitch_um ** 2), dtype=float)
     weights = np.full(len(edges_arr), 1.0 / np.sqrt(3.0), dtype=float)
     mesh = pw.finite_volume_mesh(xy_um, areas, edges_arr, weights, pitch=pitch_um, unit="um")
 
-    return {"meta": sec, "X": X, "genes": genes, "lib": lib, "xy_um": xy_um, "pitch_um": pitch_um, "mesh": mesh}
+    return {"meta": sec, "X": X, "genes": genes, "lib": lib, "xy_um": xy_um, "pitch_um": pitch_um, "mesh": mesh,
+            "calibration": calibration}
 
 
 def make_nmf_basis(X_log: np.ndarray, rank: int = 6, seed: int = 20261127) -> np.ndarray:
@@ -275,6 +260,7 @@ def main() -> None:
     cp10k_sum = np.zeros(len(common_list), dtype=np.float64)
     total_spots = 0
     pitches = []
+    calibrations = {}
     for i_s, sec in enumerate(sections):
         item = load_section_raw(sec)
         X = item["X"]
@@ -282,6 +268,7 @@ def main() -> None:
         n_s = len(lib)
         total_spots += n_s
         pitches.append(item["pitch_um"])
+        calibrations[sec["gsm"]] = item["calibration"]
         g2i = {g: i for i, g in enumerate(item["genes"])}
         col_sel = np.array([g2i[g] for g in common_list], dtype=int)
         Xc = X[:, col_sel].tocsr()
@@ -501,6 +488,7 @@ def main() -> None:
         "n_luad_sections": manifest["n_luad_sections"],
         "total_spots": int(total_spots),
         "median_pitch_um": round(float(np.median(pitches)), 2),
+        "section_calibration": calibrations,
         "n_common_genes": len(common_list),
         "n_tested_genes": len(sel_genes),
         "wavelengths_um": [250, 600, 1400],

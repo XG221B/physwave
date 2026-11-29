@@ -15,6 +15,7 @@
 - **Git Branch Isolation Rule (CRITICAL)**:
   - **`main` (frozen)**: Exact snapshot matching submitted `NATCOMPUTSCI-26-5100` (`v0.1.0`). **Do NOT overwrite or force-push `main` while under review.**
   - **`v2-upgrade`** contains the working post-submission analysis and PDFs. The current evidence, interpretation limits and reproduction commands are in [the revision summary](docs/V2_UPGRADE_SUMMARY.md).
+  - The [lung follow-up protocol](docs/LUAD_EXTERNAL_VALIDATION.md) records patient eligibility, hospital/stage confounding and the post hoc fixed-footprint check. Supplementary Figure S3 and Tables S7–S8 report the additional patient evidence.
 
 
 ---
@@ -29,7 +30,7 @@ The repository was migrated from `D:\physwave_paper` to `E:\各种论文抽卡\P
   - R `4.6.2` binary: `D:\R\R-4.6.2\bin\x64\Rscript.exe`
   - Project R library (copied inside repo): `E:\各种论文抽卡\PhysWave_NCS\.r_lib` (Bioconductor `3.23`: `edgeR 4.10.7`, `limma 3.68.5`, `DESeq2 1.52.0`, `DESpace 2.4.1`, `nnSVG 1.16.1`, `SpatialExperiment 1.22.0`).
 - **LaTeX Compiler**: TeX Live 2026 at `D:\texlive\2026\bin\windows\pdflatex.exe` and `bibtex.exe`.
-- **Path Note**: Several historical scripts in `scripts/` and `figures/` still contain `D:\physwave_paper` literals (while `figures/make_figs1_nugget_ablation.py` uses portable `Path(__file__).resolve().parent.parent`). Update hardcoded `D:\physwave_paper` paths to relative `Path(__file__).resolve().parent.parent` before re-running any legacy script from `E:\各种论文抽卡\PhysWave_NCS`.
+- The staging and baseline runners resolve data from the checkout or the `PHYSWAVE_ROOT` override. The AD driver invokes the same Python interpreter that launched it.
 
 ---
 
@@ -41,8 +42,9 @@ The repository was migrated from `D:\physwave_paper` to `E:\各种论文抽卡\P
   - `data/processed/GSE220442` & `data/derived/GSE220442_ready` (10x Visium human AD MTG, 3 AD vs 3 Ctrl, 25,293 spots)
   - `data/processed/GSE348499` (12-patient Xenium subset, 678,815 input cells) & `data/processed/GSE348499_full44` (**all 44 patients**, 25 pCR vs 19 RD, 3,251,882 input cells)
   - `data/processed/STDS0000056` (Stereo-seq axolotl regeneration, 3 × 2 DPI vs 3 × 15 DPI, 52,909 cells, 26 author cell types)
+  - `data/processed/GSE307534`, `GSE307534_MIA`, and `Takano2024` within `data/processed/` hold 45 discovery and 44 follow-up lung sections.
   - `data/processed/GSE346380` (CosMx SMI lung, 32,715 cells, 6 FOV blocks, descriptive/tiling sensitivity only)
-- `figures/` — Publication figure scripts (Figures 1–7 and Supplementary Figures S1–S2) + rendered PDF/SVG/PNG.
+- `figures/` — Publication figure scripts for Figures 1–6 and Supplementary Figures S1–S4, with rendered files.
 - `frontend/` — Zero-dependency interactive browser companion (`index.html`, `styles.css`, `app.js`).
 - `manuscript/` — LaTeX source (`main.tex`, `supplementary.tex`, `references.bib`, `citation_audit.json`, submission guides for NCS and backup *Genome Research*).
 - `submission_ncs/` — Complete submitted NCS bundle (`PhysWave_NCS_Manuscript.pdf`, `PhysWave_NCS_Supplementary_Information.pdf`, `Cover_Letter_NCS.pdf`, `source_tex/`, `figures/`, `CodeOcean_Capsule_Ready/`, checklists, `SNAPP_COPY_PASTE_SHEET.md`).
@@ -50,7 +52,9 @@ The repository was migrated from `D:\physwave_paper` to `E:\各种论文抽卡\P
 
 ---
 
-## 4. Core Method & Verified Baseline Results (v0.1.0)
+## 4. Historical results in the submission snapshot (v0.1.0)
+
+The revision corrected the physical calibration for human Visium and axolotl Stereo-seq. The original PIDD1 scale contrast lost significance. Current cortex, lung and axolotl estimates are in [the calibrated revision results](docs/V2_UPGRADE_SUMMARY.md).
 - **Method**: Physical-unit finite-volume diffusion operator $L = M^{-1/2} S M^{-1/2}$ ($\mu\mathrm{m}^{-2}$), wavelength-indexed bandpass wavelets $h_m(\lambda)=e t_m\lambda e^{-t_m\lambda}$ via shared Chebyshev recurrence ($O(K|E|)$, no eigendecomposition), exact band-space orthogonal composition split ($E_m^{\mathrm{tot}} = E_m^{\mathrm{comp}} + E_m^{\mathrm{adj}}$; linear invariance $<10^{-15}$ above `rcond=1e-10`), spectral high-frequency nugget debiasing (`p=2`, 0 extra CSR sparse matrix multiplications: `456/456` identical block products), closed-form spatial permutation moments, strict patient-replicated exact randomization + Smyth EB moderation, and biological interface contrast $D_\partial$ excluding acquisition edges.
 - **Primary Simulations (7,800 cohorts + 1,200 HF-nugget NB ablation + 1,000 excess ablation)**:
   - Strict-null continuous-latent FPR at $\alpha=0.05$: PhysWave rand `5.1% / 5.3% / 6.3%` (5v5 / 10v10 / 20v20) vs. naive serial-section pooling `25.8% / 21.9% / 26.0%`.

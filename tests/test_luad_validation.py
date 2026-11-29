@@ -6,12 +6,38 @@ import sys
 import tarfile
 
 import numpy as np
+import pandas as pd
 import pytest
 from scipy.stats import false_discovery_control
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from luad_validation_statistics import paired, patient_stages, unpaired
 from stage_luad_validation import extract_inputs, peng_sections, takano_sections
+from _visium_geometry import calibrate_registered_positions
+from verify_and_stage_cohorts import positions_to_microns
+
+
+def test_registered_visium_uses_lattice_pitch_across_rotations_and_display_diameters():
+    r, c = np.indices((5, 4))
+    r, c = r.ravel(), 2*c.ravel() + r.ravel()%2
+    microns = np.column_stack((50*c, 50*np.sqrt(3)*r))
+    angle = .43
+    rotation = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+    px = (microns @ rotation + [320., 170.]) / .45
+    pos = pd.DataFrame(dict(array_row=r, array_col=c,
+                            pxl_col_in_fullres=px[:,0], pxl_row_in_fullres=px[:,1]))
+    for display_diameter in (55/.45, 68/.45):
+        xy, info = positions_to_microns(pos, {"spot_diameter_fullres": display_diameter})
+        np.testing.assert_allclose(xy, px*.45)
+        assert info["microns_per_pixel"] == pytest.approx(.45)
+        assert info["nominal_pitch_um"] == 100 and info["spot_footprint_um"] == 55
+        assert info["neighbor_edges"] == 43
+
+
+def test_visium_calibration_rejects_spots_separated_by_missing_array_sites():
+    pos = pd.DataFrame(dict(array_row=[0, 0], array_col=[0, 4], x=[0, 20], y=[0, 0]))
+    with pytest.raises(ValueError, match="adjacent"):
+        calibrate_registered_positions(pos, "x", "y")
 
 
 def test_repeat_sections_have_one_patient_vote_and_ineligible_sections_drop():
@@ -103,7 +129,8 @@ def test_nmf_sensitivity_excludes_all_targets_from_fit_but_measures_postn(tmp_pa
     mesh = pw.grid_mesh(np.ones((5, 5)), 100.)
     x = np.random.default_rng(289).poisson(3, (25, len(panel)))
     log = np.log1p(10000*x/x.sum(1)[:, None])
-    item = dict(mesh=mesh, pitch_um=100., xy_um=mesh.coordinates, genes=panel,
+    item = dict(mesh=mesh, pitch_um=100., calibration={"nominal_pitch_um": 100.},
+                xy_um=mesh.coordinates, genes=panel,
                 X=sparse.csr_matrix(x), lib=x.sum(1))
     monkeypatch.setattr(analysis, "load_section_raw", lambda *args, **kwargs: item)
     fits = []

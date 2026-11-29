@@ -2,7 +2,7 @@
   "accession": "GSE307534",
   "background_n": 2021,
   "background": "All per_gene_table symbols, including genes absent from Hallmark; exact case-sensitive match.",
-  "summary_sha256": "949e9cdb15da1a1ecef2414aeb2f4ad2b8ef0319982ee176ccfccb19d4d9f4a9",
+  "summary_sha256": "501eb4392ee3f13209f38721300e6851f2476131b85d02787d4811d57c835926",
   "gmt_url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2024.1.Hs/h.all.v2024.1.Hs.symbols.gmt",
   "gmt_sha256": "ee2463540042078bfa3f67828e1e223bb354446d9fbb4d22845866835ba5c772",
   "eb_screen_note": "BH of per-gene minima is an exploratory screen unadjusted for wavelength selection. The published per-wavelength BH union uses separate wavelength-specific p-values.",
@@ -11,333 +11,327 @@
   "paired_method": "Self-contained two-sided stage association. For each gene-band contrast, divide the patient difference vector by its L2 norm (zero vectors contribute zero), square its signed patient sum, and average over tested members and three bands. Enumerate all within-patient signs jointly. The upper-tail probability tests joint sign symmetry, allowing correlated or opposing effects. BH across Hallmarks with >=10 tested genes. This does not test specificity against other pathways.",
   "patients": 20,
   "paired_patterns": 524288,
-  "paired_effects_sha256": "de213a6195a48dd095c0bfc978d395a971ab81163028e0e088993e924649f9fe",
+  "paired_effects_sha256": "9b60b00beba81dd89fa32ee954ccfb757df1c5be107b427638f721087b70cb4b",
   "paired_self_contained": [
-    {
-      "pathway": "HALLMARK_ANGIOGENESIS",
-      "background_overlap": 17,
-      "statistic": 3.0983001789616202,
-      "p": 0.001583099365234375,
-      "q": 0.03436470031738281
-    },
     {
       "pathway": "HALLMARK_INTERFERON_ALPHA_RESPONSE",
       "background_overlap": 29,
-      "statistic": 3.0617956796728225,
-      "p": 0.001598358154296875,
-      "q": 0.03436470031738281
+      "statistic": 2.9714477801065824,
+      "p": 0.001949310302734375,
+      "q": 0.042197227478027344
+    },
+    {
+      "pathway": "HALLMARK_ANGIOGENESIS",
+      "background_overlap": 17,
+      "statistic": 3.018692785759871,
+      "p": 0.0019626617431640625,
+      "q": 0.042197227478027344
     },
     {
       "pathway": "HALLMARK_GLYCOLYSIS",
       "background_overlap": 32,
-      "statistic": 2.8490537581996596,
-      "p": 0.0035991668701171875,
-      "q": 0.05158805847167969
-    },
-    {
-      "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
-      "background_overlap": 62,
-      "statistic": 2.6645633958245774,
-      "p": 0.0069255828857421875,
-      "q": 0.06869659423828124
+      "statistic": 2.728577117165309,
+      "p": 0.0051727294921875,
+      "q": 0.0741424560546875
     },
     {
       "pathway": "HALLMARK_E2F_TARGETS",
       "background_overlap": 16,
-      "statistic": 2.4395797275457354,
-      "p": 0.00798797607421875,
-      "q": 0.06869659423828124
+      "statistic": 2.413683668949591,
+      "p": 0.0076446533203125,
+      "q": 0.0746673583984375
+    },
+    {
+      "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
+      "background_overlap": 62,
+      "statistic": 2.5584859276537624,
+      "p": 0.0086822509765625,
+      "q": 0.0746673583984375
     },
     {
       "pathway": "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION",
       "background_overlap": 90,
-      "statistic": 2.538604294601921,
-      "p": 0.010335922241210938,
-      "q": 0.07075246175130208
+      "statistic": 2.400144259630764,
+      "p": 0.0136871337890625,
+      "q": 0.07858954535590278
     },
     {
       "pathway": "HALLMARK_ESTROGEN_RESPONSE_LATE",
       "background_overlap": 44,
-      "statistic": 2.0807334437233425,
-      "p": 0.012943267822265625,
-      "q": 0.07075246175130208
-    },
-    {
-      "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
-      "background_overlap": 39,
-      "statistic": 2.3947197847861075,
-      "p": 0.013860702514648438,
-      "q": 0.07075246175130208
+      "statistic": 2.0291729309205055,
+      "p": 0.013935089111328125,
+      "q": 0.07858954535590278
     },
     {
       "pathway": "HALLMARK_G2M_CHECKPOINT",
       "background_overlap": 32,
-      "statistic": 2.158968145716271,
-      "p": 0.01480865478515625,
-      "q": 0.07075246175130208
+      "statistic": 2.0806252235096823,
+      "p": 0.01575469970703125,
+      "q": 0.07858954535590278
+    },
+    {
+      "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
+      "background_overlap": 39,
+      "statistic": 2.3160621449733387,
+      "p": 0.016448974609375,
+      "q": 0.07858954535590278
     },
     {
       "pathway": "HALLMARK_MTORC1_SIGNALING",
       "background_overlap": 49,
-      "statistic": 2.3518780482920776,
-      "p": 0.020915985107421875,
-      "q": 0.08045768737792969
+      "statistic": 2.286742846552918,
+      "p": 0.0236968994140625,
+      "q": 0.09454551109900841
     },
     {
       "pathway": "HALLMARK_KRAS_SIGNALING_UP",
       "background_overlap": 52,
-      "statistic": 2.318162549145362,
-      "p": 0.0215911865234375,
-      "q": 0.08045768737792969
+      "statistic": 2.232853257956921,
+      "p": 0.026315689086914062,
+      "q": 0.09454551109900841
     },
     {
       "pathway": "HALLMARK_COAGULATION",
       "background_overlap": 50,
-      "statistic": 2.2383711611071906,
-      "p": 0.02245330810546875,
-      "q": 0.08045768737792969
+      "statistic": 2.1355820319751384,
+      "p": 0.027929306030273438,
+      "q": 0.09454551109900841
     },
     {
       "pathway": "HALLMARK_APICAL_JUNCTION",
       "background_overlap": 58,
-      "statistic": 1.9574094307110697,
-      "p": 0.026363372802734375,
-      "q": 0.08720192542442907
+      "statistic": 1.9178090462387445,
+      "p": 0.028583526611328125,
+      "q": 0.09454551109900841
     },
     {
       "pathway": "HALLMARK_HYPOXIA",
       "background_overlap": 69,
-      "statistic": 2.1073021286423304,
-      "p": 0.030559539794921875,
-      "q": 0.09048550923665365
+      "statistic": 2.0096461396225678,
+      "p": 0.038082122802734375,
+      "q": 0.11018028259277343
     },
     {
       "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
       "background_overlap": 55,
-      "statistic": 2.0920913969786814,
-      "p": 0.03156471252441406,
-      "q": 0.09048550923665365
+      "statistic": 2.004694710158171,
+      "p": 0.03843498229980469,
+      "q": 0.11018028259277343
     },
     {
       "pathway": "HALLMARK_ANDROGEN_RESPONSE",
       "background_overlap": 37,
-      "statistic": 1.991392120223597,
-      "p": 0.03523445129394531,
-      "q": 0.09469258785247803
+      "statistic": 1.9064694198323022,
+      "p": 0.042354583740234375,
+      "q": 0.11084297180175781
     },
     {
       "pathway": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
       "background_overlap": 28,
-      "statistic": 1.8918406648146013,
-      "p": 0.04367828369140625,
-      "q": 0.09851829210917155
-    },
-    {
-      "pathway": "HALLMARK_TGF_BETA_SIGNALING",
-      "background_overlap": 31,
-      "statistic": 1.7965274415671861,
-      "p": 0.04463958740234375,
-      "q": 0.09851829210917155
-    },
-    {
-      "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
-      "background_overlap": 26,
-      "statistic": 1.9616334762216445,
-      "p": 0.04965019226074219,
-      "q": 0.09851829210917155
-    },
-    {
-      "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
-      "background_overlap": 46,
-      "statistic": 1.8657574398584185,
-      "p": 0.050212860107421875,
-      "q": 0.09851829210917155
-    },
-    {
-      "pathway": "HALLMARK_APOPTOSIS",
-      "background_overlap": 65,
-      "statistic": 1.882342475657489,
-      "p": 0.05163383483886719,
-      "q": 0.09851829210917155
+      "statistic": 1.826295133684292,
+      "p": 0.05115318298339844,
+      "q": 0.11084297180175781
     },
     {
       "pathway": "HALLMARK_MYC_TARGETS_V1",
       "background_overlap": 30,
-      "statistic": 1.806394320001878,
-      "p": 0.0526580810546875,
-      "q": 0.09851829210917155
+      "statistic": 1.778649604851655,
+      "p": 0.05254554748535156,
+      "q": 0.11084297180175781
     },
     {
-      "pathway": "HALLMARK_UV_RESPONSE_UP",
-      "background_overlap": 47,
-      "statistic": 1.7839741879660056,
-      "p": 0.052875518798828125,
-      "q": 0.09851829210917155
+      "pathway": "HALLMARK_TGF_BETA_SIGNALING",
+      "background_overlap": 31,
+      "statistic": 1.7294859320427853,
+      "p": 0.05273246765136719,
+      "q": 0.11084297180175781
     },
     {
-      "pathway": "HALLMARK_IL2_STAT5_SIGNALING",
-      "background_overlap": 57,
-      "statistic": 1.8009926715075963,
-      "p": 0.05498695373535156,
-      "q": 0.09851829210917155
+      "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
+      "background_overlap": 26,
+      "statistic": 1.8981042289289287,
+      "p": 0.055385589599609375,
+      "q": 0.11084297180175781
     },
     {
       "pathway": "HALLMARK_KRAS_SIGNALING_DN",
       "background_overlap": 11,
-      "statistic": 1.766917940667156,
-      "p": 0.05747222900390625,
-      "q": 0.09885223388671875
+      "statistic": 1.764096600160701,
+      "p": 0.05690765380859375,
+      "q": 0.11084297180175781
+    },
+    {
+      "pathway": "HALLMARK_UV_RESPONSE_UP",
+      "background_overlap": 47,
+      "statistic": 1.7130957396786102,
+      "p": 0.06089973449707031,
+      "q": 0.11084297180175781
+    },
+    {
+      "pathway": "HALLMARK_APOPTOSIS",
+      "background_overlap": 65,
+      "statistic": 1.7947906459043796,
+      "p": 0.062000274658203125,
+      "q": 0.11084297180175781
+    },
+    {
+      "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
+      "background_overlap": 46,
+      "statistic": 1.7699647319194498,
+      "p": 0.062114715576171875,
+      "q": 0.11084297180175781
+    },
+    {
+      "pathway": "HALLMARK_IL2_STAT5_SIGNALING",
+      "background_overlap": 57,
+      "statistic": 1.7271258801241596,
+      "p": 0.06444358825683594,
+      "q": 0.11084297180175781
     },
     {
       "pathway": "HALLMARK_COMPLEMENT",
       "background_overlap": 67,
-      "statistic": 1.8574220099782255,
-      "p": 0.06353759765625,
-      "q": 0.10508141150841345
+      "statistic": 1.7703201961781094,
+      "p": 0.07540130615234375,
+      "q": 0.12470216017503004
     },
     {
       "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
       "background_overlap": 44,
-      "statistic": 1.6789619032355532,
-      "p": 0.06735992431640625,
-      "q": 0.10727691650390625
+      "statistic": 1.6025641661273988,
+      "p": 0.07954216003417969,
+      "q": 0.12667825486924914
     },
     {
       "pathway": "HALLMARK_UV_RESPONSE_DN",
       "background_overlap": 58,
-      "statistic": 1.5960700415875184,
-      "p": 0.08252334594726562,
-      "q": 0.12673228127615793
+      "statistic": 1.5275757472548062,
+      "p": 0.09644508361816406,
+      "q": 0.14811209269932338
     },
     {
       "pathway": "HALLMARK_P53_PATHWAY",
       "background_overlap": 57,
-      "statistic": 1.5302196475270253,
-      "p": 0.09375762939453125,
-      "q": 0.13901993324016704
-    },
-    {
-      "pathway": "HALLMARK_MYOGENESIS",
-      "background_overlap": 55,
-      "statistic": 1.485323481396137,
-      "p": 0.10109519958496094,
-      "q": 0.13937079906463623
+      "statistic": 1.4880959429964338,
+      "p": 0.10346031188964844,
+      "q": 0.14966551462809244
     },
     {
       "pathway": "HALLMARK_ADIPOGENESIS",
       "background_overlap": 58,
-      "statistic": 1.5092186257509286,
-      "p": 0.10238265991210938,
-      "q": 0.13937079906463623
+      "statistic": 1.4883065716644668,
+      "p": 0.10441780090332031,
+      "q": 0.14966551462809244
     },
     {
       "pathway": "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
       "background_overlap": 23,
-      "statistic": 1.716320522985117,
-      "p": 0.10371780395507812,
-      "q": 0.13937079906463623
+      "statistic": 1.620341187024974,
+      "p": 0.12252235412597656,
+      "q": 0.16680364047779755
+    },
+    {
+      "pathway": "HALLMARK_MYOGENESIS",
+      "background_overlap": 55,
+      "statistic": 1.3988024821559222,
+      "p": 0.12687110900878906,
+      "q": 0.16680364047779755
     },
     {
       "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
       "background_overlap": 94,
-      "statistic": 1.636039570127036,
-      "p": 0.10840797424316406,
-      "q": 0.14125887552897134
+      "statistic": 1.535580242757844,
+      "p": 0.1308116912841797,
+      "q": 0.16680364047779755
     },
     {
       "pathway": "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY",
       "background_overlap": 18,
-      "statistic": 1.5513086224268402,
-      "p": 0.11277198791503906,
-      "q": 0.1426233964807847
+      "statistic": 1.4713890248605246,
+      "p": 0.13189125061035156,
+      "q": 0.16680364047779755
     },
     {
       "pathway": "HALLMARK_FATTY_ACID_METABOLISM",
       "background_overlap": 32,
-      "statistic": 1.4637214784363919,
-      "p": 0.13178062438964844,
-      "q": 0.16190190996442524
+      "statistic": 1.425158185655575,
+      "p": 0.14265060424804688,
+      "q": 0.17525645664760045
     },
     {
       "pathway": "HALLMARK_HEME_METABOLISM",
       "background_overlap": 46,
-      "statistic": 1.4125888797982156,
-      "p": 0.1404876708984375,
-      "q": 0.1652134560249947
+      "statistic": 1.363227243635755,
+      "p": 0.15618324279785156,
+      "q": 0.1830020595241237
     },
     {
       "pathway": "HALLMARK_DNA_REPAIR",
       "background_overlap": 25,
-      "statistic": 1.3540920151063405,
-      "p": 0.14216041564941406,
-      "q": 0.1652134560249947
+      "statistic": 1.3195294733038843,
+      "p": 0.15746688842773438,
+      "q": 0.1830020595241237
     },
     {
       "pathway": "HALLMARK_PEROXISOME",
       "background_overlap": 22,
-      "statistic": 1.34424012576387,
-      "p": 0.1646251678466797,
-      "q": 0.18628637414229543
+      "statistic": 1.2943528632758943,
+      "p": 0.18773460388183594,
+      "q": 0.2124365254452354
     },
     {
       "pathway": "HALLMARK_OXIDATIVE_PHOSPHORYLATION",
       "background_overlap": 47,
-      "statistic": 1.233882609835089,
-      "p": 0.19955825805664062,
-      "q": 0.22002577170347556
+      "statistic": 1.2262361919633515,
+      "p": 0.1999378204345703,
+      "q": 0.22044426355606472
     },
     {
       "pathway": "HALLMARK_PI3K_AKT_MTOR_SIGNALING",
       "background_overlap": 27,
-      "statistic": 1.2419903577343179,
-      "p": 0.22397613525390625,
-      "q": 0.2407743453979492
+      "statistic": 1.2144181067832918,
+      "p": 0.23651504516601562,
+      "q": 0.251837102378287
     },
     {
       "pathway": "HALLMARK_MITOTIC_SPINDLE",
       "background_overlap": 58,
-      "statistic": 1.1890922315282615,
-      "p": 0.23948287963867188,
-      "q": 0.2511649713283632
+      "statistic": 1.1844871449194003,
+      "p": 0.24012374877929688,
+      "q": 0.251837102378287
     },
     {
       "pathway": "HALLMARK_PROTEIN_SECRETION",
       "background_overlap": 34,
-      "statistic": 1.1806967952430472,
-      "p": 0.2514972686767578,
-      "q": 0.25748529888334726
+      "statistic": 1.1579334618273773,
+      "p": 0.2630615234375,
+      "q": 0.26932489304315477
     },
     {
       "pathway": "HALLMARK_BILE_ACID_METABOLISM",
       "background_overlap": 16,
-      "statistic": 1.0122182038156082,
-      "p": 0.3850364685058594,
-      "q": 0.3850364685058594
+      "statistic": 0.9623939775371662,
+      "p": 0.4328289031982422,
+      "q": 0.4328289031982422
     }
   ],
   "ora": {
     "min_eb_bh": {
       "definition": "BH(min_eb_p) < 0.05 across all tested genes",
-      "n_genes": 79,
+      "n_genes": 53,
       "genes": [
-        "AKNA",
         "ANTXR1",
         "AQP1",
         "ATF3",
-        "C11orf96",
-        "C3",
         "CASK",
         "CCDC102B",
         "CD14",
-        "CD79A",
         "CEACAM5",
         "CLDN4",
         "CLPTM1L",
         "CLU",
         "COL18A1",
         "COL5A1",
-        "CSTB",
-        "CTSL",
         "CXCR4",
         "DAP",
         "DPYSL3",
@@ -346,59 +340,39 @@
         "EPCAM",
         "FNBP1",
         "FXYD5",
-        "GSR",
         "H1F0",
         "HTRA1",
         "IGFBP5",
         "IKZF1",
         "ISG15",
-        "ITGAV",
         "ITGB5",
         "ITGB6",
-        "IVNS1ABP",
-        "KRT19",
         "LAPTM4B",
-        "MAL2",
         "MARCKSL1",
         "MDK",
-        "MKI67",
         "MMP2",
         "MMP9",
         "MRC2",
-        "MS4A1",
-        "MT2A",
         "MX1",
-        "NLRC5",
         "NUPR1",
         "P4HB",
-        "PIGR",
-        "PLAUR",
         "PLTP",
         "POSTN",
-        "PSMB8",
         "PSMB9",
-        "RGS3",
         "RNF181",
         "RNF19A",
         "S100A14",
-        "S100A16",
         "SDC1",
         "SERPINE1",
         "SERPINH1",
-        "SMARCA4",
-        "SMIM14",
         "SOX4",
         "SPP1",
-        "STK17B",
-        "TGM2",
         "TIMP1",
         "TOP2A",
-        "TRABD",
         "TRAC",
         "TRIM22",
         "UBE2L6",
-        "VCAN",
-        "WFDC2"
+        "VCAN"
       ],
       "pathways": [
         {
@@ -408,132 +382,32 @@
             "COL5A1",
             "DPYSL3",
             "HTRA1",
-            "ITGAV",
             "ITGB5",
             "MMP2",
-            "PLAUR",
             "POSTN",
             "SDC1",
             "SERPINE1",
             "SERPINH1",
             "SPP1",
-            "TGM2",
             "TIMP1",
             "VCAN"
           ],
-          "k": 15,
-          "p": 8.840204007265056e-07,
-          "q": 4.420102003632528e-05
+          "k": 12,
+          "p": 1.7325300874524682e-06,
+          "q": 8.662650437262341e-05
         },
         {
           "pathway": "HALLMARK_ANGIOGENESIS",
           "background_overlap": 17,
           "hits": [
-            "ITGAV",
             "POSTN",
             "SPP1",
             "TIMP1",
             "VCAN"
           ],
-          "k": 5,
-          "p": 0.0003439611338386006,
-          "q": 0.008599028345965015
-        },
-        {
-          "pathway": "HALLMARK_MTORC1_SIGNALING",
-          "background_overlap": 49,
-          "hits": [
-            "CXCR4",
-            "ELOVL5",
-            "ENO1",
-            "GSR",
-            "IGFBP5",
-            "NUPR1",
-            "SERPINH1"
-          ],
-          "k": 7,
-          "p": 0.0024323373811518142,
-          "q": 0.028716722079754644
-        },
-        {
-          "pathway": "HALLMARK_COAGULATION",
-          "background_overlap": 50,
-          "hits": [
-            "C3",
-            "CLU",
-            "HTRA1",
-            "MMP2",
-            "MMP9",
-            "SERPINE1",
-            "TIMP1"
-          ],
-          "k": 7,
-          "p": 0.0027404121366629785,
-          "q": 0.028716722079754644
-        },
-        {
-          "pathway": "HALLMARK_APOPTOSIS",
-          "background_overlap": 65,
-          "hits": [
-            "ATF3",
-            "CD14",
-            "CLU",
-            "DAP",
-            "GSR",
-            "MMP2",
-            "TIMP1",
-            "TOP2A"
-          ],
-          "k": 8,
-          "p": 0.003150099371765636,
-          "q": 0.028716722079754644
-        },
-        {
-          "pathway": "HALLMARK_KRAS_SIGNALING_UP",
-          "background_overlap": 52,
-          "hits": [
-            "CXCR4",
-            "IKZF1",
-            "MMP9",
-            "PIGR",
-            "PLAUR",
-            "PSMB8",
-            "SPP1"
-          ],
-          "k": 7,
-          "p": 0.0034460066495705572,
-          "q": 0.028716722079754644
-        },
-        {
-          "pathway": "HALLMARK_INTERFERON_ALPHA_RESPONSE",
-          "background_overlap": 29,
-          "hits": [
-            "ISG15",
-            "MX1",
-            "PSMB8",
-            "PSMB9",
-            "UBE2L6"
-          ],
-          "k": 5,
-          "p": 0.00456325632590002,
-          "q": 0.02872425198236875
-        },
-        {
-          "pathway": "HALLMARK_HYPOXIA",
-          "background_overlap": 69,
-          "hits": [
-            "ATF3",
-            "COL5A1",
-            "CXCR4",
-            "ENO1",
-            "MT2A",
-            "PLAUR",
-            "SERPINE1",
-            "TGM2"
-          ],
-          "k": 8,
-          "p": 0.004595880317179,
-          "q": 0.02872425198236875
+          "k": 4,
+          "p": 0.0007796611381220129,
+          "q": 0.01331506977270019
         },
         {
           "pathway": "HALLMARK_GLYCOLYSIS",
@@ -546,66 +420,67 @@
             "VCAN"
           ],
           "k": 5,
-          "p": 0.0070589928243499555,
-          "q": 0.039216626801944196
+          "p": 0.0012047855256638392,
+          "q": 0.01331506977270019
         },
         {
-          "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
-          "background_overlap": 62,
-          "hits": [
-            "ISG15",
-            "MT2A",
-            "MX1",
-            "NLRC5",
-            "PSMB8",
-            "PSMB9",
-            "UBE2L6"
-          ],
-          "k": 7,
-          "p": 0.00924466362355553,
-          "q": 0.04622331811777765
-        },
-        {
-          "pathway": "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
-          "background_overlap": 23,
+          "pathway": "HALLMARK_APOPTOSIS",
+          "background_overlap": 65,
           "hits": [
             "ATF3",
+            "CD14",
             "CLU",
-            "MAL2",
-            "PLAUR"
+            "DAP",
+            "MMP2",
+            "TIMP1",
+            "TOP2A"
           ],
-          "k": 4,
-          "p": 0.010868481725874372,
-          "q": 0.04940218966306533
+          "k": 7,
+          "p": 0.0012271010411097818,
+          "q": 0.01331506977270019
         },
         {
-          "pathway": "HALLMARK_COMPLEMENT",
-          "background_overlap": 67,
+          "pathway": "HALLMARK_MTORC1_SIGNALING",
+          "background_overlap": 49,
           "hits": [
-            "C3",
+            "CXCR4",
+            "ELOVL5",
+            "ENO1",
+            "IGFBP5",
+            "NUPR1",
+            "SERPINH1"
+          ],
+          "k": 6,
+          "p": 0.0014347024087815756,
+          "q": 0.01331506977270019
+        },
+        {
+          "pathway": "HALLMARK_COAGULATION",
+          "background_overlap": 50,
+          "hits": [
             "CLU",
-            "CTSL",
-            "PLAUR",
-            "PSMB9",
+            "HTRA1",
+            "MMP2",
+            "MMP9",
             "SERPINE1",
             "TIMP1"
           ],
-          "k": 7,
-          "p": 0.013970483680345763,
-          "q": 0.05821034866810735
+          "k": 6,
+          "p": 0.0015978083727240227,
+          "q": 0.01331506977270019
         },
         {
-          "pathway": "HALLMARK_ANDROGEN_RESPONSE",
-          "background_overlap": 37,
+          "pathway": "HALLMARK_INTERFERON_ALPHA_RESPONSE",
+          "background_overlap": 29,
           "hits": [
-            "ELOVL5",
-            "GSR",
-            "ITGAV",
-            "KRT19"
+            "ISG15",
+            "MX1",
+            "PSMB9",
+            "UBE2L6"
           ],
           "k": 4,
-          "p": 0.05370330517297317,
-          "q": 0.2065511737422045
+          "p": 0.006160389328051417,
+          "q": 0.044002780914652984
         },
         {
           "pathway": "HALLMARK_APICAL_JUNCTION",
@@ -618,82 +493,73 @@
             "VCAN"
           ],
           "k": 5,
-          "p": 0.07311637955316275,
-          "q": 0.26112992697558124
+          "p": 0.016357194049036915,
+          "q": 0.10223246280648073
+        },
+        {
+          "pathway": "HALLMARK_HYPOXIA",
+          "background_overlap": 69,
+          "hits": [
+            "ATF3",
+            "COL5A1",
+            "CXCR4",
+            "ENO1",
+            "SERPINE1"
+          ],
+          "k": 5,
+          "p": 0.032289701535073156,
+          "q": 0.1793872307504064
+        },
+        {
+          "pathway": "HALLMARK_KRAS_SIGNALING_UP",
+          "background_overlap": 52,
+          "hits": [
+            "CXCR4",
+            "IKZF1",
+            "MMP9",
+            "SPP1"
+          ],
+          "k": 4,
+          "p": 0.04508567314023402,
+          "q": 0.22542836570117009
+        },
+        {
+          "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
+          "background_overlap": 62,
+          "hits": [
+            "ISG15",
+            "MX1",
+            "PSMB9",
+            "UBE2L6"
+          ],
+          "k": 4,
+          "p": 0.07678581020915835,
+          "q": 0.34902641004162893
+        },
+        {
+          "pathway": "HALLMARK_COMPLEMENT",
+          "background_overlap": 67,
+          "hits": [
+            "CLU",
+            "PSMB9",
+            "SERPINE1",
+            "TIMP1"
+          ],
+          "k": 4,
+          "p": 0.09596867102658838,
+          "q": 0.3989274860736746
         },
         {
           "pathway": "HALLMARK_ESTROGEN_RESPONSE_LATE",
           "background_overlap": 44,
           "hits": [
             "ELOVL5",
-            "KRT19",
             "MDK",
             "TOP2A"
           ],
-          "k": 4,
-          "p": 0.09009049475636932,
-          "q": 0.2815327961136541
-        },
-        {
-          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
-          "background_overlap": 44,
-          "hits": [
-            "ELOVL5",
-            "GSR",
-            "MT2A",
-            "SERPINE1"
-          ],
-          "k": 4,
-          "p": 0.09009049475636932,
-          "q": 0.2815327961136541
-        },
-        {
-          "pathway": "HALLMARK_G2M_CHECKPOINT",
-          "background_overlap": 32,
-          "hits": [
-            "MKI67",
-            "MT2A",
-            "TOP2A"
-          ],
           "k": 3,
-          "p": 0.12689196148009804,
-          "q": 0.3533197342041055
-        },
-        {
-          "pathway": "HALLMARK_E2F_TARGETS",
-          "background_overlap": 16,
-          "hits": [
-            "MKI67",
-            "TOP2A"
-          ],
-          "k": 2,
-          "p": 0.127195104313478,
-          "q": 0.3533197342041055
-        },
-        {
-          "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
-          "background_overlap": 55,
-          "hits": [
-            "CD14",
-            "PLAUR",
-            "SERPINE1",
-            "TIMP1"
-          ],
-          "k": 4,
-          "p": 0.16515514246033644,
-          "q": 0.4346187959482538
-        },
-        {
-          "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
-          "background_overlap": 39,
-          "hits": [
-            "CD79A",
-            "MMP9",
-            "TIMP1"
-          ],
-          "k": 3,
-          "p": 0.1935631182922984,
-          "q": 0.48390779573074594
+          "p": 0.10625215900559948,
+          "q": 0.3989274860736746
         },
         {
           "pathway": "HALLMARK_PEROXISOME",
@@ -703,63 +569,31 @@
             "TOP2A"
           ],
           "k": 2,
-          "p": 0.21145761048747727,
-          "q": 0.48412644613066086
+          "p": 0.11169969610062888,
+          "q": 0.3989274860736746
         },
         {
-          "pathway": "HALLMARK_APICAL_SURFACE",
-          "background_overlap": 6,
+          "pathway": "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
+          "background_overlap": 23,
           "hits": [
-            "PLAUR"
-          ],
-          "k": 1,
-          "p": 0.21301563629749076,
-          "q": 0.48412644613066086
-        },
-        {
-          "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
-          "background_overlap": 46,
-          "hits": [
-            "ELOVL5",
-            "KRT19",
-            "TGM2"
-          ],
-          "k": 3,
-          "p": 0.266975279472359,
-          "q": 0.5803810423312151
-        },
-        {
-          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
-          "background_overlap": 11,
-          "hits": [
-            "MX1"
-          ],
-          "k": 1,
-          "p": 0.35578692769951653,
-          "q": 0.716117642029331
-        },
-        {
-          "pathway": "HALLMARK_FATTY_ACID_METABOLISM",
-          "background_overlap": 32,
-          "hits": [
-            "ELOVL5",
-            "UBE2L6"
+            "ATF3",
+            "CLU"
           ],
           "k": 2,
-          "p": 0.3580588210146655,
-          "q": 0.716117642029331
+          "p": 0.1203547502621501,
+          "q": 0.40118250087383367
         },
         {
-          "pathway": "HALLMARK_IL2_STAT5_SIGNALING",
-          "background_overlap": 57,
+          "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
+          "background_overlap": 55,
           "hits": [
-            "ITGAV",
-            "SPP1",
-            "TGM2"
+            "CD14",
+            "SERPINE1",
+            "TIMP1"
           ],
           "k": 3,
-          "p": 0.3867365428721164,
-          "q": 0.7161787830965118
+          "p": 0.17295234086094308,
+          "q": 0.5404760651904471
         },
         {
           "pathway": "HALLMARK_P53_PATHWAY",
@@ -770,29 +604,61 @@
             "SDC1"
           ],
           "k": 3,
-          "p": 0.3867365428721164,
-          "q": 0.7161787830965118
+          "p": 0.18618652036575703,
+          "q": 0.5476074128404619
         },
         {
-          "pathway": "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY",
-          "background_overlap": 18,
+          "pathway": "HALLMARK_FATTY_ACID_METABOLISM",
+          "background_overlap": 32,
           "hits": [
-            "GSR"
-          ],
-          "k": 1,
-          "p": 0.5136521430324965,
-          "q": 0.9172359697008867
-        },
-        {
-          "pathway": "HALLMARK_HEME_METABOLISM",
-          "background_overlap": 46,
-          "hits": [
-            "C3",
-            "RNF19A"
+            "ELOVL5",
+            "UBE2L6"
           ],
           "k": 2,
-          "p": 0.5440033706781179,
-          "q": 0.9263928401919324
+          "p": 0.2039951537924986,
+          "q": 0.5666532049791628
+        },
+        {
+          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
+          "background_overlap": 11,
+          "hits": [
+            "MX1"
+          ],
+          "k": 1,
+          "p": 0.2540200267725094,
+          "q": 0.6684737546644984
+        },
+        {
+          "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
+          "background_overlap": 39,
+          "hits": [
+            "MMP9",
+            "TIMP1"
+          ],
+          "k": 2,
+          "p": 0.2726809592022396,
+          "q": 0.6817023980055991
+        },
+        {
+          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
+          "background_overlap": 44,
+          "hits": [
+            "ELOVL5",
+            "SERPINE1"
+          ],
+          "k": 2,
+          "p": 0.32188457166256945,
+          "q": 0.7632267479140207
+        },
+        {
+          "pathway": "HALLMARK_E2F_TARGETS",
+          "background_overlap": 16,
+          "hits": [
+            "TOP2A"
+          ],
+          "k": 1,
+          "p": 0.34740700886257303,
+          "q": 0.7632267479140207
         },
         {
           "pathway": "HALLMARK_UV_RESPONSE_UP",
@@ -802,8 +668,8 @@
             "EPCAM"
           ],
           "k": 2,
-          "p": 0.5558357041151594,
-          "q": 0.9263928401919324
+          "p": 0.35108430404044955,
+          "q": 0.7632267479140207
         },
         {
           "pathway": "HALLMARK_MYOGENESIS",
@@ -813,28 +679,8 @@
             "ITGB5"
           ],
           "k": 2,
-          "p": 0.6427018842372174,
-          "q": 0.9643895003081858
-        },
-        {
-          "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
-          "background_overlap": 26,
-          "hits": [
-            "ATF3"
-          ],
-          "k": 1,
-          "p": 0.6477183358328327,
-          "q": 0.9643895003081858
-        },
-        {
-          "pathway": "HALLMARK_PI3K_AKT_MTOR_SIGNALING",
-          "background_overlap": 27,
-          "hits": [
-            "CXCR4"
-          ],
-          "k": 1,
-          "p": 0.6616683365692768,
-          "q": 0.9643895003081858
+          "p": 0.4266836298452536,
+          "q": 0.8889242288442784
         },
         {
           "pathway": "HALLMARK_UV_RESPONSE_DN",
@@ -844,8 +690,28 @@
             "SERPINE1"
           ],
           "k": 2,
-          "p": 0.6717048348567782,
-          "q": 0.9643895003081858
+          "p": 0.45391589004124777,
+          "q": 0.9078317800824955
+        },
+        {
+          "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
+          "background_overlap": 26,
+          "hits": [
+            "ATF3"
+          ],
+          "k": 1,
+          "p": 0.5010795969910601,
+          "q": 0.9415053505707038
+        },
+        {
+          "pathway": "HALLMARK_PI3K_AKT_MTOR_SIGNALING",
+          "background_overlap": 27,
+          "hits": [
+            "CXCR4"
+          ],
+          "k": 1,
+          "p": 0.5143341239882899,
+          "q": 0.9415053505707038
         },
         {
           "pathway": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
@@ -854,8 +720,8 @@
             "CD14"
           ],
           "k": 1,
-          "p": 0.67507265021573,
-          "q": 0.9643895003081858
+          "p": 0.5272429963195941,
+          "q": 0.9415053505707038
         },
         {
           "pathway": "HALLMARK_TGF_BETA_SIGNALING",
@@ -864,29 +730,68 @@
             "SERPINE1"
           ],
           "k": 1,
-          "p": 0.7122183045323692,
-          "q": 0.9765813049575789
+          "p": 0.563983032217746,
+          "q": 0.9593259073750198
+        },
+        {
+          "pathway": "HALLMARK_G2M_CHECKPOINT",
+          "background_overlap": 32,
+          "hits": [
+            "TOP2A"
+          ],
+          "k": 1,
+          "p": 0.5755955444250118,
+          "q": 0.9593259073750198
+        },
+        {
+          "pathway": "HALLMARK_ANDROGEN_RESPONSE",
+          "background_overlap": 37,
+          "hits": [
+            "ELOVL5"
+          ],
+          "k": 1,
+          "p": 0.6292570363456846,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
+          "background_overlap": 46,
+          "hits": [
+            "ELOVL5"
+          ],
+          "k": 1,
+          "p": 0.7095833900928821,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_HEME_METABOLISM",
+          "background_overlap": 46,
+          "hits": [
+            "RNF19A"
+          ],
+          "k": 1,
+          "p": 0.7095833900928821,
+          "q": 1.0
         },
         {
           "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
           "background_overlap": 94,
           "hits": [
             "ATF3",
-            "PLAUR",
             "SERPINE1"
           ],
-          "k": 3,
-          "p": 0.7226701656686084,
-          "q": 0.9765813049575789
+          "k": 2,
+          "p": 0.7167676921738152,
+          "q": 1.0
         },
         {
-          "pathway": "HALLMARK_ADIPOGENESIS",
-          "background_overlap": 58,
+          "pathway": "HALLMARK_IL2_STAT5_SIGNALING",
+          "background_overlap": 57,
           "hits": [
-            "C3"
+            "SPP1"
           ],
           "k": 1,
-          "p": 0.9043085841510788,
+          "p": 0.7848527197675048,
           "q": 1.0
         },
         {
@@ -896,7 +801,23 @@
             "TOP2A"
           ],
           "k": 1,
-          "p": 0.9043085841510788,
+          "p": 0.7906586290609481,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_ADIPOGENESIS",
+          "background_overlap": 58,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_APICAL_SURFACE",
+          "background_overlap": 6,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
           "q": 1.0
         },
         {
@@ -966,6 +887,14 @@
         {
           "pathway": "HALLMARK_PROTEIN_SECRETION",
           "background_overlap": 34,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY",
+          "background_overlap": 18,
           "hits": [],
           "k": 0,
           "p": 1.0,
@@ -991,9 +920,8 @@
     },
     "rand_nominal": {
       "definition": "p_rand < 0.01",
-      "n_genes": 132,
+      "n_genes": 123,
       "genes": [
-        "ABCA1",
         "ADAMTS1",
         "AKNA",
         "ANTXR1",
@@ -1004,13 +932,13 @@
         "BMP1",
         "C11orf96",
         "C3",
+        "C6orf62",
         "CASK",
         "CCDC102B",
         "CD14",
         "CD79A",
         "CDC42SE2",
         "CEACAM5",
-        "CGN",
         "CLDN4",
         "CLPTM1L",
         "CLU",
@@ -1023,9 +951,10 @@
         "CXCL9",
         "CXCR4",
         "DAP",
-        "DDIT4",
+        "DAP3",
         "DPYSL3",
         "DTX3L",
+        "EEF1G",
         "EIF2AK2",
         "ELOVL5",
         "ENO1",
@@ -1036,19 +965,17 @@
         "FXYD5",
         "GAK",
         "GALNT10",
-        "GJA1",
-        "GRAMD1A",
         "GSR",
         "H1F0",
+        "HEXA",
         "HMCN1",
         "HTRA1",
-        "IFI44",
         "IFI6",
-        "IFITM2",
         "IFITM3",
         "IGFBP5",
         "IKZF1",
         "ISG15",
+        "ITGA3",
         "ITGAV",
         "ITGB5",
         "ITGB6",
@@ -1066,19 +993,16 @@
         "MET",
         "MKI67",
         "MMP11",
-        "MMP14",
         "MMP2",
         "MMP9",
         "MRC2",
         "MS4A1",
-        "MT2A",
         "MX1",
         "MZB1",
         "NLRC5",
         "NUPR1",
         "P4HB",
         "PIGR",
-        "PKM",
         "PLAUR",
         "PLEKHO1",
         "PLTP",
@@ -1096,9 +1020,6 @@
         "SDC1",
         "SERPINE1",
         "SERPINH1",
-        "SFTPB",
-        "SHISA5",
-        "SKIL",
         "SMAD3",
         "SMAP2",
         "SMARCA4",
@@ -1108,13 +1029,11 @@
         "SPP1",
         "STK17B",
         "TAP1",
-        "TAP2",
         "TGFBI",
         "TGM2",
         "THBS1",
         "TIMP1",
         "TKT",
-        "TNFRSF12A",
         "TOP2A",
         "TRABD",
         "TRAC",
@@ -1123,6 +1042,7 @@
         "UHMK1",
         "VCAN",
         "WFDC2",
+        "ZMAT2",
         "ZNF24",
         "ZNF664"
       ],
@@ -1134,11 +1054,9 @@
             "BMP1",
             "COL5A1",
             "DPYSL3",
-            "GJA1",
             "HTRA1",
             "ITGAV",
             "ITGB5",
-            "MMP14",
             "MMP2",
             "PLAUR",
             "POSTN",
@@ -1150,12 +1068,11 @@
             "TGM2",
             "THBS1",
             "TIMP1",
-            "TNFRSF12A",
             "VCAN"
           ],
-          "k": 21,
-          "p": 1.0229951123732305e-07,
-          "q": 5.114975561866152e-06
+          "k": 18,
+          "p": 3.5571987774702e-06,
+          "q": 0.00017785993887351
         },
         {
           "pathway": "HALLMARK_INTERFERON_ALPHA_RESPONSE",
@@ -1163,8 +1080,6 @@
           "hits": [
             "CXCL10",
             "EIF2AK2",
-            "IFI44",
-            "IFITM2",
             "IFITM3",
             "ISG15",
             "MX1",
@@ -1172,51 +1087,10 @@
             "PSMB9",
             "TAP1",
             "UBE2L6"
-          ],
-          "k": 11,
-          "p": 7.694266752926038e-07,
-          "q": 1.9235666882315095e-05
-        },
-        {
-          "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
-          "background_overlap": 62,
-          "hits": [
-            "CXCL10",
-            "CXCL9",
-            "EIF2AK2",
-            "IFI44",
-            "IFITM2",
-            "IFITM3",
-            "ISG15",
-            "MT2A",
-            "MX1",
-            "NLRC5",
-            "PSMB8",
-            "PSMB9",
-            "TAP1",
-            "UBE2L6"
-          ],
-          "k": 14,
-          "p": 2.521787374127864e-05,
-          "q": 0.0004202978956879774
-        },
-        {
-          "pathway": "HALLMARK_GLYCOLYSIS",
-          "background_overlap": 32,
-          "hits": [
-            "COL5A1",
-            "CXCR4",
-            "DDIT4",
-            "ENO1",
-            "MET",
-            "PKM",
-            "SDC1",
-            "TGFBI",
-            "VCAN"
           ],
           "k": 9,
-          "p": 0.00012751523909165842,
-          "q": 0.0015939404886457303
+          "p": 3.0425953480828066e-05,
+          "q": 0.0007606488370207016
         },
         {
           "pathway": "HALLMARK_COAGULATION",
@@ -1227,16 +1101,15 @@
             "CLU",
             "HTRA1",
             "MMP11",
-            "MMP14",
             "MMP2",
             "MMP9",
             "SERPINE1",
             "THBS1",
             "TIMP1"
           ],
-          "k": 11,
-          "p": 0.00025230865482724394,
-          "q": 0.0025230865482724395
+          "k": 10,
+          "p": 0.000619003255609096,
+          "q": 0.00963464815102477
         },
         {
           "pathway": "HALLMARK_KRAS_SIGNALING_UP",
@@ -1254,27 +1127,28 @@
             "SPP1"
           ],
           "k": 10,
-          "p": 0.0014953246744338787,
-          "q": 0.012461038953615656
+          "p": 0.0008587340010761546,
+          "q": 0.00963464815102477
         },
         {
-          "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
-          "background_overlap": 55,
+          "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
+          "background_overlap": 62,
           "hits": [
-            "ABCA1",
-            "CD14",
             "CXCL10",
             "CXCL9",
             "EIF2AK2",
-            "MET",
-            "MMP14",
-            "PLAUR",
-            "SERPINE1",
-            "TIMP1"
+            "IFITM3",
+            "ISG15",
+            "MX1",
+            "NLRC5",
+            "PSMB8",
+            "PSMB9",
+            "TAP1",
+            "UBE2L6"
           ],
-          "k": 10,
-          "p": 0.002334632189191791,
-          "q": 0.016162210497490285
+          "k": 11,
+          "p": 0.000963464815102477,
+          "q": 0.00963464815102477
         },
         {
           "pathway": "HALLMARK_APOPTOSIS",
@@ -1284,17 +1158,33 @@
             "CD14",
             "CLU",
             "DAP",
+            "DAP3",
             "GSR",
             "IFITM3",
             "MMP2",
             "TAP1",
             "TIMP1",
-            "TNFRSF12A",
             "TOP2A"
           ],
           "k": 11,
-          "p": 0.0025859536795984454,
-          "q": 0.016162210497490285
+          "p": 0.00144996250798523,
+          "q": 0.012083020899876918
+        },
+        {
+          "pathway": "HALLMARK_GLYCOLYSIS",
+          "background_overlap": 32,
+          "hits": [
+            "COL5A1",
+            "CXCR4",
+            "ENO1",
+            "MET",
+            "SDC1",
+            "TGFBI",
+            "VCAN"
+          ],
+          "k": 7,
+          "p": 0.002445476048612974,
+          "q": 0.016464266383887538
         },
         {
           "pathway": "HALLMARK_ANGIOGENESIS",
@@ -1307,41 +1197,25 @@
             "VCAN"
           ],
           "k": 5,
-          "p": 0.003600669037998423,
-          "q": 0.020003716877769015
+          "p": 0.0026342826214220062,
+          "q": 0.016464266383887538
         },
         {
-          "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
-          "background_overlap": 39,
+          "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
+          "background_overlap": 55,
           "hits": [
-            "CD79A",
-            "CXCL13",
+            "CD14",
+            "CXCL10",
             "CXCL9",
-            "MMP9",
-            "TAP1",
-            "TAP2",
+            "EIF2AK2",
+            "MET",
+            "PLAUR",
+            "SERPINE1",
             "TIMP1"
           ],
-          "k": 7,
-          "p": 0.01141849524497328,
-          "q": 0.05150343439346155
-        },
-        {
-          "pathway": "HALLMARK_MTORC1_SIGNALING",
-          "background_overlap": 49,
-          "hits": [
-            "CXCR4",
-            "DDIT4",
-            "ELOVL5",
-            "ENO1",
-            "GSR",
-            "IGFBP5",
-            "NUPR1",
-            "SERPINH1"
-          ],
           "k": 8,
-          "p": 0.012355088307343293,
-          "q": 0.05150343439346155
+          "p": 0.016222787470535724,
+          "q": 0.0901265970585318
         },
         {
           "pathway": "HALLMARK_HYPOXIA",
@@ -1350,31 +1224,33 @@
             "ATF3",
             "COL5A1",
             "CXCR4",
-            "DDIT4",
             "ENO1",
-            "MT2A",
+            "HEXA",
             "PLAUR",
             "SERPINE1",
             "TGFBI",
             "TGM2"
           ],
-          "k": 10,
-          "p": 0.012360824254430771,
-          "q": 0.05150343439346155
+          "k": 9,
+          "p": 0.021628392786631714,
+          "q": 0.09177901428898325
         },
         {
-          "pathway": "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
-          "background_overlap": 23,
+          "pathway": "HALLMARK_APICAL_JUNCTION",
+          "background_overlap": 58,
           "hits": [
-            "ATF3",
-            "CLU",
-            "MAL2",
-            "PLAUR",
-            "TNFRSF12A"
+            "BMP1",
+            "CLDN4",
+            "ITGA3",
+            "MDK",
+            "MMP2",
+            "MMP9",
+            "TGFBI",
+            "VCAN"
           ],
-          "k": 5,
-          "p": 0.014257058069094464,
-          "q": 0.0548348387272864
+          "k": 8,
+          "p": 0.02191357328667622,
+          "q": 0.09177901428898325
         },
         {
           "pathway": "HALLMARK_ANDROGEN_RESPONSE",
@@ -1388,8 +1264,52 @@
             "KRT8"
           ],
           "k": 6,
-          "p": 0.030079895806364224,
-          "q": 0.1068078502056645
+          "p": 0.022026963429355978,
+          "q": 0.09177901428898325
+        },
+        {
+          "pathway": "HALLMARK_MTORC1_SIGNALING",
+          "background_overlap": 49,
+          "hits": [
+            "CXCR4",
+            "ELOVL5",
+            "ENO1",
+            "GSR",
+            "IGFBP5",
+            "NUPR1",
+            "SERPINH1"
+          ],
+          "k": 7,
+          "p": 0.026358922066309368,
+          "q": 0.09997555405965848
+        },
+        {
+          "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
+          "background_overlap": 39,
+          "hits": [
+            "CD79A",
+            "CXCL13",
+            "CXCL9",
+            "MMP9",
+            "TAP1",
+            "TIMP1"
+          ],
+          "k": 6,
+          "p": 0.027993155136704372,
+          "q": 0.09997555405965848
+        },
+        {
+          "pathway": "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
+          "background_overlap": 23,
+          "hits": [
+            "ATF3",
+            "CLU",
+            "MAL2",
+            "PLAUR"
+          ],
+          "k": 4,
+          "p": 0.047003204413824363,
+          "q": 0.15667734804608122
         },
         {
           "pathway": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
@@ -1398,12 +1318,11 @@
             "CD14",
             "CXCL10",
             "CXCL13",
-            "CXCL9",
-            "TNFRSF12A"
+            "CXCL9"
           ],
-          "k": 5,
-          "p": 0.03204235506169935,
-          "q": 0.1068078502056645
+          "k": 4,
+          "p": 0.08620256396264889,
+          "q": 0.2693830123832778
         },
         {
           "pathway": "HALLMARK_COMPLEMENT",
@@ -1412,68 +1331,14 @@
             "C3",
             "CLU",
             "CTSL",
-            "MMP14",
             "PLAUR",
             "PSMB9",
             "SERPINE1",
             "TIMP1"
           ],
-          "k": 8,
-          "p": 0.06661734940184659,
-          "q": 0.2081792168807706
-        },
-        {
-          "pathway": "HALLMARK_APICAL_JUNCTION",
-          "background_overlap": 58,
-          "hits": [
-            "BMP1",
-            "CLDN4",
-            "MDK",
-            "MMP2",
-            "MMP9",
-            "TGFBI",
-            "VCAN"
-          ],
           "k": 7,
-          "p": 0.079832149953877,
-          "q": 0.2348004410408147
-        },
-        {
-          "pathway": "HALLMARK_TGF_BETA_SIGNALING",
-          "background_overlap": 31,
-          "hits": [
-            "SERPINE1",
-            "SKIL",
-            "SMAD3",
-            "THBS1"
-          ],
-          "k": 4,
-          "p": 0.1397027195009252,
-          "q": 0.3728127186960073
-        },
-        {
-          "pathway": "HALLMARK_G2M_CHECKPOINT",
-          "background_overlap": 32,
-          "hits": [
-            "MKI67",
-            "MT2A",
-            "SMAD3",
-            "TOP2A"
-          ],
-          "k": 4,
-          "p": 0.15204214892205634,
-          "q": 0.3728127186960073
-        },
-        {
-          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
-          "background_overlap": 11,
-          "hits": [
-            "MX1",
-            "SKIL"
-          ],
-          "k": 2,
-          "p": 0.15833149228042775,
-          "q": 0.3728127186960073
+          "p": 0.10873569084065263,
+          "q": 0.3198108554136842
         },
         {
           "pathway": "HALLMARK_IL2_STAT5_SIGNALING",
@@ -1487,37 +1352,8 @@
             "TGM2"
           ],
           "k": 6,
-          "p": 0.1640375962262432,
-          "q": 0.3728127186960073
-        },
-        {
-          "pathway": "HALLMARK_P53_PATHWAY",
-          "background_overlap": 57,
-          "hits": [
-            "ATF3",
-            "DDIT4",
-            "KRT17",
-            "NUPR1",
-            "SDC1",
-            "TAP1"
-          ],
-          "k": 6,
-          "p": 0.1640375962262432,
-          "q": 0.3728127186960073
-        },
-        {
-          "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
-          "background_overlap": 46,
-          "hits": [
-            "ELOVL5",
-            "GJA1",
-            "KRT19",
-            "KRT8",
-            "TGM2"
-          ],
-          "k": 5,
-          "p": 0.1775744471752764,
-          "q": 0.38603140690277477
+          "p": 0.1289801512677112,
+          "q": 0.3582781979658644
         },
         {
           "pathway": "HALLMARK_E2F_TARGETS",
@@ -1527,8 +1363,22 @@
             "TOP2A"
           ],
           "k": 2,
-          "p": 0.2812026251684076,
-          "q": 0.5737100415670056
+          "p": 0.2540297359846453,
+          "q": 0.6043139605111963
+        },
+        {
+          "pathway": "HALLMARK_P53_PATHWAY",
+          "background_overlap": 57,
+          "hits": [
+            "ATF3",
+            "KRT17",
+            "NUPR1",
+            "SDC1",
+            "TAP1"
+          ],
+          "k": 5,
+          "p": 0.263823478183024,
+          "q": 0.6043139605111963
         },
         {
           "pathway": "HALLMARK_PANCREAS_BETA_CELLS",
@@ -1537,8 +1387,8 @@
             "LMO2"
           ],
           "k": 1,
-          "p": 0.2868550207835028,
-          "q": 0.5737100415670056
+          "p": 0.26968537299688183,
+          "q": 0.6043139605111963
         },
         {
           "pathway": "HALLMARK_ESTROGEN_RESPONSE_LATE",
@@ -1550,35 +1400,45 @@
             "TOP2A"
           ],
           "k": 4,
-          "p": 0.322970600091284,
-          "q": 0.575084547034174
+          "p": 0.2777319082280534,
+          "q": 0.6043139605111963
         },
         {
-          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
-          "background_overlap": 44,
+          "pathway": "HALLMARK_TGF_BETA_SIGNALING",
+          "background_overlap": 31,
+          "hits": [
+            "SERPINE1",
+            "SMAD3",
+            "THBS1"
+          ],
+          "k": 3,
+          "p": 0.2912379345278741,
+          "q": 0.6043139605111963
+        },
+        {
+          "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
+          "background_overlap": 46,
           "hits": [
             "ELOVL5",
-            "GSR",
-            "MT2A",
-            "SERPINE1"
+            "KRT19",
+            "KRT8",
+            "TGM2"
           ],
           "k": 4,
-          "p": 0.322970600091284,
-          "q": 0.575084547034174
+          "p": 0.3057720241598757,
+          "q": 0.6043139605111963
         },
         {
-          "pathway": "HALLMARK_UV_RESPONSE_DN",
-          "background_overlap": 58,
+          "pathway": "HALLMARK_G2M_CHECKPOINT",
+          "background_overlap": 32,
           "hits": [
-            "GJA1",
-            "IGFBP5",
-            "MET",
-            "SERPINE1",
-            "SMAD3"
+            "MKI67",
+            "SMAD3",
+            "TOP2A"
           ],
-          "k": 5,
-          "p": 0.327549824448044,
-          "q": 0.575084547034174
+          "k": 3,
+          "p": 0.30832813242544954,
+          "q": 0.6043139605111963
         },
         {
           "pathway": "HALLMARK_APICAL_SURFACE",
@@ -1587,37 +1447,8 @@
             "PLAUR"
           ],
           "k": 1,
-          "p": 0.33354903727982094,
-          "q": 0.575084547034174
-        },
-        {
-          "pathway": "HALLMARK_UV_RESPONSE_UP",
-          "background_overlap": 47,
-          "hits": [
-            "ATF3",
-            "EPCAM",
-            "MMP14",
-            "TAP1"
-          ],
-          "k": 4,
-          "p": 0.36885116715607424,
-          "q": 0.6147519452601238
-        },
-        {
-          "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
-          "background_overlap": 94,
-          "hits": [
-            "ABCA1",
-            "ATF3",
-            "CXCL10",
-            "PLAUR",
-            "SERPINE1",
-            "SMAD3",
-            "TAP1"
-          ],
-          "k": 7,
-          "p": 0.41707688515212743,
-          "q": 0.6665302403021821
+          "p": 0.3142432594658221,
+          "q": 0.6043139605111963
         },
         {
           "pathway": "HALLMARK_PEROXISOME",
@@ -1627,19 +1458,58 @@
             "TOP2A"
           ],
           "k": 2,
-          "p": 0.42657935379339657,
-          "q": 0.6665302403021821
+          "p": 0.39116080146440696,
+          "q": 0.7243718545637166
         },
         {
-          "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
-          "background_overlap": 26,
+          "pathway": "HALLMARK_UV_RESPONSE_DN",
+          "background_overlap": 58,
+          "hits": [
+            "IGFBP5",
+            "MET",
+            "SERPINE1",
+            "SMAD3"
+          ],
+          "k": 4,
+          "p": 0.47489225327901985,
+          "q": 0.8306998713687459
+        },
+        {
+          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
+          "background_overlap": 11,
+          "hits": [
+            "MX1"
+          ],
+          "k": 1,
+          "p": 0.49966583487314653,
+          "q": 0.8306998713687459
+        },
+        {
+          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
+          "background_overlap": 44,
+          "hits": [
+            "ELOVL5",
+            "GSR",
+            "SERPINE1"
+          ],
+          "k": 3,
+          "p": 0.5079177295432311,
+          "q": 0.8306998713687459
+        },
+        {
+          "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
+          "background_overlap": 94,
           "hits": [
             "ATF3",
-            "DDIT4"
+            "CXCL10",
+            "PLAUR",
+            "SERPINE1",
+            "SMAD3",
+            "TAP1"
           ],
-          "k": 2,
-          "p": 0.5148392566287164,
-          "q": 0.7800594797404794
+          "k": 6,
+          "p": 0.5150339202486225,
+          "q": 0.8306998713687459
         },
         {
           "pathway": "HALLMARK_HEME_METABOLISM",
@@ -1650,8 +1520,20 @@
             "RNF19A"
           ],
           "k": 3,
-          "p": 0.5879137097447653,
-          "q": 0.8645789849187726
+          "p": 0.538542253536922,
+          "q": 0.838558568867764
+        },
+        {
+          "pathway": "HALLMARK_UV_RESPONSE_UP",
+          "background_overlap": 47,
+          "hits": [
+            "ATF3",
+            "EPCAM",
+            "TAP1"
+          ],
+          "k": 3,
+          "p": 0.5534486554527243,
+          "q": 0.838558568867764
         },
         {
           "pathway": "HALLMARK_FATTY_ACID_METABOLISM",
@@ -1661,18 +1543,8 @@
             "UBE2L6"
           ],
           "k": 2,
-          "p": 0.6295136466301079,
-          "q": 0.8993052094715828
-        },
-        {
-          "pathway": "HALLMARK_BILE_ACID_METABOLISM",
-          "background_overlap": 16,
-          "hits": [
-            "ABCA1"
-          ],
-          "k": 1,
-          "p": 0.6620606421388854,
-          "q": 0.9195286696373408
+          "p": 0.5899067979511223,
+          "q": 0.8675099969869446
         },
         {
           "pathway": "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY",
@@ -1681,20 +1553,18 @@
             "GSR"
           ],
           "k": 1,
-          "p": 0.7051030355407191,
-          "q": 0.9528419399198906
+          "p": 0.6786379140029781,
+          "q": 0.9694827342899688
         },
         {
-          "pathway": "HALLMARK_ADIPOGENESIS",
-          "background_overlap": 58,
+          "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
+          "background_overlap": 26,
           "hits": [
-            "ABCA1",
-            "C3",
-            "TKT"
+            "ATF3"
           ],
-          "k": 3,
-          "p": 0.74312441732421,
-          "q": 0.9777952859529079
+          "k": 1,
+          "p": 0.8066199753884793,
+          "q": 1.0
         },
         {
           "pathway": "HALLMARK_PI3K_AKT_MTOR_SIGNALING",
@@ -1703,7 +1573,7 @@
             "CXCR4"
           ],
           "k": 1,
-          "p": 0.840539346612859,
+          "p": 0.8185426535976107,
           "q": 1.0
         },
         {
@@ -1713,7 +1583,7 @@
             "PSMA7"
           ],
           "k": 1,
-          "p": 0.8701712886212868,
+          "p": 0.8501083417583759,
           "q": 1.0
         },
         {
@@ -1724,17 +1594,18 @@
             "ITGB5"
           ],
           "k": 2,
-          "p": 0.8854343980722352,
+          "p": 0.859309806522278,
           "q": 1.0
         },
         {
-          "pathway": "HALLMARK_PROTEIN_SECRETION",
-          "background_overlap": 34,
+          "pathway": "HALLMARK_ADIPOGENESIS",
+          "background_overlap": 58,
           "hits": [
-            "ABCA1"
+            "C3",
+            "TKT"
           ],
-          "k": 1,
-          "p": 0.9013470169422375,
+          "k": 2,
+          "p": 0.8789864775703657,
           "q": 1.0
         },
         {
@@ -1744,7 +1615,7 @@
             "ATP5PD"
           ],
           "k": 1,
-          "p": 0.9597477282723421,
+          "p": 0.9495329062153012,
           "q": 1.0
         },
         {
@@ -1754,7 +1625,15 @@
             "TOP2A"
           ],
           "k": 1,
-          "p": 0.9812376462330776,
+          "p": 0.9751770590759937,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_BILE_ACID_METABOLISM",
+          "background_overlap": 16,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
           "q": 1.0
         },
         {
@@ -1790,6 +1669,14 @@
           "q": 1.0
         },
         {
+          "pathway": "HALLMARK_PROTEIN_SECRETION",
+          "background_overlap": 34,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
+          "q": 1.0
+        },
+        {
           "pathway": "HALLMARK_SPERMATOGENESIS",
           "background_overlap": 3,
           "hits": [],
@@ -1809,14 +1696,14 @@
     },
     "eb_nominal": {
       "definition": "min_eb_p < 0.005",
-      "n_genes": 132,
+      "n_genes": 125,
       "genes": [
         "ABCA1",
         "ADAMTS1",
         "AKNA",
-        "ALDH3A2",
         "ANTXR1",
         "AQP1",
+        "ARPC4",
         "ATF3",
         "ATP5PD",
         "C11orf96",
@@ -1827,7 +1714,7 @@
         "CD79A",
         "CDC42SE2",
         "CEACAM5",
-        "CGN",
+        "CEACAM6",
         "CLDN4",
         "CLPTM1L",
         "CLU",
@@ -1855,21 +1742,17 @@
         "FXYD5",
         "GAK",
         "GALNT10",
-        "GJA1",
         "GRAMD1A",
         "GSR",
         "H1F0",
         "HMCN1",
-        "HOPX",
         "HTRA1",
-        "IFI44",
         "IFI6",
-        "IFITM2",
         "IFITM3",
-        "IGFBP4",
         "IGFBP5",
         "IKZF1",
         "ISG15",
+        "ITGA3",
         "ITGAV",
         "ITGB5",
         "ITGB6",
@@ -1899,15 +1782,12 @@
         "NUPR1",
         "P4HB",
         "PIGR",
-        "PKM",
         "PLAUR",
-        "PLEKHO1",
         "PLTP",
         "POSTN",
         "PSMA7",
         "PSMB8",
         "PSMB9",
-        "PTGDS",
         "PTPN13",
         "RGS3",
         "RNF181",
@@ -1927,9 +1807,9 @@
         "SMIM14",
         "SOX4",
         "SPP1",
+        "ST6GAL1",
         "STK17B",
         "TAP1",
-        "TAP2",
         "TGM2",
         "THBS1",
         "TIMP1",
@@ -1952,9 +1832,7 @@
             "COL5A1",
             "COL6A3",
             "DPYSL3",
-            "GJA1",
             "HTRA1",
-            "IGFBP4",
             "ITGAV",
             "ITGB5",
             "MMP14",
@@ -1971,9 +1849,9 @@
             "TNFRSF12A",
             "VCAN"
           ],
-          "k": 21,
-          "p": 1.0229951123732305e-07,
-          "q": 5.114975561866152e-06
+          "k": 19,
+          "p": 9.856936832656962e-07,
+          "q": 4.9284684163284814e-05
         },
         {
           "pathway": "HALLMARK_INTERFERON_ALPHA_RESPONSE",
@@ -1981,8 +1859,6 @@
           "hits": [
             "CXCL10",
             "EIF2AK2",
-            "IFI44",
-            "IFITM2",
             "IFITM3",
             "ISG15",
             "MX1",
@@ -1991,9 +1867,29 @@
             "TAP1",
             "UBE2L6"
           ],
+          "k": 9,
+          "p": 3.469679507615618e-05,
+          "q": 0.0008674198769039044
+        },
+        {
+          "pathway": "HALLMARK_KRAS_SIGNALING_UP",
+          "background_overlap": 52,
+          "hits": [
+            "CXCL10",
+            "CXCR4",
+            "IKZF1",
+            "ITGBL1",
+            "MMP11",
+            "MMP9",
+            "PIGR",
+            "PLAUR",
+            "PSMB8",
+            "SPP1",
+            "ST6GAL1"
+          ],
           "k": 11,
-          "p": 7.694266752926038e-07,
-          "q": 1.9235666882315095e-05
+          "p": 0.00022378998292049758,
+          "q": 0.003505779729665965
         },
         {
           "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
@@ -2002,8 +1898,6 @@
             "CXCL10",
             "CXCL9",
             "EIF2AK2",
-            "IFI44",
-            "IFITM2",
             "IFITM3",
             "ISG15",
             "MT2A",
@@ -2014,9 +1908,9 @@
             "TAP1",
             "UBE2L6"
           ],
-          "k": 14,
-          "p": 2.521787374127864e-05,
-          "q": 0.0004202978956879774
+          "k": 12,
+          "p": 0.0002804623783732772,
+          "q": 0.003505779729665965
         },
         {
           "pathway": "HALLMARK_COAGULATION",
@@ -2034,27 +1928,8 @@
             "TIMP1"
           ],
           "k": 10,
-          "p": 0.0010868642347575436,
-          "q": 0.013585802934469295
-        },
-        {
-          "pathway": "HALLMARK_KRAS_SIGNALING_UP",
-          "background_overlap": 52,
-          "hits": [
-            "CXCL10",
-            "CXCR4",
-            "IKZF1",
-            "ITGBL1",
-            "MMP11",
-            "MMP9",
-            "PIGR",
-            "PLAUR",
-            "PSMB8",
-            "SPP1"
-          ],
-          "k": 10,
-          "p": 0.0014953246744338787,
-          "q": 0.014953246744338787
+          "p": 0.0007048181596571282,
+          "q": 0.007048181596571282
         },
         {
           "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
@@ -2072,8 +1947,8 @@
             "TIMP1"
           ],
           "k": 10,
-          "p": 0.002334632189191791,
-          "q": 0.01847109771141747
+          "p": 0.0015385647346563079,
+          "q": 0.011839763311610817
         },
         {
           "pathway": "HALLMARK_APOPTOSIS",
@@ -2092,8 +1967,8 @@
             "TOP2A"
           ],
           "k": 11,
-          "p": 0.0025859536795984454,
-          "q": 0.01847109771141747
+          "p": 0.0016575668636255143,
+          "q": 0.011839763311610817
         },
         {
           "pathway": "HALLMARK_ANGIOGENESIS",
@@ -2106,40 +1981,8 @@
             "VCAN"
           ],
           "k": 5,
-          "p": 0.003600669037998423,
-          "q": 0.02037470026528643
-        },
-        {
-          "pathway": "HALLMARK_GLYCOLYSIS",
-          "background_overlap": 32,
-          "hits": [
-            "COL5A1",
-            "CXCR4",
-            "ENO1",
-            "MET",
-            "PKM",
-            "SDC1",
-            "VCAN"
-          ],
-          "k": 7,
-          "p": 0.003667446047751558,
-          "q": 0.02037470026528643
-        },
-        {
-          "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
-          "background_overlap": 39,
-          "hits": [
-            "CD79A",
-            "CXCL13",
-            "CXCL9",
-            "MMP9",
-            "TAP1",
-            "TAP2",
-            "TIMP1"
-          ],
-          "k": 7,
-          "p": 0.01141849524497328,
-          "q": 0.0570924762248664
+          "p": 0.002830125243363869,
+          "q": 0.01768828277102418
         },
         {
           "pathway": "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
@@ -2152,25 +1995,23 @@
             "TNFRSF12A"
           ],
           "k": 5,
-          "p": 0.014257058069094464,
-          "q": 0.06480480940497484
+          "p": 0.011403199832602804,
+          "q": 0.05942649400675116
         },
         {
-          "pathway": "HALLMARK_IL2_STAT5_SIGNALING",
-          "background_overlap": 57,
+          "pathway": "HALLMARK_GLYCOLYSIS",
+          "background_overlap": 32,
           "hits": [
-            "CDC42SE2",
-            "CXCL10",
-            "HOPX",
-            "IFITM3",
-            "ITGAV",
-            "NDRG1",
-            "SPP1",
-            "TGM2"
+            "COL5A1",
+            "CXCR4",
+            "ENO1",
+            "MET",
+            "SDC1",
+            "VCAN"
           ],
-          "k": 8,
-          "p": 0.02914404281765657,
-          "q": 0.10863000641866946
+          "k": 6,
+          "p": 0.011885298801350232,
+          "q": 0.05942649400675116
         },
         {
           "pathway": "HALLMARK_ANDROGEN_RESPONSE",
@@ -2184,22 +2025,8 @@
             "NDRG1"
           ],
           "k": 6,
-          "p": 0.030079895806364224,
-          "q": 0.10863000641866946
-        },
-        {
-          "pathway": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
-          "background_overlap": 28,
-          "hits": [
-            "CD14",
-            "CXCL10",
-            "CXCL13",
-            "CXCL9",
-            "TNFRSF12A"
-          ],
-          "k": 5,
-          "p": 0.03204235506169935,
-          "q": 0.10863000641866946
+          "p": 0.023670669970291915,
+          "q": 0.09912718890916579
         },
         {
           "pathway": "HALLMARK_HYPOXIA",
@@ -2216,8 +2043,22 @@
             "TGM2"
           ],
           "k": 9,
-          "p": 0.03258900192560084,
-          "q": 0.10863000641866946
+          "p": 0.023790525338199787,
+          "q": 0.09912718890916579
+        },
+        {
+          "pathway": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
+          "background_overlap": 28,
+          "hits": [
+            "CD14",
+            "CXCL10",
+            "CXCL13",
+            "CXCL9",
+            "TNFRSF12A"
+          ],
+          "k": 5,
+          "p": 0.025995153202022264,
+          "q": 0.0999813584693164
         },
         {
           "pathway": "HALLMARK_MTORC1_SIGNALING",
@@ -2232,38 +2073,23 @@
             "SERPINH1"
           ],
           "k": 7,
-          "p": 0.03702079649787192,
-          "q": 0.11568998905584975
+          "p": 0.028516670472226495,
+          "q": 0.10010846344111499
         },
         {
-          "pathway": "HALLMARK_ESTROGEN_RESPONSE_LATE",
-          "background_overlap": 44,
+          "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
+          "background_overlap": 39,
           "hits": [
-            "ALDH3A2",
-            "ELOVL5",
-            "IGFBP4",
-            "KRT19",
-            "MDK",
-            "TOP2A"
+            "CD79A",
+            "CXCL13",
+            "CXCL9",
+            "MMP9",
+            "TAP1",
+            "TIMP1"
           ],
           "k": 6,
-          "p": 0.06297417589353388,
-          "q": 0.17492826637092743
-        },
-        {
-          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
-          "background_overlap": 44,
-          "hits": [
-            "ELOVL5",
-            "GSR",
-            "IGFBP4",
-            "MT2A",
-            "PTGDS",
-            "SERPINE1"
-          ],
-          "k": 6,
-          "p": 0.06297417589353388,
-          "q": 0.17492826637092743
+          "p": 0.030032539032334493,
+          "q": 0.10010846344111499
         },
         {
           "pathway": "HALLMARK_COMPLEMENT",
@@ -2279,8 +2105,24 @@
             "TIMP1"
           ],
           "k": 8,
-          "p": 0.06661734940184659,
-          "q": 0.17530881421538577
+          "p": 0.05114160665098061,
+          "q": 0.1598175207843144
+        },
+        {
+          "pathway": "HALLMARK_IL2_STAT5_SIGNALING",
+          "background_overlap": 57,
+          "hits": [
+            "CDC42SE2",
+            "CXCL10",
+            "IFITM3",
+            "ITGAV",
+            "NDRG1",
+            "SPP1",
+            "TGM2"
+          ],
+          "k": 7,
+          "p": 0.05837746893277541,
+          "q": 0.17169843803757473
         },
         {
           "pathway": "HALLMARK_TGF_BETA_SIGNALING",
@@ -2292,8 +2134,8 @@
             "THBS1"
           ],
           "k": 4,
-          "p": 0.1397027195009252,
-          "q": 0.34925679875231297
+          "p": 0.12064488572389757,
+          "q": 0.3293073835586348
         },
         {
           "pathway": "HALLMARK_G2M_CHECKPOINT",
@@ -2305,19 +2147,8 @@
             "TOP2A"
           ],
           "k": 4,
-          "p": 0.15204214892205634,
-          "q": 0.3566034700570504
-        },
-        {
-          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
-          "background_overlap": 11,
-          "hits": [
-            "MX1",
-            "SKIL"
-          ],
-          "k": 2,
-          "p": 0.15833149228042775,
-          "q": 0.3566034700570504
+          "p": 0.13163028699056917,
+          "q": 0.3293073835586348
         },
         {
           "pathway": "HALLMARK_P53_PATHWAY",
@@ -2331,22 +2162,34 @@
             "TAP1"
           ],
           "k": 6,
-          "p": 0.1640375962262432,
-          "q": 0.3566034700570504
+          "p": 0.13642055722966923,
+          "q": 0.3293073835586348
         },
         {
-          "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
-          "background_overlap": 46,
+          "pathway": "HALLMARK_APICAL_JUNCTION",
+          "background_overlap": 58,
           "hits": [
-            "ELOVL5",
-            "GJA1",
-            "IGFBP4",
-            "KRT19",
-            "TGM2"
+            "CLDN4",
+            "ITGA3",
+            "MDK",
+            "MMP2",
+            "MMP9",
+            "VCAN"
           ],
-          "k": 5,
-          "p": 0.1775744471752764,
-          "q": 0.36994676494849255
+          "k": 6,
+          "p": 0.1448799120339012,
+          "q": 0.3293073835586348
+        },
+        {
+          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
+          "background_overlap": 11,
+          "hits": [
+            "MX1",
+            "SKIL"
+          ],
+          "k": 2,
+          "p": 0.14489524876579932,
+          "q": 0.3293073835586348
         },
         {
           "pathway": "HALLMARK_E2F_TARGETS",
@@ -2356,8 +2199,8 @@
             "TOP2A"
           ],
           "k": 2,
-          "p": 0.2812026251684076,
-          "q": 0.5516442707375053
+          "p": 0.26005738485371765,
+          "q": 0.5532548987621477
         },
         {
           "pathway": "HALLMARK_PANCREAS_BETA_CELLS",
@@ -2366,36 +2209,34 @@
             "LMO2"
           ],
           "k": 1,
-          "p": 0.2868550207835028,
-          "q": 0.5516442707375053
+          "p": 0.27352912778626676,
+          "q": 0.5532548987621477
         },
         {
-          "pathway": "HALLMARK_APICAL_JUNCTION",
-          "background_overlap": 58,
+          "pathway": "HALLMARK_ESTROGEN_RESPONSE_LATE",
+          "background_overlap": 44,
           "hits": [
-            "CLDN4",
+            "ELOVL5",
+            "KRT19",
             "MDK",
-            "MMP2",
-            "MMP9",
-            "VCAN"
+            "TOP2A"
           ],
-          "k": 5,
-          "p": 0.327549824448044,
-          "q": 0.575084547034174
+          "k": 4,
+          "p": 0.28769254735631683,
+          "q": 0.5532548987621477
         },
         {
-          "pathway": "HALLMARK_UV_RESPONSE_DN",
-          "background_overlap": 58,
+          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
+          "background_overlap": 44,
           "hits": [
-            "GJA1",
-            "IGFBP5",
-            "MET",
-            "SERPINE1",
-            "SMAD3"
+            "ELOVL5",
+            "GSR",
+            "MT2A",
+            "SERPINE1"
           ],
-          "k": 5,
-          "p": 0.327549824448044,
-          "q": 0.575084547034174
+          "k": 4,
+          "p": 0.28769254735631683,
+          "q": 0.5532548987621477
         },
         {
           "pathway": "HALLMARK_APICAL_SURFACE",
@@ -2404,20 +2245,8 @@
             "PLAUR"
           ],
           "k": 1,
-          "p": 0.33354903727982094,
-          "q": 0.575084547034174
-        },
-        {
-          "pathway": "HALLMARK_FATTY_ACID_METABOLISM",
-          "background_overlap": 32,
-          "hits": [
-            "ALDH3A2",
-            "ELOVL5",
-            "UBE2L6"
-          ],
-          "k": 3,
-          "p": 0.3484702967133432,
-          "q": 0.580783827855572
+          "p": 0.3185732046844397,
+          "q": 0.5899503790452587
         },
         {
           "pathway": "HALLMARK_UV_RESPONSE_UP",
@@ -2429,8 +2258,8 @@
             "TAP1"
           ],
           "k": 4,
-          "p": 0.36885116715607424,
-          "q": 0.5949212373485068
+          "p": 0.3307511848043976,
+          "q": 0.5906271157221386
         },
         {
           "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
@@ -2445,8 +2274,8 @@
             "TAP1"
           ],
           "k": 7,
-          "p": 0.41707688515212743,
-          "q": 0.6463323542324191
+          "p": 0.36180563714530084,
+          "q": 0.6238028226643118
         },
         {
           "pathway": "HALLMARK_PEROXISOME",
@@ -2456,8 +2285,8 @@
             "TOP2A"
           ],
           "k": 2,
-          "p": 0.42657935379339657,
-          "q": 0.6463323542324191
+          "p": 0.3991057432686616,
+          "q": 0.6651762387811027
         },
         {
           "pathway": "HALLMARK_ADIPOGENESIS",
@@ -2469,8 +2298,33 @@
             "TKT"
           ],
           "k": 4,
-          "p": 0.5318104227477588,
-          "q": 0.7820741510996454
+          "p": 0.4877604918622281,
+          "q": 0.7621257685347314
+        },
+        {
+          "pathway": "HALLMARK_UV_RESPONSE_DN",
+          "background_overlap": 58,
+          "hits": [
+            "IGFBP5",
+            "MET",
+            "SERPINE1",
+            "SMAD3"
+          ],
+          "k": 4,
+          "p": 0.4877604918622281,
+          "q": 0.7621257685347314
+        },
+        {
+          "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
+          "background_overlap": 46,
+          "hits": [
+            "ELOVL5",
+            "KRT19",
+            "TGM2"
+          ],
+          "k": 3,
+          "p": 0.549785599146839,
+          "q": 0.8085082340394691
         },
         {
           "pathway": "HALLMARK_HEME_METABOLISM",
@@ -2481,8 +2335,19 @@
             "RNF19A"
           ],
           "k": 3,
-          "p": 0.5879137097447653,
-          "q": 0.8398767282068076
+          "p": 0.549785599146839,
+          "q": 0.8085082340394691
+        },
+        {
+          "pathway": "HALLMARK_FATTY_ACID_METABOLISM",
+          "background_overlap": 32,
+          "hits": [
+            "ELOVL5",
+            "UBE2L6"
+          ],
+          "k": 2,
+          "p": 0.598957467135298,
+          "q": 0.8556535244789971
         },
         {
           "pathway": "HALLMARK_BILE_ACID_METABOLISM",
@@ -2491,18 +2356,8 @@
             "ABCA1"
           ],
           "k": 1,
-          "p": 0.6620606421388854,
-          "q": 0.9195286696373408
-        },
-        {
-          "pathway": "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY",
-          "background_overlap": 18,
-          "hits": [
-            "GSR"
-          ],
-          "k": 1,
-          "p": 0.7051030355407191,
-          "q": 0.9332327080301636
+          "p": 0.6413728268255201,
+          "q": 0.8907955928132223
         },
         {
           "pathway": "HALLMARK_MYOGENESIS",
@@ -2513,8 +2368,18 @@
             "ITGB5"
           ],
           "k": 3,
-          "p": 0.7092568581029243,
-          "q": 0.9332327080301636
+          "p": 0.6728886429791752,
+          "q": 0.9009289264421961
+        },
+        {
+          "pathway": "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY",
+          "background_overlap": 18,
+          "hits": [
+            "GSR"
+          ],
+          "k": 1,
+          "p": 0.684705984096069,
+          "q": 0.9009289264421961
         },
         {
           "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
@@ -2523,7 +2388,7 @@
             "ATF3"
           ],
           "k": 1,
-          "p": 0.8292410072424335,
+          "p": 0.8118831473236967,
           "q": 1.0
         },
         {
@@ -2533,7 +2398,7 @@
             "CXCR4"
           ],
           "k": 1,
-          "p": 0.840539346612859,
+          "p": 0.8236699175415101,
           "q": 1.0
         },
         {
@@ -2543,7 +2408,7 @@
             "PSMA7"
           ],
           "k": 1,
-          "p": 0.8701712886212868,
+          "p": 0.8548105316167991,
           "q": 1.0
         },
         {
@@ -2553,7 +2418,7 @@
             "ABCA1"
           ],
           "k": 1,
-          "p": 0.9013470169422375,
+          "p": 0.8880023645024632,
           "q": 1.0
         },
         {
@@ -2563,7 +2428,7 @@
             "ATP5PD"
           ],
           "k": 1,
-          "p": 0.9597477282723421,
+          "p": 0.9520020262147505,
           "q": 1.0
         },
         {
@@ -2573,7 +2438,7 @@
             "TOP2A"
           ],
           "k": 1,
-          "p": 0.9812376462330776,
+          "p": 0.976671369362802,
           "q": 1.0
         },
         {
@@ -2628,13 +2493,13 @@
     },
     "joint_nominal": {
       "definition": "p_rand < 0.01 AND min_eb_p < 0.005",
-      "n_genes": 123,
+      "n_genes": 112,
       "genes": [
-        "ABCA1",
         "ADAMTS1",
         "AKNA",
         "ANTXR1",
         "AQP1",
+        "ARPC4",
         "ATF3",
         "ATP5PD",
         "C11orf96",
@@ -2645,7 +2510,6 @@
         "CD79A",
         "CDC42SE2",
         "CEACAM5",
-        "CGN",
         "CLDN4",
         "CLPTM1L",
         "CLU",
@@ -2660,6 +2524,7 @@
         "DAP",
         "DPYSL3",
         "DTX3L",
+        "EEF1G",
         "EIF2AK2",
         "ELOVL5",
         "ENO1",
@@ -2670,19 +2535,16 @@
         "FXYD5",
         "GAK",
         "GALNT10",
-        "GJA1",
-        "GRAMD1A",
         "GSR",
         "H1F0",
         "HMCN1",
         "HTRA1",
-        "IFI44",
         "IFI6",
-        "IFITM2",
         "IFITM3",
         "IGFBP5",
         "IKZF1",
         "ISG15",
+        "ITGA3",
         "ITGAV",
         "ITGB5",
         "ITGB6",
@@ -2699,21 +2561,17 @@
         "MET",
         "MKI67",
         "MMP11",
-        "MMP14",
         "MMP2",
         "MMP9",
         "MRC2",
         "MS4A1",
-        "MT2A",
         "MX1",
         "MZB1",
         "NLRC5",
         "NUPR1",
         "P4HB",
         "PIGR",
-        "PKM",
         "PLAUR",
-        "PLEKHO1",
         "PLTP",
         "POSTN",
         "PSMA7",
@@ -2728,8 +2586,6 @@
         "SDC1",
         "SERPINE1",
         "SERPINH1",
-        "SFTPB",
-        "SKIL",
         "SMAD3",
         "SMAP2",
         "SMARCA4",
@@ -2739,12 +2595,10 @@
         "SPP1",
         "STK17B",
         "TAP1",
-        "TAP2",
         "TGM2",
         "THBS1",
         "TIMP1",
         "TKT",
-        "TNFRSF12A",
         "TOP2A",
         "TRABD",
         "TRAC",
@@ -2761,8 +2615,6 @@
           "hits": [
             "CXCL10",
             "EIF2AK2",
-            "IFI44",
-            "IFITM2",
             "IFITM3",
             "ISG15",
             "MX1",
@@ -2771,9 +2623,9 @@
             "TAP1",
             "UBE2L6"
           ],
-          "k": 11,
-          "p": 3.70307103742301e-07,
-          "q": 1.851535518711505e-05
+          "k": 9,
+          "p": 1.407847738878816e-05,
+          "q": 0.0004656050729620317
         },
         {
           "pathway": "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION",
@@ -2781,11 +2633,9 @@
           "hits": [
             "COL5A1",
             "DPYSL3",
-            "GJA1",
             "HTRA1",
             "ITGAV",
             "ITGB5",
-            "MMP14",
             "MMP2",
             "PLAUR",
             "POSTN",
@@ -2796,54 +2646,11 @@
             "TGM2",
             "THBS1",
             "TIMP1",
-            "TNFRSF12A",
             "VCAN"
           ],
-          "k": 19,
-          "p": 7.601078112541777e-07,
-          "q": 1.9002695281354445e-05
-        },
-        {
-          "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
-          "background_overlap": 62,
-          "hits": [
-            "CXCL10",
-            "CXCL9",
-            "EIF2AK2",
-            "IFI44",
-            "IFITM2",
-            "IFITM3",
-            "ISG15",
-            "MT2A",
-            "MX1",
-            "NLRC5",
-            "PSMB8",
-            "PSMB9",
-            "TAP1",
-            "UBE2L6"
-          ],
-          "k": 14,
-          "p": 1.0979005741787164e-05,
-          "q": 0.00018298342902978607
-        },
-        {
-          "pathway": "HALLMARK_COAGULATION",
-          "background_overlap": 50,
-          "hits": [
-            "C3",
-            "CLU",
-            "HTRA1",
-            "MMP11",
-            "MMP14",
-            "MMP2",
-            "MMP9",
-            "SERPINE1",
-            "THBS1",
-            "TIMP1"
-          ],
-          "k": 10,
-          "p": 0.000619003255609096,
-          "q": 0.0077375406951136995
+          "k": 16,
+          "p": 1.862420291848127e-05,
+          "q": 0.0004656050729620317
         },
         {
           "pathway": "HALLMARK_KRAS_SIGNALING_UP",
@@ -2861,27 +2668,60 @@
             "SPP1"
           ],
           "k": 10,
-          "p": 0.0008587340010761546,
-          "q": 0.008587340010761545
+          "p": 0.0004024014402616768,
+          "q": 0.0053502874291667364
         },
         {
-          "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
-          "background_overlap": 55,
+          "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
+          "background_overlap": 62,
           "hits": [
-            "ABCA1",
-            "CD14",
             "CXCL10",
             "CXCL9",
             "EIF2AK2",
-            "MET",
-            "MMP14",
-            "PLAUR",
+            "IFITM3",
+            "ISG15",
+            "MX1",
+            "NLRC5",
+            "PSMB8",
+            "PSMB9",
+            "TAP1",
+            "UBE2L6"
+          ],
+          "k": 11,
+          "p": 0.00042802299433333894,
+          "q": 0.0053502874291667364
+        },
+        {
+          "pathway": "HALLMARK_COAGULATION",
+          "background_overlap": 50,
+          "hits": [
+            "C3",
+            "CLU",
+            "HTRA1",
+            "MMP11",
+            "MMP2",
+            "MMP9",
             "SERPINE1",
+            "THBS1",
             "TIMP1"
           ],
-          "k": 10,
-          "p": 0.001357475845800998,
-          "q": 0.010356875057037357
+          "k": 9,
+          "p": 0.0013124094581147027,
+          "q": 0.013124094581147027
+        },
+        {
+          "pathway": "HALLMARK_ANGIOGENESIS",
+          "background_overlap": 17,
+          "hits": [
+            "ITGAV",
+            "POSTN",
+            "SPP1",
+            "TIMP1",
+            "VCAN"
+          ],
+          "k": 5,
+          "p": 0.0017304451348877019,
+          "q": 0.014420376124064183
         },
         {
           "pathway": "HALLMARK_APOPTOSIS",
@@ -2896,12 +2736,11 @@
             "MMP2",
             "TAP1",
             "TIMP1",
-            "TNFRSF12A",
             "TOP2A"
           ],
-          "k": 11,
-          "p": 0.00144996250798523,
-          "q": 0.010356875057037357
+          "k": 10,
+          "p": 0.00246814859766518,
+          "q": 0.01762963284046557
         },
         {
           "pathway": "HALLMARK_GLYCOLYSIS",
@@ -2911,71 +2750,29 @@
             "CXCR4",
             "ENO1",
             "MET",
-            "PKM",
             "SDC1",
             "VCAN"
           ],
-          "k": 7,
-          "p": 0.002445476048612974,
-          "q": 0.014634903452344479
+          "k": 6,
+          "p": 0.0070228129507562045,
+          "q": 0.04389258094222628
         },
         {
-          "pathway": "HALLMARK_ANGIOGENESIS",
-          "background_overlap": 17,
-          "hits": [
-            "ITGAV",
-            "POSTN",
-            "SPP1",
-            "TIMP1",
-            "VCAN"
-          ],
-          "k": 5,
-          "p": 0.0026342826214220062,
-          "q": 0.014634903452344479
-        },
-        {
-          "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
-          "background_overlap": 39,
-          "hits": [
-            "CD79A",
-            "CXCL13",
-            "CXCL9",
-            "MMP9",
-            "TAP1",
-            "TAP2",
-            "TIMP1"
-          ],
-          "k": 7,
-          "p": 0.007825276926693913,
-          "q": 0.03912638463346957
-        },
-        {
-          "pathway": "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
-          "background_overlap": 23,
-          "hits": [
-            "ATF3",
-            "CLU",
-            "MAL2",
-            "PLAUR",
-            "TNFRSF12A"
-          ],
-          "k": 5,
-          "p": 0.010667154772337983,
-          "q": 0.04848706714699084
-        },
-        {
-          "pathway": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
-          "background_overlap": 28,
+          "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
+          "background_overlap": 55,
           "hits": [
             "CD14",
             "CXCL10",
-            "CXCL13",
             "CXCL9",
-            "TNFRSF12A"
+            "EIF2AK2",
+            "MET",
+            "PLAUR",
+            "SERPINE1",
+            "TIMP1"
           ],
-          "k": 5,
-          "p": 0.024416338884504236,
-          "q": 0.10138046948580526
+          "k": 8,
+          "p": 0.009457626681849421,
+          "q": 0.052542370454719003
         },
         {
           "pathway": "HALLMARK_MTORC1_SIGNALING",
@@ -2990,42 +2787,36 @@
             "SERPINH1"
           ],
           "k": 7,
-          "p": 0.026358922066309368,
-          "q": 0.10138046948580526
+          "p": 0.016485336092761208,
+          "q": 0.08242668046380604
         },
         {
-          "pathway": "HALLMARK_COMPLEMENT",
-          "background_overlap": 67,
+          "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
+          "background_overlap": 39,
           "hits": [
-            "C3",
-            "CLU",
-            "CTSL",
-            "MMP14",
-            "PLAUR",
-            "PSMB9",
-            "SERPINE1",
+            "CD79A",
+            "CXCL13",
+            "CXCL9",
+            "MMP9",
+            "TAP1",
             "TIMP1"
           ],
-          "k": 8,
-          "p": 0.047198700444263234,
-          "q": 0.16856678730094013
+          "k": 6,
+          "p": 0.018431789251802968,
+          "q": 0.08378086023546805
         },
         {
-          "pathway": "HALLMARK_HYPOXIA",
-          "background_overlap": 69,
+          "pathway": "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
+          "background_overlap": 23,
           "hits": [
             "ATF3",
-            "COL5A1",
-            "CXCR4",
-            "ENO1",
-            "MT2A",
-            "PLAUR",
-            "SERPINE1",
-            "TGM2"
+            "CLU",
+            "MAL2",
+            "PLAUR"
           ],
-          "k": 8,
-          "p": 0.05468445577118237,
-          "q": 0.18228151923727456
+          "k": 4,
+          "p": 0.03495945708017149,
+          "q": 0.14566440450071455
         },
         {
           "pathway": "HALLMARK_ANDROGEN_RESPONSE",
@@ -3038,34 +2829,53 @@
             "KRT19"
           ],
           "k": 5,
-          "p": 0.07017160213770585,
-          "q": 0.21928625668033078
+          "p": 0.050390479973863124,
+          "q": 0.19380953836101203
         },
         {
-          "pathway": "HALLMARK_TGF_BETA_SIGNALING",
-          "background_overlap": 31,
+          "pathway": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
+          "background_overlap": 28,
           "hits": [
+            "CD14",
+            "CXCL10",
+            "CXCL13",
+            "CXCL9"
+          ],
+          "k": 4,
+          "p": 0.06545715462961713,
+          "q": 0.2337755522486326
+        },
+        {
+          "pathway": "HALLMARK_COMPLEMENT",
+          "background_overlap": 67,
+          "hits": [
+            "C3",
+            "CLU",
+            "CTSL",
+            "PLAUR",
+            "PSMB9",
             "SERPINE1",
-            "SKIL",
-            "SMAD3",
-            "THBS1"
+            "TIMP1"
           ],
-          "k": 4,
-          "p": 0.11543128200219196,
-          "q": 0.3394214507045032
+          "k": 7,
+          "p": 0.07375435614236969,
+          "q": 0.24584785380789898
         },
         {
-          "pathway": "HALLMARK_G2M_CHECKPOINT",
-          "background_overlap": 32,
+          "pathway": "HALLMARK_HYPOXIA",
+          "background_overlap": 69,
           "hits": [
-            "MKI67",
-            "MT2A",
-            "SMAD3",
-            "TOP2A"
+            "ATF3",
+            "COL5A1",
+            "CXCR4",
+            "ENO1",
+            "PLAUR",
+            "SERPINE1",
+            "TGM2"
           ],
-          "k": 4,
-          "p": 0.12603268818464516,
-          "q": 0.3394214507045032
+          "k": 7,
+          "p": 0.08363246864554366,
+          "q": 0.26135146451732394
         },
         {
           "pathway": "HALLMARK_IL2_STAT5_SIGNALING",
@@ -3079,30 +2889,23 @@
             "TGM2"
           ],
           "k": 6,
-          "p": 0.1289801512677112,
-          "q": 0.3394214507045032
+          "p": 0.09190494765856354,
+          "q": 0.2703086695840104
         },
         {
-          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
-          "background_overlap": 11,
+          "pathway": "HALLMARK_APICAL_JUNCTION",
+          "background_overlap": 58,
           "hits": [
-            "MX1",
-            "SKIL"
+            "CLDN4",
+            "ITGA3",
+            "MDK",
+            "MMP2",
+            "MMP9",
+            "VCAN"
           ],
-          "k": 2,
-          "p": 0.14111068369908308,
-          "q": 0.3527767092477077
-        },
-        {
-          "pathway": "HALLMARK_E2F_TARGETS",
-          "background_overlap": 16,
-          "hits": [
-            "MKI67",
-            "TOP2A"
-          ],
-          "k": 2,
-          "p": 0.2540297359846453,
-          "q": 0.5143183485704692
+          "k": 6,
+          "p": 0.0980902812524846,
+          "q": 0.2724730034791239
         },
         {
           "pathway": "HALLMARK_P53_PATHWAY",
@@ -3115,46 +2918,19 @@
             "TAP1"
           ],
           "k": 5,
-          "p": 0.263823478183024,
-          "q": 0.5143183485704692
+          "p": 0.2054376128778251,
+          "q": 0.5342183686094414
         },
         {
-          "pathway": "HALLMARK_PANCREAS_BETA_CELLS",
-          "background_overlap": 5,
+          "pathway": "HALLMARK_E2F_TARGETS",
+          "background_overlap": 16,
           "hits": [
-            "LMO2"
+            "MKI67",
+            "TOP2A"
           ],
-          "k": 1,
-          "p": 0.26968537299688183,
-          "q": 0.5143183485704692
-        },
-        {
-          "pathway": "HALLMARK_APICAL_JUNCTION",
-          "background_overlap": 58,
-          "hits": [
-            "CLDN4",
-            "MDK",
-            "MMP2",
-            "MMP9",
-            "VCAN"
-          ],
-          "k": 5,
-          "p": 0.2757802463057264,
-          "q": 0.5143183485704692
-        },
-        {
-          "pathway": "HALLMARK_UV_RESPONSE_DN",
-          "background_overlap": 58,
-          "hits": [
-            "GJA1",
-            "IGFBP5",
-            "MET",
-            "SERPINE1",
-            "SMAD3"
-          ],
-          "k": 5,
-          "p": 0.2757802463057264,
-          "q": 0.5143183485704692
+          "k": 2,
+          "p": 0.22108820457639652,
+          "q": 0.5342183686094414
         },
         {
           "pathway": "HALLMARK_ESTROGEN_RESPONSE_LATE",
@@ -3166,34 +2942,42 @@
             "TOP2A"
           ],
           "k": 4,
-          "p": 0.2777319082280534,
-          "q": 0.5143183485704692
+          "p": 0.22437171481596538,
+          "q": 0.5342183686094414
         },
         {
-          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
-          "background_overlap": 44,
+          "pathway": "HALLMARK_TGF_BETA_SIGNALING",
+          "background_overlap": 31,
           "hits": [
-            "ELOVL5",
-            "GSR",
-            "MT2A",
-            "SERPINE1"
+            "SERPINE1",
+            "SMAD3",
+            "THBS1"
           ],
-          "k": 4,
-          "p": 0.2777319082280534,
-          "q": 0.5143183485704692
+          "k": 3,
+          "p": 0.24456776239835165,
+          "q": 0.5396800492021667
         },
         {
-          "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
-          "background_overlap": 46,
+          "pathway": "HALLMARK_PANCREAS_BETA_CELLS",
+          "background_overlap": 5,
           "hits": [
-            "ELOVL5",
-            "GJA1",
-            "KRT19",
-            "TGM2"
+            "LMO2"
           ],
-          "k": 4,
-          "p": 0.3057720241598757,
-          "q": 0.5331917090641346
+          "k": 1,
+          "p": 0.24825282263299672,
+          "q": 0.5396800492021667
+        },
+        {
+          "pathway": "HALLMARK_G2M_CHECKPOINT",
+          "background_overlap": 32,
+          "hits": [
+            "MKI67",
+            "SMAD3",
+            "TOP2A"
+          ],
+          "k": 3,
+          "p": 0.259806642887441,
+          "q": 0.5412638393488354
         },
         {
           "pathway": "HALLMARK_APICAL_SURFACE",
@@ -3202,37 +2986,8 @@
             "PLAUR"
           ],
           "k": 1,
-          "p": 0.3142432594658221,
-          "q": 0.5331917090641346
-        },
-        {
-          "pathway": "HALLMARK_UV_RESPONSE_UP",
-          "background_overlap": 47,
-          "hits": [
-            "ATF3",
-            "EPCAM",
-            "MMP14",
-            "TAP1"
-          ],
-          "k": 4,
-          "p": 0.3199150254384807,
-          "q": 0.5331917090641346
-        },
-        {
-          "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
-          "background_overlap": 94,
-          "hits": [
-            "ABCA1",
-            "ATF3",
-            "CXCL10",
-            "PLAUR",
-            "SERPINE1",
-            "SMAD3",
-            "TAP1"
-          ],
-          "k": 7,
-          "p": 0.34612176850358034,
-          "q": 0.5582609169412586
+          "p": 0.29001655470894133,
+          "q": 0.5800331094178827
         },
         {
           "pathway": "HALLMARK_PEROXISOME",
@@ -3242,8 +2997,70 @@
             "TOP2A"
           ],
           "k": 2,
-          "p": 0.39116080146440696,
-          "q": 0.6111887522881359
+          "p": 0.3468323797036099,
+          "q": 0.6669853455838652
+        },
+        {
+          "pathway": "HALLMARK_UV_RESPONSE_DN",
+          "background_overlap": 58,
+          "hits": [
+            "IGFBP5",
+            "MET",
+            "SERPINE1",
+            "SMAD3"
+          ],
+          "k": 4,
+          "p": 0.402492495387525,
+          "q": 0.7404965809886611
+        },
+        {
+          "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
+          "background_overlap": 94,
+          "hits": [
+            "ATF3",
+            "CXCL10",
+            "PLAUR",
+            "SERPINE1",
+            "SMAD3",
+            "TAP1"
+          ],
+          "k": 6,
+          "p": 0.4223624193808862,
+          "q": 0.7404965809886611
+        },
+        {
+          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
+          "background_overlap": 44,
+          "hits": [
+            "ELOVL5",
+            "GSR",
+            "SERPINE1"
+          ],
+          "k": 3,
+          "p": 0.4446426608706712,
+          "q": 0.7404965809886611
+        },
+        {
+          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
+          "background_overlap": 11,
+          "hits": [
+            "MX1"
+          ],
+          "k": 1,
+          "p": 0.4667389453537735,
+          "q": 0.7404965809886611
+        },
+        {
+          "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
+          "background_overlap": 46,
+          "hits": [
+            "ELOVL5",
+            "KRT19",
+            "TGM2"
+          ],
+          "k": 3,
+          "p": 0.47420828178425295,
+          "q": 0.7404965809886611
         },
         {
           "pathway": "HALLMARK_HEME_METABOLISM",
@@ -3254,8 +3071,20 @@
             "RNF19A"
           ],
           "k": 3,
-          "p": 0.538542253536922,
-          "q": 0.8159731114195787
+          "p": 0.47420828178425295,
+          "q": 0.7404965809886611
+        },
+        {
+          "pathway": "HALLMARK_UV_RESPONSE_UP",
+          "background_overlap": 47,
+          "hits": [
+            "ATF3",
+            "EPCAM",
+            "TAP1"
+          ],
+          "k": 3,
+          "p": 0.48872774345251635,
+          "q": 0.7404965809886611
         },
         {
           "pathway": "HALLMARK_FATTY_ACID_METABOLISM",
@@ -3265,18 +3094,8 @@
             "UBE2L6"
           ],
           "k": 2,
-          "p": 0.5899067979511223,
-          "q": 0.8675099969869446
-        },
-        {
-          "pathway": "HALLMARK_BILE_ACID_METABOLISM",
-          "background_overlap": 16,
-          "hits": [
-            "ABCA1"
-          ],
-          "k": 1,
-          "p": 0.6352474663357799,
-          "q": 0.9074963804796856
+          "p": 0.5376160520461103,
+          "q": 0.7906118412442799
         },
         {
           "pathway": "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY",
@@ -3285,20 +3104,8 @@
             "GSR"
           ],
           "k": 1,
-          "p": 0.6786379140029781,
-          "q": 0.9424527098846331
-        },
-        {
-          "pathway": "HALLMARK_ADIPOGENESIS",
-          "background_overlap": 58,
-          "hits": [
-            "ABCA1",
-            "C3",
-            "TKT"
-          ],
-          "k": 3,
-          "p": 0.6974150053146285,
-          "q": 0.9424527098846331
+          "p": 0.6432429400114936,
+          "q": 0.9189184857307052
         },
         {
           "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
@@ -3307,7 +3114,7 @@
             "ATF3"
           ],
           "k": 1,
-          "p": 0.8066199753884793,
+          "p": 0.7750444500895289,
           "q": 1.0
         },
         {
@@ -3317,17 +3124,7 @@
             "CXCR4"
           ],
           "k": 1,
-          "p": 0.8185426535976107,
-          "q": 1.0
-        },
-        {
-          "pathway": "HALLMARK_MYC_TARGETS_V1",
-          "background_overlap": 30,
-          "hits": [
-            "PSMA7"
-          ],
-          "k": 1,
-          "p": 0.8501083417583759,
+          "p": 0.7876735335932749,
           "q": 1.0
         },
         {
@@ -3338,17 +3135,28 @@
             "ITGB5"
           ],
           "k": 2,
-          "p": 0.859309806522278,
+          "p": 0.820252686511573,
           "q": 1.0
         },
         {
-          "pathway": "HALLMARK_PROTEIN_SECRETION",
-          "background_overlap": 34,
+          "pathway": "HALLMARK_MYC_TARGETS_V1",
+          "background_overlap": 30,
           "hits": [
-            "ABCA1"
+            "PSMA7"
           ],
           "k": 1,
-          "p": 0.8838782345509992,
+          "p": 0.8214957300077789,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_ADIPOGENESIS",
+          "background_overlap": 58,
+          "hits": [
+            "C3",
+            "TKT"
+          ],
+          "k": 2,
+          "p": 0.8427528317690183,
           "q": 1.0
         },
         {
@@ -3358,7 +3166,7 @@
             "ATP5PD"
           ],
           "k": 1,
-          "p": 0.9495329062153012,
+          "p": 0.9335623783365864,
           "q": 1.0
         },
         {
@@ -3368,7 +3176,15 @@
             "TOP2A"
           ],
           "k": 1,
-          "p": 0.9751770590759937,
+          "p": 0.9651147873066869,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_BILE_ACID_METABOLISM",
+          "background_overlap": 16,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
           "q": 1.0
         },
         {
@@ -3404,6 +3220,14 @@
           "q": 1.0
         },
         {
+          "pathway": "HALLMARK_PROTEIN_SECRETION",
+          "background_overlap": 34,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
+          "q": 1.0
+        },
+        {
           "pathway": "HALLMARK_SPERMATOGENESIS",
           "background_overlap": 3,
           "hits": [],
@@ -3423,49 +3247,25 @@
     },
     "min_eb_bh_non_de": {
       "definition": "min_eb_bh AND both mean-DE FDRs >= 0.05",
-      "n_genes": 25,
+      "n_genes": 15,
       "genes": [
-        "AKNA",
         "ANTXR1",
         "ATF3",
-        "C11orf96",
-        "C3",
         "CD14",
-        "CSTB",
-        "CTSL",
         "FNBP1",
         "FXYD5",
         "IKZF1",
         "ITGB6",
-        "MT2A",
         "MX1",
-        "NLRC5",
         "NUPR1",
-        "PIGR",
         "PSMB9",
-        "RGS3",
         "S100A14",
         "SERPINE1",
-        "STK17B",
         "TRAC",
         "TRIM22",
         "UBE2L6"
       ],
       "pathways": [
-        {
-          "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
-          "background_overlap": 62,
-          "hits": [
-            "MT2A",
-            "MX1",
-            "NLRC5",
-            "PSMB9",
-            "UBE2L6"
-          ],
-          "k": 5,
-          "p": 0.0007643538047223783,
-          "q": 0.038217690236118915
-        },
         {
           "pathway": "HALLMARK_INTERFERON_ALPHA_RESPONSE",
           "background_overlap": 29,
@@ -3475,76 +3275,20 @@
             "UBE2L6"
           ],
           "k": 3,
-          "p": 0.004944073032937395,
-          "q": 0.12360182582343487
+          "p": 0.001077324812798486,
+          "q": 0.053866240639924304
         },
         {
-          "pathway": "HALLMARK_COMPLEMENT",
-          "background_overlap": 67,
+          "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
+          "background_overlap": 62,
           "hits": [
-            "C3",
-            "CTSL",
+            "MX1",
             "PSMB9",
-            "SERPINE1"
-          ],
-          "k": 4,
-          "p": 0.00825455716845482,
-          "q": 0.13757595280758034
-        },
-        {
-          "pathway": "HALLMARK_HYPOXIA",
-          "background_overlap": 69,
-          "hits": [
-            "ATF3",
-            "MT2A",
-            "SERPINE1"
+            "UBE2L6"
           ],
           "k": 3,
-          "p": 0.051199452013964655,
-          "q": 0.6399931501745582
-        },
-        {
-          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
-          "background_overlap": 44,
-          "hits": [
-            "MT2A",
-            "SERPINE1"
-          ],
-          "k": 2,
-          "p": 0.10135773048201653,
-          "q": 0.776756589912439
-        },
-        {
-          "pathway": "HALLMARK_COAGULATION",
-          "background_overlap": 50,
-          "hits": [
-            "C3",
-            "SERPINE1"
-          ],
-          "k": 2,
-          "p": 0.12554885655860504,
-          "q": 0.776756589912439
-        },
-        {
-          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
-          "background_overlap": 11,
-          "hits": [
-            "MX1"
-          ],
-          "k": 1,
-          "p": 0.1282581289881908,
-          "q": 0.776756589912439
-        },
-        {
-          "pathway": "HALLMARK_KRAS_SIGNALING_UP",
-          "background_overlap": 52,
-          "hits": [
-            "IKZF1",
-            "PIGR"
-          ],
-          "k": 2,
-          "p": 0.13390894773578635,
-          "q": 0.776756589912439
+          "p": 0.009616365536614336,
+          "q": 0.2404091384153584
         },
         {
           "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
@@ -3554,8 +3298,8 @@
             "SERPINE1"
           ],
           "k": 2,
-          "p": 0.146688067118072,
-          "q": 0.776756589912439
+          "p": 0.060882876094894824,
+          "q": 0.5664175692346882
         },
         {
           "pathway": "HALLMARK_P53_PATHWAY",
@@ -3565,8 +3309,18 @@
             "NUPR1"
           ],
           "k": 2,
-          "p": 0.1553513179824878,
-          "q": 0.776756589912439
+          "p": 0.06487910793319702,
+          "q": 0.5664175692346882
+        },
+        {
+          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
+          "background_overlap": 11,
+          "hits": [
+            "MX1"
+          ],
+          "k": 1,
+          "p": 0.0788675521555756,
+          "q": 0.5664175692346882
         },
         {
           "pathway": "HALLMARK_APOPTOSIS",
@@ -3576,48 +3330,30 @@
             "CD14"
           ],
           "k": 2,
-          "p": 0.1909412043538106,
-          "q": 0.8679145652445936
+          "p": 0.08172707272095676,
+          "q": 0.5664175692346882
         },
         {
-          "pathway": "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
-          "background_overlap": 23,
+          "pathway": "HALLMARK_COMPLEMENT",
+          "background_overlap": 67,
           "hits": [
-            "ATF3"
-          ],
-          "k": 1,
-          "p": 0.2501385007208074,
-          "q": 0.9184175766951805
-        },
-        {
-          "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
-          "background_overlap": 26,
-          "hits": [
-            "ATF3"
-          ],
-          "k": 1,
-          "p": 0.2779494713732351,
-          "q": 0.9184175766951805
-        },
-        {
-          "pathway": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
-          "background_overlap": 28,
-          "hits": [
-            "CD14"
-          ],
-          "k": 1,
-          "p": 0.29593707010600284,
-          "q": 0.9184175766951805
-        },
-        {
-          "pathway": "HALLMARK_TGF_BETA_SIGNALING",
-          "background_overlap": 31,
-          "hits": [
+            "PSMB9",
             "SERPINE1"
           ],
-          "k": 1,
-          "p": 0.32211417401752024,
-          "q": 0.9184175766951805
+          "k": 2,
+          "p": 0.08613972473944533,
+          "q": 0.5664175692346882
+        },
+        {
+          "pathway": "HALLMARK_HYPOXIA",
+          "background_overlap": 69,
+          "hits": [
+            "ATF3",
+            "SERPINE1"
+          ],
+          "k": 2,
+          "p": 0.09062681107755012,
+          "q": 0.5664175692346882
         },
         {
           "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
@@ -3627,8 +3363,48 @@
             "SERPINE1"
           ],
           "k": 2,
-          "p": 0.3255176362792283,
-          "q": 0.9184175766951805
+          "p": 0.15191319776191795,
+          "q": 0.7627357796158204
+        },
+        {
+          "pathway": "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
+          "background_overlap": 23,
+          "hits": [
+            "ATF3"
+          ],
+          "k": 1,
+          "p": 0.15826272659315224,
+          "q": 0.7627357796158204
+        },
+        {
+          "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
+          "background_overlap": 26,
+          "hits": [
+            "ATF3"
+          ],
+          "k": 1,
+          "p": 0.1770881561454852,
+          "q": 0.7627357796158204
+        },
+        {
+          "pathway": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
+          "background_overlap": 28,
+          "hits": [
+            "CD14"
+          ],
+          "k": 1,
+          "p": 0.18941932886468735,
+          "q": 0.7627357796158204
+        },
+        {
+          "pathway": "HALLMARK_TGF_BETA_SIGNALING",
+          "background_overlap": 31,
+          "hits": [
+            "SERPINE1"
+          ],
+          "k": 1,
+          "p": 0.2075931019756634,
+          "q": 0.7627357796158204
         },
         {
           "pathway": "HALLMARK_FATTY_ACID_METABOLISM",
@@ -3637,28 +3413,18 @@
             "UBE2L6"
           ],
           "k": 1,
-          "p": 0.330630327610265,
-          "q": 0.9184175766951805
+          "p": 0.2135660182924297,
+          "q": 0.7627357796158204
         },
         {
-          "pathway": "HALLMARK_G2M_CHECKPOINT",
-          "background_overlap": 32,
+          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
+          "background_overlap": 44,
           "hits": [
-            "MT2A"
+            "SERPINE1"
           ],
           "k": 1,
-          "p": 0.330630327610265,
-          "q": 0.9184175766951805
-        },
-        {
-          "pathway": "HALLMARK_HEME_METABOLISM",
-          "background_overlap": 46,
-          "hits": [
-            "C3"
-          ],
-          "k": 1,
-          "p": 0.4395901566950375,
-          "q": 1.0
+          "p": 0.2820392177298555,
+          "q": 0.8540828712636265
         },
         {
           "pathway": "HALLMARK_UV_RESPONSE_UP",
@@ -3667,8 +3433,8 @@
             "ATF3"
           ],
           "k": 1,
-          "p": 0.4466839521799106,
-          "q": 1.0
+          "p": 0.29826573919645066,
+          "q": 0.8540828712636265
         },
         {
           "pathway": "HALLMARK_MTORC1_SIGNALING",
@@ -3677,18 +3443,28 @@
             "NUPR1"
           ],
           "k": 1,
-          "p": 0.46061380829952125,
-          "q": 1.0
+          "p": 0.3088925565247584,
+          "q": 0.8540828712636265
         },
         {
-          "pathway": "HALLMARK_ADIPOGENESIS",
-          "background_overlap": 58,
+          "pathway": "HALLMARK_COAGULATION",
+          "background_overlap": 50,
           "hits": [
-            "C3"
+            "SERPINE1"
           ],
           "k": 1,
-          "p": 0.5192391484767427,
-          "q": 1.0
+          "p": 0.31414945898526964,
+          "q": 0.8540828712636265
+        },
+        {
+          "pathway": "HALLMARK_KRAS_SIGNALING_UP",
+          "background_overlap": 52,
+          "hits": [
+            "IKZF1"
+          ],
+          "k": 1,
+          "p": 0.32455149108017806,
+          "q": 0.8540828712636265
         },
         {
           "pathway": "HALLMARK_UV_RESPONSE_DN",
@@ -3697,8 +3473,8 @@
             "SERPINE1"
           ],
           "k": 1,
-          "p": 0.5192391484767427,
-          "q": 1.0
+          "p": 0.3548809577121724,
+          "q": 0.8872023942804309
         },
         {
           "pathway": "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION",
@@ -3707,7 +3483,15 @@
             "SERPINE1"
           ],
           "k": 1,
-          "p": 0.6820423816909813,
+          "p": 0.49628766382180234,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_ADIPOGENESIS",
+          "background_overlap": 58,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
           "q": 1.0
         },
         {
@@ -3791,6 +3575,14 @@
           "q": 1.0
         },
         {
+          "pathway": "HALLMARK_G2M_CHECKPOINT",
+          "background_overlap": 32,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
+          "q": 1.0
+        },
+        {
           "pathway": "HALLMARK_GLYCOLYSIS",
           "background_overlap": 32,
           "hits": [],
@@ -3801,6 +3593,14 @@
         {
           "pathway": "HALLMARK_HEDGEHOG_SIGNALING",
           "background_overlap": 8,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_HEME_METABOLISM",
+          "background_overlap": 46,
           "hits": [],
           "k": 0,
           "p": 1.0,
@@ -3922,9 +3722,8 @@
     },
     "joint_nominal_non_de": {
       "definition": "joint_nominal AND both mean-DE FDRs >= 0.05",
-      "n_genes": 45,
+      "n_genes": 37,
       "genes": [
-        "ABCA1",
         "ADAMTS1",
         "AKNA",
         "ANTXR1",
@@ -3932,7 +3731,6 @@
         "C11orf96",
         "C3",
         "CD14",
-        "CGN",
         "CSTB",
         "CTSL",
         "DTX3L",
@@ -3941,31 +3739,25 @@
         "FXYD3",
         "FXYD5",
         "GAK",
-        "GJA1",
         "HMCN1",
-        "IFI44",
         "IFI6",
-        "IFITM2",
         "IFITM3",
         "IKZF1",
+        "ITGA3",
         "ITGB6",
         "ITGBL1",
-        "MT2A",
         "MX1",
         "NLRC5",
         "NUPR1",
         "PIGR",
-        "PLEKHO1",
         "PSMB9",
         "RGS3",
         "S100A14",
         "SERPINE1",
-        "SKIL",
         "SMAD3",
         "SMAP2",
         "SMCHD1",
         "STK17B",
-        "TAP2",
         "TRAC",
         "TRIM22",
         "UBE2L6"
@@ -3975,56 +3767,28 @@
           "pathway": "HALLMARK_INTERFERON_ALPHA_RESPONSE",
           "background_overlap": 29,
           "hits": [
-            "IFI44",
-            "IFITM2",
             "IFITM3",
             "MX1",
             "PSMB9",
             "UBE2L6"
           ],
-          "k": 6,
-          "p": 2.802423075654415e-05,
-          "q": 0.0010937131308160369
+          "k": 4,
+          "p": 0.001629243259297156,
+          "q": 0.08146216296485781
         },
         {
           "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
           "background_overlap": 62,
           "hits": [
-            "IFI44",
-            "IFITM2",
             "IFITM3",
-            "MT2A",
             "MX1",
             "NLRC5",
             "PSMB9",
             "UBE2L6"
           ],
-          "k": 8,
-          "p": 4.374852523264147e-05,
-          "q": 0.0010937131308160369
-        },
-        {
-          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
-          "background_overlap": 11,
-          "hits": [
-            "MX1",
-            "SKIL"
-          ],
-          "k": 2,
-          "p": 0.023471572752190382,
-          "q": 0.3751951434614526
-        },
-        {
-          "pathway": "HALLMARK_TGF_BETA_SIGNALING",
-          "background_overlap": 31,
-          "hits": [
-            "SERPINE1",
-            "SKIL",
-            "SMAD3"
-          ],
-          "k": 3,
-          "p": 0.03001561147691621,
-          "q": 0.3751951434614526
+          "k": 5,
+          "p": 0.004721937183979726,
+          "q": 0.11804842959949316
         },
         {
           "pathway": "HALLMARK_COMPLEMENT",
@@ -4036,8 +3800,8 @@
             "SERPINE1"
           ],
           "k": 4,
-          "p": 0.05933189671369011,
-          "q": 0.5933189671369011
+          "p": 0.03200832579081064,
+          "q": 0.5334720965135108
         },
         {
           "pathway": "HALLMARK_KRAS_SIGNALING_UP",
@@ -4048,56 +3812,19 @@
             "PIGR"
           ],
           "k": 3,
-          "p": 0.10709179619520488,
-          "q": 0.7906406499602401
+          "p": 0.0675595538289124,
+          "q": 0.8444944228614051
         },
         {
-          "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
-          "background_overlap": 55,
+          "pathway": "HALLMARK_TGF_BETA_SIGNALING",
+          "background_overlap": 31,
           "hits": [
-            "ABCA1",
-            "CD14",
-            "SERPINE1"
-          ],
-          "k": 3,
-          "p": 0.12149984485408546,
-          "q": 0.7906406499602401
-        },
-        {
-          "pathway": "HALLMARK_UV_RESPONSE_DN",
-          "background_overlap": 58,
-          "hits": [
-            "GJA1",
             "SERPINE1",
-            "SMAD3"
-          ],
-          "k": 3,
-          "p": 0.13659171288183924,
-          "q": 0.7906406499602401
-        },
-        {
-          "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
-          "background_overlap": 94,
-          "hits": [
-            "ABCA1",
-            "ATF3",
-            "SERPINE1",
-            "SMAD3"
-          ],
-          "k": 4,
-          "p": 0.1538350336743934,
-          "q": 0.7906406499602401
-        },
-        {
-          "pathway": "HALLMARK_G2M_CHECKPOINT",
-          "background_overlap": 32,
-          "hits": [
-            "MT2A",
             "SMAD3"
           ],
           "k": 2,
-          "p": 0.158128129992048,
-          "q": 0.7906406499602401
+          "p": 0.10889159308638449,
+          "q": 0.948084891064666
         },
         {
           "pathway": "HALLMARK_APOPTOSIS",
@@ -4108,40 +3835,17 @@
             "IFITM3"
           ],
           "k": 3,
-          "p": 0.1741196890957186,
-          "q": 0.7914531322532664
+          "p": 0.1137701869277599,
+          "q": 0.948084891064666
         },
         {
-          "pathway": "HALLMARK_HYPOXIA",
-          "background_overlap": 69,
+          "pathway": "HALLMARK_KRAS_SIGNALING_DN",
+          "background_overlap": 11,
           "hits": [
-            "ATF3",
-            "MT2A",
-            "SERPINE1"
-          ],
-          "k": 3,
-          "p": 0.19678359917614058,
-          "q": 0.8199316632339191
-        },
-        {
-          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
-          "background_overlap": 44,
-          "hits": [
-            "MT2A",
-            "SERPINE1"
-          ],
-          "k": 2,
-          "p": 0.2564883794459854,
-          "q": 0.9864937670999439
-        },
-        {
-          "pathway": "HALLMARK_BILE_ACID_METABOLISM",
-          "background_overlap": 16,
-          "hits": [
-            "ABCA1"
+            "MX1"
           ],
           "k": 1,
-          "p": 0.30347016953935857,
+          "p": 0.18434273466990853,
           "q": 1.0
         },
         {
@@ -4152,7 +3856,30 @@
             "SERPINE1"
           ],
           "k": 2,
-          "p": 0.3067045493943673,
+          "p": 0.232354068541627,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
+          "background_overlap": 94,
+          "hits": [
+            "ATF3",
+            "SERPINE1",
+            "SMAD3"
+          ],
+          "k": 3,
+          "p": 0.24564808036344188,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
+          "background_overlap": 55,
+          "hits": [
+            "CD14",
+            "SERPINE1"
+          ],
+          "k": 2,
+          "p": 0.266721538498188,
           "q": 1.0
         },
         {
@@ -4163,18 +3890,18 @@
             "NUPR1"
           ],
           "k": 2,
-          "p": 0.36455778248354404,
+          "p": 0.28050471061964355,
           "q": 1.0
         },
         {
-          "pathway": "HALLMARK_ADIPOGENESIS",
+          "pathway": "HALLMARK_UV_RESPONSE_DN",
           "background_overlap": 58,
           "hits": [
-            "ABCA1",
-            "C3"
+            "SERPINE1",
+            "SMAD3"
           ],
           "k": 2,
-          "p": 0.37269942782646204,
+          "p": 0.2873945135917083,
           "q": 1.0
         },
         {
@@ -4184,7 +3911,18 @@
             "ATF3"
           ],
           "k": 1,
-          "p": 0.4059446412601166,
+          "p": 0.3477537649955172,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_HYPOXIA",
+          "background_overlap": 69,
+          "hits": [
+            "ATF3",
+            "SERPINE1"
+          ],
+          "k": 2,
+          "p": 0.3624818916095985,
           "q": 1.0
         },
         {
@@ -4194,7 +3932,7 @@
             "ATF3"
           ],
           "k": 1,
-          "p": 0.4452054857862694,
+          "p": 0.3833402589877711,
           "q": 1.0
         },
         {
@@ -4204,7 +3942,7 @@
             "CD14"
           ],
           "k": 1,
-          "p": 0.46995766975236647,
+          "p": 0.4060073715962158,
           "q": 1.0
         },
         {
@@ -4214,17 +3952,17 @@
             "UBE2L6"
           ],
           "k": 1,
-          "p": 0.5162656463322106,
+          "p": 0.44893541549341726,
           "q": 1.0
         },
         {
-          "pathway": "HALLMARK_PROTEIN_SECRETION",
-          "background_overlap": 34,
+          "pathway": "HALLMARK_G2M_CHECKPOINT",
+          "background_overlap": 32,
           "hits": [
-            "ABCA1"
+            "SMAD3"
           ],
           "k": 1,
-          "p": 0.53791185251298,
+          "p": 0.44893541549341726,
           "q": 1.0
         },
         {
@@ -4234,38 +3972,17 @@
             "ADAMTS1"
           ],
           "k": 1,
-          "p": 0.5686163332914044,
+          "p": 0.4983668818997932,
           "q": 1.0
         },
         {
-          "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
-          "background_overlap": 39,
+          "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
+          "background_overlap": 44,
           "hits": [
-            "TAP2"
-          ],
-          "k": 1,
-          "p": 0.5879680464768174,
-          "q": 1.0
-        },
-        {
-          "pathway": "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION",
-          "background_overlap": 90,
-          "hits": [
-            "GJA1",
             "SERPINE1"
           ],
-          "k": 2,
-          "p": 0.604226800948912,
-          "q": 1.0
-        },
-        {
-          "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
-          "background_overlap": 46,
-          "hits": [
-            "GJA1"
-          ],
           "k": 1,
-          "p": 0.6492436411802147,
+          "p": 0.5603889128438696,
           "q": 1.0
         },
         {
@@ -4275,7 +3992,7 @@
             "C3"
           ],
           "k": 1,
-          "p": 0.6492436411802147,
+          "p": 0.5766938614635799,
           "q": 1.0
         },
         {
@@ -4285,7 +4002,7 @@
             "ATF3"
           ],
           "k": 1,
-          "p": 0.6572355582166152,
+          "p": 0.5846241536791983,
           "q": 1.0
         },
         {
@@ -4295,7 +4012,7 @@
             "NUPR1"
           ],
           "k": 1,
-          "p": 0.6726888607626748,
+          "p": 0.6000534275202343,
           "q": 1.0
         },
         {
@@ -4305,7 +4022,45 @@
             "IFITM3"
           ],
           "k": 1,
-          "p": 0.7279712246083402,
+          "p": 0.6563817394289511,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_ADIPOGENESIS",
+          "background_overlap": 58,
+          "hits": [
+            "C3"
+          ],
+          "k": 1,
+          "p": 0.6628551995313585,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_APICAL_JUNCTION",
+          "background_overlap": 58,
+          "hits": [
+            "ITGA3"
+          ],
+          "k": 1,
+          "p": 0.6628551995313585,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION",
+          "background_overlap": 90,
+          "hits": [
+            "SERPINE1"
+          ],
+          "k": 1,
+          "p": 0.817510962932757,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
+          "background_overlap": 39,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
           "q": 1.0
         },
         {
@@ -4317,16 +4072,16 @@
           "q": 1.0
         },
         {
-          "pathway": "HALLMARK_APICAL_JUNCTION",
-          "background_overlap": 58,
+          "pathway": "HALLMARK_APICAL_SURFACE",
+          "background_overlap": 6,
           "hits": [],
           "k": 0,
           "p": 1.0,
           "q": 1.0
         },
         {
-          "pathway": "HALLMARK_APICAL_SURFACE",
-          "background_overlap": 6,
+          "pathway": "HALLMARK_BILE_ACID_METABOLISM",
+          "background_overlap": 16,
           "hits": [],
           "k": 0,
           "p": 1.0,
@@ -4343,6 +4098,14 @@
         {
           "pathway": "HALLMARK_E2F_TARGETS",
           "background_overlap": 16,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
+          "q": 1.0
+        },
+        {
+          "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
+          "background_overlap": 46,
           "hits": [],
           "k": 0,
           "p": 1.0,
@@ -4445,6 +4208,14 @@
           "q": 1.0
         },
         {
+          "pathway": "HALLMARK_PROTEIN_SECRETION",
+          "background_overlap": 34,
+          "hits": [],
+          "k": 0,
+          "p": 1.0,
+          "q": 1.0
+        },
+        {
           "pathway": "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY",
           "background_overlap": 18,
           "hits": [],
@@ -4475,561 +4246,561 @@
     {
       "pathway": "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION",
       "background_overlap": 90,
-      "u": 120964.0,
-      "rank_biserial": 0.39207089015478447,
-      "p": 3.061117349677784e-10,
+      "u": 118080.0,
+      "rank_biserial": 0.35888140859658213,
+      "p": 8.27760619563718e-09,
       "leading_genes": [
         "HTRA1",
         "ITGB5",
         "VCAN"
       ],
-      "q": 1.316280460361447e-08
+      "q": 3.5593706641239874e-07
     },
     {
       "pathway": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
       "background_overlap": 62,
-      "u": 86019.0,
-      "rank_biserial": 0.41644025095094594,
-      "p": 2.2681021083882708e-08,
+      "u": 84195.0,
+      "rank_biserial": 0.38640517709825617,
+      "p": 2.1370120683873903e-07,
       "leading_genes": [
         "MX1",
         "PSMB9",
-        "ISG15"
+        "UBE2L6"
       ],
-      "q": 4.876419533034782e-07
+      "q": 4.5945759470328896e-06
     },
     {
       "pathway": "HALLMARK_INTERFERON_ALPHA_RESPONSE",
       "background_overlap": 29,
-      "u": 41567.0,
-      "rank_biserial": 0.439101232516272,
-      "p": 4.8031107906247314e-05,
+      "u": 41316.0,
+      "rank_biserial": 0.4304113003739094,
+      "p": 6.76064632318601e-05,
       "leading_genes": [
         "MX1",
         "PSMB9",
-        "ISG15"
+        "UBE2L6"
       ],
-      "q": 0.0006884458799895449
+      "q": 0.0009690259729899948
     },
     {
       "pathway": "HALLMARK_HYPOXIA",
       "background_overlap": 69,
-      "u": 85536.0,
-      "rank_biserial": 0.27013542409123303,
-      "p": 0.00013421147558400853,
+      "u": 83890.0,
+      "rank_biserial": 0.24569375148491335,
+      "p": 0.0005145111684848952,
       "leading_genes": [
-        "SERPINE1",
         "ATF3",
-        "TGM2"
+        "SERPINE1",
+        "CXCR4"
       ],
-      "q": 0.0014427733625280916
+      "q": 0.005473433246684556
     },
     {
       "pathway": "HALLMARK_GLYCOLYSIS",
       "background_overlap": 32,
-      "u": 44059.0,
-      "rank_biserial": 0.3844582704876822,
-      "p": 0.00018705363303436997,
+      "u": 42909.0,
+      "rank_biserial": 0.34832202111613886,
+      "p": 0.0007124881853332748,
       "leading_genes": [
         "VCAN",
         "SDC1",
         "CXCR4"
       ],
-      "q": 0.0016086612440955818
-    },
-    {
-      "pathway": "HALLMARK_KRAS_SIGNALING_UP",
-      "background_overlap": 52,
-      "u": 65547.0,
-      "rank_biserial": 0.2803648865101378,
-      "p": 0.000549400047398027,
-      "leading_genes": [
-        "IKZF1",
-        "SPP1",
-        "CXCR4"
-      ],
-      "q": 0.003937367006352528
+      "q": 0.005473433246684556
     },
     {
       "pathway": "HALLMARK_MTORC1_SIGNALING",
       "background_overlap": 49,
-      "u": 61825.0,
-      "rank_biserial": 0.27964979095086306,
-      "p": 0.0008131887251328058,
+      "u": 61895.0,
+      "rank_biserial": 0.28109864635509374,
+      "p": 0.0007637348716304031,
       "leading_genes": [
         "IGFBP5",
         "SERPINH1",
-        "NUPR1"
+        "ELOVL5"
       ],
-      "q": 0.00499530216867295
+      "q": 0.005473433246684556
+    },
+    {
+      "pathway": "HALLMARK_KRAS_SIGNALING_UP",
+      "background_overlap": 52,
+      "u": 64950.0,
+      "rank_biserial": 0.2687033636754308,
+      "p": 0.0009272862781100296,
+      "leading_genes": [
+        "IKZF1",
+        "SPP1",
+        "MMP9"
+      ],
+      "q": 0.005696187136961611
     },
     {
       "pathway": "HALLMARK_ALLOGRAFT_REJECTION",
       "background_overlap": 39,
-      "u": 50443.0,
-      "rank_biserial": 0.3051566664079277,
-      "p": 0.0010837781851759888,
+      "u": 50134.0,
+      "rank_biserial": 0.2971616341949339,
+      "p": 0.001461588541986437,
       "leading_genes": [
         "TIMP1",
         "MMP9",
         "CD79A"
       ],
-      "q": 0.00582530774532094
-    },
-    {
-      "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
-      "background_overlap": 94,
-      "u": 107095.0,
-      "rank_biserial": 0.18246861508904821,
-      "p": 0.002778557288956207,
-      "leading_genes": [
-        "SERPINE1",
-        "ATF3",
-        "PLAUR"
-      ],
-      "q": 0.013275329269457434
+      "q": 0.0078560384131771
     },
     {
       "pathway": "HALLMARK_ESTROGEN_RESPONSE_LATE",
       "background_overlap": 44,
-      "u": 54768.0,
-      "rank_biserial": 0.25920816664367496,
-      "p": 0.0032335233486013282,
+      "u": 54658.0,
+      "rank_biserial": 0.25667908217225355,
+      "p": 0.003546784636014526,
       "leading_genes": [
         "MDK",
         "TOP2A",
         "ELOVL5"
       ],
-      "q": 0.013739271409409186
+      "q": 0.016945748816513846
     },
     {
       "pathway": "HALLMARK_INFLAMMATORY_RESPONSE",
       "background_overlap": 55,
-      "u": 66524.0,
-      "rank_biserial": 0.2304448349209285,
-      "p": 0.003514697337290722,
+      "u": 65323.0,
+      "rank_biserial": 0.20823083325626568,
+      "p": 0.00835548751345854,
       "leading_genes": [
         "CD14",
-        "SERPINE1",
-        "TIMP1"
+        "TIMP1",
+        "SERPINE1"
       ],
-      "q": 0.013739271409409186
+      "q": 0.03592859630787172
     },
     {
-      "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
-      "background_overlap": 46,
-      "u": 55851.0,
-      "rank_biserial": 0.22952118877270222,
-      "p": 0.00770764996270283,
+      "pathway": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
+      "background_overlap": 94,
+      "u": 104846.0,
+      "rank_biserial": 0.15763671896565046,
+      "p": 0.009762051769226197,
       "leading_genes": [
-        "ELOVL5",
-        "TGM2",
-        "KRT19"
+        "ATF3",
+        "SERPINE1",
+        "PLAUR"
       ],
-      "q": 0.027619079033018475
+      "q": 0.036929030194219115
     },
     {
       "pathway": "HALLMARK_ANGIOGENESIS",
       "background_overlap": 17,
-      "u": 23269.0,
-      "rank_biserial": 0.3660326406011507,
-      "p": 0.00926477492603283,
+      "u": 23181.0,
+      "rank_biserial": 0.36086650228953854,
+      "p": 0.010305775868154171,
       "leading_genes": [
         "VCAN",
         "POSTN",
         "TIMP1"
       ],
-      "q": 0.03064502475533936
+      "q": 0.036929030194219115
     },
     {
-      "pathway": "HALLMARK_COMPLEMENT",
-      "background_overlap": 67,
-      "u": 76761.0,
-      "rank_biserial": 0.17265769412914955,
-      "p": 0.01611828008062821,
+      "pathway": "HALLMARK_ESTROGEN_RESPONSE_EARLY",
+      "background_overlap": 46,
+      "u": 54885.0,
+      "rank_biserial": 0.20825536598789207,
+      "p": 0.015618146977818511,
       "leading_genes": [
-        "SERPINE1",
-        "PSMB9",
-        "TIMP1"
+        "ELOVL5",
+        "KRT19",
+        "TGM2"
       ],
-      "q": 0.04950614596192951
-    },
-    {
-      "pathway": "HALLMARK_COAGULATION",
-      "background_overlap": 50,
-      "u": 58837.0,
-      "rank_biserial": 0.1940537798072044,
-      "p": 0.018956930355325606,
-      "leading_genes": [
-        "HTRA1",
-        "SERPINE1",
-        "TIMP1"
-      ],
-      "q": 0.05434320035193341
+      "q": 0.05166002461893815
     },
     {
       "pathway": "HALLMARK_ANDROGEN_RESPONSE",
       "background_overlap": 37,
-      "u": 44848.0,
-      "rank_biserial": 0.22188317349607667,
-      "p": 0.020587138925456314,
+      "u": 44254.0,
+      "rank_biserial": 0.20569965126416734,
+      "p": 0.03182694534749234,
       "leading_genes": [
         "ELOVL5",
-        "ITGAV",
-        "KRT19"
+        "KRT19",
+        "ITGAV"
       ],
-      "q": 0.05532793586216384
+      "q": 0.09775418928158364
+    },
+    {
+      "pathway": "HALLMARK_COMPLEMENT",
+      "background_overlap": 67,
+      "u": 75342.0,
+      "rank_biserial": 0.15098000274981294,
+      "p": 0.035369381340898724,
+      "leading_genes": [
+        "TIMP1",
+        "SERPINE1",
+        "PSMB9"
+      ],
+      "q": 0.10139222651057635
     },
     {
       "pathway": "HALLMARK_UV_RESPONSE_UP",
       "background_overlap": 47,
-      "u": 55078.0,
-      "rank_biserial": 0.18730733579081238,
-      "p": 0.027987115178231377,
+      "u": 54548.0,
+      "rank_biserial": 0.17588221345577626,
+      "p": 0.03907263924111858,
       "leading_genes": [
         "ATF3",
         "EPCAM",
         "TAP1"
       ],
-      "q": 0.07079093839199702
+      "q": 0.10500771796050619
     },
     {
-      "pathway": "HALLMARK_OXIDATIVE_PHOSPHORYLATION",
-      "background_overlap": 47,
-      "u": 38944.0,
-      "rank_biserial": -0.16049063355536874,
-      "p": 0.059722252836286426,
+      "pathway": "HALLMARK_COAGULATION",
+      "background_overlap": 50,
+      "u": 56951.0,
+      "rank_biserial": 0.15577879249112137,
+      "p": 0.0596251331927633,
       "leading_genes": [
-        "ATP5PD",
-        "ATP1B1",
-        "UQCRC1"
+        "HTRA1",
+        "TIMP1",
+        "SERPINE1"
       ],
-      "q": 0.14266982622001756
+      "q": 0.1508165133699307
+    },
+    {
+      "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
+      "background_overlap": 26,
+      "u": 30918.0,
+      "rank_biserial": 0.19213418160786588,
+      "p": 0.09192171873341781,
+      "leading_genes": [
+        "ATF3",
+        "DDIT4",
+        "SERP1"
+      ],
+      "q": 0.2148277108252939
     },
     {
       "pathway": "HALLMARK_APICAL_JUNCTION",
       "background_overlap": 58,
-      "u": 64066.0,
-      "rank_biserial": 0.12540622200361873,
-      "p": 0.10314492328554417,
+      "u": 64242.0,
+      "rank_biserial": 0.12849790082034884,
+      "p": 0.09492387222512987,
       "leading_genes": [
         "MDK",
         "VCAN",
         "MMP2"
       ],
-      "q": 0.23343324743570523
+      "q": 0.2148277108252939
     },
     {
-      "pathway": "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
-      "background_overlap": 26,
-      "u": 30667.0,
-      "rank_biserial": 0.1824561403508771,
-      "p": 0.10949988771178104,
+      "pathway": "HALLMARK_OXIDATIVE_PHOSPHORYLATION",
+      "background_overlap": 47,
+      "u": 39889.0,
+      "rank_biserial": -0.14011942486365303,
+      "p": 0.10021086103344791,
       "leading_genes": [
-        "ATF3",
-        "DDIT4",
-        "XBP1"
+        "ATP5PD",
+        "ATP1B1",
+        "NDUFB5"
       ],
-      "q": 0.23542475858032924
-    },
-    {
-      "pathway": "HALLMARK_APOPTOSIS",
-      "background_overlap": 65,
-      "u": 70824.0,
-      "rank_biserial": 0.11411042944785277,
-      "p": 0.1170830140122505,
-      "leading_genes": [
-        "CD14",
-        "TOP2A",
-        "ATF3"
-      ],
-      "q": 0.23974140964413196
+      "q": 0.215453351221913
     },
     {
       "pathway": "HALLMARK_MITOTIC_SPINDLE",
       "background_overlap": 58,
-      "u": 50255.0,
-      "rank_biserial": -0.11720273332513576,
-      "p": 0.12771529018987487,
+      "u": 50066.0,
+      "rank_biserial": -0.120522774781738,
+      "p": 0.11727272858407178,
       "leading_genes": [
         "TOP2A",
         "PCM1",
         "ARHGAP4"
       ],
-      "q": 0.24962533991657362
+      "q": 0.24012987281500411
     },
     {
-      "pathway": "HALLMARK_MYOGENESIS",
-      "background_overlap": 55,
-      "u": 60279.0,
-      "rank_biserial": 0.11493572551558318,
-      "p": 0.14548357316688068,
+      "pathway": "HALLMARK_MYC_TARGETS_V1",
+      "background_overlap": 30,
+      "u": 34202.0,
+      "rank_biserial": 0.1452201573748535,
+      "p": 0.17165034009858804,
       "leading_genes": [
-        "ITGB5",
-        "CLU",
-        "COL6A3"
+        "PSMA7",
+        "FAM120A",
+        "MYC"
       ],
-      "q": 0.2628035489808414
+      "q": 0.3279583081376021
+    },
+    {
+      "pathway": "HALLMARK_APOPTOSIS",
+      "background_overlap": 65,
+      "u": 69726.0,
+      "rank_biserial": 0.09683813119395945,
+      "p": 0.1835478981005778,
+      "leading_genes": [
+        "CD14",
+        "TOP2A",
+        "ATF3"
+      ],
+      "q": 0.3279583081376021
     },
     {
       "pathway": "HALLMARK_IL2_STAT5_SIGNALING",
       "background_overlap": 57,
-      "u": 62278.0,
-      "rank_biserial": 0.11262371815485772,
-      "p": 0.146681050593958,
+      "u": 61719.0,
+      "rank_biserial": 0.10263693857862588,
+      "p": 0.18595263394932515,
       "leading_genes": [
         "SPP1",
         "TGM2",
         "ITGAV"
       ],
-      "q": 0.2628035489808414
-    },
-    {
-      "pathway": "HALLMARK_TGF_BETA_SIGNALING",
-      "background_overlap": 31,
-      "u": 35284.0,
-      "rank_biserial": 0.14391311395688122,
-      "p": 0.16861524119166715,
-      "leading_genes": [
-        "SERPINE1",
-        "THBS1",
-        "SMAD3"
-      ],
-      "q": 0.2900182148496675
-    },
-    {
-      "pathway": "HALLMARK_G2M_CHECKPOINT",
-      "background_overlap": 32,
-      "u": 35858.0,
-      "rank_biserial": 0.12675967823026646,
-      "p": 0.21807729344227056,
-      "leading_genes": [
-        "TOP2A",
-        "MT2A",
-        "MKI67"
-      ],
-      "q": 0.3474738888512268
-    },
-    {
-      "pathway": "HALLMARK_MYC_TARGETS_V1",
-      "background_overlap": 30,
-      "u": 33772.0,
-      "rank_biserial": 0.1308220324794911,
-      "p": 0.21818127904611917,
-      "leading_genes": [
-        "PSMA7",
-        "SMARCC1",
-        "PPIA"
-      ],
-      "q": 0.3474738888512268
-    },
-    {
-      "pathway": "HALLMARK_ADIPOGENESIS",
-      "background_overlap": 58,
-      "u": 61632.0,
-      "rank_biserial": 0.08264970927679305,
-      "p": 0.2827837864152679,
-      "leading_genes": [
-        "C3",
-        "ABCA1",
-        "TKT"
-      ],
-      "q": 0.422315178218025
+      "q": 0.3279583081376021
     },
     {
       "pathway": "HALLMARK_E2F_TARGETS",
       "background_overlap": 16,
-      "u": 18501.0,
-      "rank_biserial": 0.15342892768079808,
-      "p": 0.28992153517981367,
+      "u": 19038.0,
+      "rank_biserial": 0.18690773067331667,
+      "p": 0.19730611219572158,
       "leading_genes": [
         "TOP2A",
         "MKI67",
         "MYC"
       ],
-      "q": 0.422315178218025
+      "q": 0.3279583081376021
+    },
+    {
+      "pathway": "HALLMARK_TGF_BETA_SIGNALING",
+      "background_overlap": 31,
+      "u": 34993.0,
+      "rank_biserial": 0.13447884584211378,
+      "p": 0.19830037236227105,
+      "leading_genes": [
+        "SERPINE1",
+        "SMAD3",
+        "THBS1"
+      ],
+      "q": 0.3279583081376021
+    },
+    {
+      "pathway": "HALLMARK_G2M_CHECKPOINT",
+      "background_overlap": 32,
+      "u": 35743.0,
+      "rank_biserial": 0.12314605329311212,
+      "p": 0.23148558047952494,
+      "leading_genes": [
+        "TOP2A",
+        "MKI67",
+        "SMAD3"
+      ],
+      "q": 0.3686622207636879
+    },
+    {
+      "pathway": "HALLMARK_ADIPOGENESIS",
+      "background_overlap": 58,
+      "u": 61916.0,
+      "rank_biserial": 0.08763855464015324,
+      "p": 0.25473361545485396,
+      "leading_genes": [
+        "C3",
+        "TKT",
+        "FABP4"
+      ],
+      "q": 0.3911980523056686
+    },
+    {
+      "pathway": "HALLMARK_MYOGENESIS",
+      "background_overlap": 55,
+      "u": 58580.0,
+      "rank_biserial": 0.08351058910570619,
+      "p": 0.2902210032124317,
+      "leading_genes": [
+        "ITGB5",
+        "CLU",
+        "COL6A3"
+      ],
+      "q": 0.43032769441843327
     },
     {
       "pathway": "HALLMARK_PI3K_AKT_MTOR_SIGNALING",
       "background_overlap": 27,
-      "u": 23762.0,
-      "rank_biserial": -0.11727775920353656,
-      "p": 0.29463849643118023,
+      "u": 23806.0,
+      "rank_biserial": -0.11564322597421894,
+      "p": 0.30142065205611634,
       "leading_genes": [
         "CXCR4",
-        "ITPR2",
-        "ACTR3"
+        "ACTR3",
+        "STAT2"
       ],
-      "q": 0.422315178218025
-    },
-    {
-      "pathway": "HALLMARK_UV_RESPONSE_DN",
-      "background_overlap": 58,
-      "u": 61361.0,
-      "rank_biserial": 0.0778892265533051,
-      "p": 0.3114354386316046,
-      "leading_genes": [
-        "IGFBP5",
-        "SERPINE1",
-        "SMAD3"
-      ],
-      "q": 0.4319910922954516
+      "q": 0.4320362679471001
     },
     {
       "pathway": "HALLMARK_PEROXISOME",
       "background_overlap": 22,
-      "u": 19600.0,
-      "rank_biserial": -0.10864523170676244,
-      "p": 0.38025852538409644,
+      "u": 19497.0,
+      "rank_biserial": -0.11332939196871161,
+      "p": 0.360056569879897,
       "leading_genes": [
         "TOP2A",
         "ELOVL5",
         "SMARCC1"
       ],
-      "q": 0.5105511672629189
+      "q": 0.49943330660759905
     },
     {
       "pathway": "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY",
       "background_overlap": 18,
-      "u": 20135.0,
-      "rank_biserial": 0.11693570754978633,
-      "p": 0.3925241305668068,
+      "u": 20158.0,
+      "rank_biserial": 0.11821157153159145,
+      "p": 0.3873790129972011,
       "leading_genes": [
         "GSR",
         "LSP1",
         "TXNRD1"
       ],
-      "q": 0.5105511672629189
-    },
-    {
-      "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
-      "background_overlap": 44,
-      "u": 46688.0,
-      "rank_biserial": 0.07343541637927076,
-      "p": 0.4042038855080864,
-      "leading_genes": [
-        "SERPINE1",
-        "ELOVL5",
-        "MT2A"
-      ],
-      "q": 0.5105511672629189
-    },
-    {
-      "pathway": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
-      "background_overlap": 28,
-      "u": 30399.0,
-      "rank_biserial": 0.08949179270303209,
-      "p": 0.41556490358609677,
-      "leading_genes": [
-        "CD14",
-        "CXCL13",
-        "TNFRSF12A"
-      ],
-      "q": 0.5105511672629189
+      "q": 0.520540548714989
     },
     {
       "pathway": "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
       "background_overlap": 23,
-      "u": 20988.0,
-      "rank_biserial": -0.08656482569526047,
-      "p": 0.47485525732078004,
+      "u": 20671.0,
+      "rank_biserial": -0.10036123079601345,
+      "p": 0.4073755143123766,
       "leading_genes": [
         "ATF3",
         "CLU",
         "PLAUR"
       ],
-      "q": 0.5671882240220428
+      "q": 0.5263007082329817
+    },
+    {
+      "pathway": "HALLMARK_UV_RESPONSE_DN",
+      "background_overlap": 58,
+      "u": 60489.0,
+      "rank_biserial": 0.06257136332496005,
+      "p": 0.4161447460446832,
+      "leading_genes": [
+        "IGFBP5",
+        "SERPINE1",
+        "SMAD3"
+      ],
+      "q": 0.5263007082329817
     },
     {
       "pathway": "HALLMARK_BILE_ACID_METABOLISM",
       "background_overlap": 16,
-      "u": 14574.0,
-      "rank_biserial": -0.0913965087281795,
-      "p": 0.5284780221018919,
+      "u": 14303.0,
+      "rank_biserial": -0.10829177057356609,
+      "p": 0.4551289136729696,
       "leading_genes": [
         "ABCA1",
         "CYP27A1",
         "HSD17B11"
       ],
-      "q": 0.6141771608211175
+      "q": 0.5591583796553626
     },
     {
-      "pathway": "HALLMARK_P53_PATHWAY",
-      "background_overlap": 57,
-      "u": 53974.0,
-      "rank_biserial": -0.03573087504912997,
-      "p": 0.6452458934542717,
+      "pathway": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
+      "background_overlap": 28,
+      "u": 29814.0,
+      "rank_biserial": 0.06852555372374747,
+      "p": 0.5330453804899897,
       "leading_genes": [
-        "ATF3",
-        "NUPR1",
-        "SDC1"
+        "CD14",
+        "CXCL13",
+        "CXCL10"
       ],
-      "q": 0.7301466689087812
+      "q": 0.6366930933630432
     },
     {
       "pathway": "HALLMARK_PROTEIN_SECRETION",
       "background_overlap": 34,
-      "u": 32456.0,
-      "rank_biserial": -0.03916634595458712,
-      "p": 0.6950773745555863,
+      "u": 31968.0,
+      "rank_biserial": -0.05361319162793454,
+      "p": 0.5915358205889686,
       "leading_genes": [
         "ABCA1",
-        "LAMP2",
-        "CAV2"
+        "CAV2",
+        "LAMP2"
       ],
-      "q": 0.7663673616894926
+      "q": 0.6731731103756764
+    },
+    {
+      "pathway": "HALLMARK_P53_PATHWAY",
+      "background_overlap": 57,
+      "u": 53664.0,
+      "rank_biserial": -0.04126916068174513,
+      "p": 0.5948971673087373,
+      "leading_genes": [
+        "ATF3",
+        "SDC1",
+        "NUPR1"
+      ],
+      "q": 0.6731731103756764
+    },
+    {
+      "pathway": "HALLMARK_XENOBIOTIC_METABOLISM",
+      "background_overlap": 44,
+      "u": 45316.0,
+      "rank_biserial": 0.04189083551754269,
+      "p": 0.6342362963884085,
+      "leading_genes": [
+        "SERPINE1",
+        "ELOVL5",
+        "GSR"
+      ],
+      "q": 0.6992861729410659
     },
     {
       "pathway": "HALLMARK_HEME_METABOLISM",
       "background_overlap": 46,
-      "u": 44046.0,
-      "rank_biserial": -0.030357732526142045,
-      "p": 0.7245939990757853,
+      "u": 44053.0,
+      "rank_biserial": -0.030203632361034627,
+      "p": 0.7259360132663384,
       "leading_genes": [
         "RNF19A",
         "C3",
         "LMO2"
       ],
-      "q": 0.7789385490064691
-    },
-    {
-      "pathway": "HALLMARK_DNA_REPAIR",
-      "background_overlap": 25,
-      "u": 24392.0,
-      "rank_biserial": -0.022364729458917876,
-      "p": 0.8475365698362218,
-      "leading_genes": [
-        "NME3",
-        "HCLS1",
-        "NELFCD"
-      ],
-      "q": 0.8888798171453058
+      "q": 0.7803812142613137
     },
     {
       "pathway": "HALLMARK_KRAS_SIGNALING_DN",
       "background_overlap": 11,
-      "u": 11242.0,
-      "rank_biserial": 0.01691542288557213,
-      "p": 0.9230250847741024,
+      "u": 11528.0,
+      "rank_biserial": 0.042786069651741254,
+      "p": 0.8066130068455711,
       "leading_genes": [
         "MX1",
         "SKIL",
         "KRT5"
       ],
-      "q": 0.945001872506819
+      "q": 0.8459599827892575
     },
     {
       "pathway": "HALLMARK_FATTY_ACID_METABOLISM",
       "background_overlap": 32,
-      "u": 31697.0,
-      "rank_biserial": -0.003990698843640006,
-      "p": 0.9691872639979331,
+      "u": 32192.0,
+      "rank_biserial": 0.011563599798893875,
+      "p": 0.9106500480950149,
       "leading_genes": [
         "ELOVL5",
         "UBE2L6",
         "ALDH3A2"
       ],
-      "q": 0.9691872639979331
+      "q": 0.9323321920972771
+    },
+    {
+      "pathway": "HALLMARK_DNA_REPAIR",
+      "background_overlap": 25,
+      "u": 24834.0,
+      "rank_biserial": -0.004649298597194429,
+      "p": 0.9682270900752898,
+      "leading_genes": [
+        "NME3",
+        "HCLS1",
+        "NELFCD"
+      ],
+      "q": 0.9682270900752898
     }
   ]
 }

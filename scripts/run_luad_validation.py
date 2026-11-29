@@ -1,8 +1,10 @@
 """Measure frozen lung endpoints and summarize patient-level comparisons."""
 import argparse
 import gzip
+import hashlib
 import json
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from pathlib import Path
 
 import anndata as ad
@@ -18,6 +20,15 @@ import physwave as pw
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
+# Selected using the pre-correction discovery analysis (07c70c3), before external outcomes.
+FOLLOWUP_GENES = ("POSTN", "ATF3", "CEACAM5", "CLDN4", "HTRA1", "IGFBP5", "MARCKSL1",
+                  "MDK", "MKI67", "MX1", "PLTP", "SPP1", "TOP2A")
+
+
+def gene_panel_digest(genes):
+    return hashlib.sha256(("\n".join(sorted(genes)) + "\n").encode("utf-8")).hexdigest()
+
+
 CONFIG = {
     "discovery": ("GSE307534", "v2_cohort5_gse307534_manifest.json"),
     "disjoint": ("GSE307534_MIA", "v2_luad_disjoint_manifest.json"),
@@ -53,7 +64,7 @@ def measure(task):
             for name, source in record["inputs"].items():
                 if digest(directory / name) != source["sha256"]:
                     raise ValueError(f"Corrupt data in {directory / name}")
-        file_names = {} if original else {"positions_name": "positions.csv", "scalefactors_name": "scalefactors.json"}
+        file_names = {} if original else {"positions_name": "positions.csv"}
         item = load_section_raw({"gsm": record["section"]}, directory=directory, **file_names)
         ix = pd.Index(item["genes"]).get_indexer(panel)
         if (ix < 0).any():
@@ -82,7 +93,7 @@ def measure(task):
         row = {k: record[k] for k in ("section", "patient", "stage", "centre")}
         if original:
             row["lesion"] = record["lesion"]
-        row.update(spots=len(logged), pitch_um=item["pitch_um"], area_mm2=item["mesh"].area / 1e6,
+        row.update(spots=len(logged), pitch_um=item["pitch_um"], calibration=item["calibration"], area_mm2=item["mesh"].area / 1e6,
                    ineligible_wavelengths=bad, energy={g: [float(v) if np.isfinite(v) else None for v in energy.loc[g]]
                                                         for g in names})
         if original:
@@ -99,21 +110,20 @@ def main(cohort, workers):
     records = load_records(cohort, manifest)
     table_path = RESULTS / "v2_cohort5_paired_gene_tests.tsv"
     tests = pd.read_csv(table_path, sep="\t").set_index("gene")
-    names = ["POSTN", *sorted(tests.index[tests.q_omnibus < .05])]
-    if len(set(names)) != 13:
-        raise ValueError("Reassess the fixed follow-up gene family")
+    names = list(FOLLOWUP_GENES)
     panel = shared_panel(raw, records, tests.index)
     if not set(names).issubset(panel):
         raise ValueError("The external panel lacks an intended target")
     jobs = [(raw, r, panel, names, cohort == "discovery") for r in records]
-    with ProcessPoolExecutor(max_workers=workers) as pool:
+    with (ProcessPoolExecutor(max_workers=workers) if workers > 1 else nullcontext()) as pool:
         rows = []
-        for row in pool.map(measure, jobs):
+        for row in (pool.map(measure, jobs) if pool is not None else map(measure, jobs)):
             rows.append(row)
             print(f"{cohort} {len(rows)}/{len(records)} {row['section']} ({row['spots']} spots)", flush=True)
     donors = patient_stages(rows, names)
     out = {"series": cohort, "manifest": manifest.name,
-           "manifest_sha256": digest(manifest), "discovery_panel_sha256": digest(table_path),
+           "manifest_sha256": digest(manifest), "discovery_gene_list_sha256": gene_panel_digest(tests.index),
+           "target_selection": "Fixed using discovery commit 07c70c3 before external results or calibration correction",
            "waves_um": WAVES, "tested_targets": names, "nmf_panel_size": len(panel),
            "nmf_missing": sorted(set(tests.index) - set(panel)), "sections": rows,
            "bootstrap": {"draws": BOOTSTRAPS, "seed": SEED, "interval": "percentile 95%, patient-level"},
@@ -123,20 +133,15 @@ def main(cohort, workers):
         out["MIA_minus_AIS"] = unpaired(donors, names, "AIS", "MIA", same_centre=True)
     else:
         before = "preinvasive" if cohort == "discovery" else "MIA"
-        summary, ids, differences = paired(donors, names, before, "IAC")
+        summary, ids, _ = paired(donors, names, before, "IAC")
         key = f"IAC_minus_{before}"
         out[key] = summary
-        with np.load(RESULTS / "v2_cohort5_paired_effects.npz", allow_pickle=False) as archive:
-            ref_patients = list(archive["patients"])
-            if cohort == "discovery":
-                if set(ids) != set(ref_patients):
-                    raise ValueError("Discovery donors differ from the archive")
-                source = archive["differences"][[ref_patients.index(p) for p in ids]]
-                expected = source[:, [list(archive["genes"]).index(g) for g in names], :]
-                np.testing.assert_allclose(differences, expected, rtol=1e-6, atol=1e-8)
-                out["maximum_abs_difference_from_archive"] = float(np.max(np.abs(differences - expected)))
-            elif set(ids) & set(ref_patients):
-                raise ValueError("MIA/IAC validation donors overlap the discovery cohort")
+        original = load_records("discovery", RESULTS / CONFIG["discovery"][1])
+        discovery_patients = {r["patient"] for r in original}
+        if cohort == "discovery" and set(ids) != discovery_patients:
+            raise ValueError("Discovery donors differ from the original patient roster")
+        if cohort == "disjoint" and set(ids) & discovery_patients:
+            raise ValueError("MIA/IAC validation donors overlap the discovery cohort")
     atomic_json(RESULTS / f"v2_luad_validation_{cohort}.json", out)
     print(f"Saved {cohort} results", flush=True)
 

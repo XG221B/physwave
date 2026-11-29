@@ -53,7 +53,7 @@ import pandas as pd
 import psutil
 import scipy.sparse as sp
 
-PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", r"D:\physwave_paper"))
+PROJECT_ROOT = Path(os.environ.get("PHYSWAVE_ROOT", Path(__file__).resolve().parents[1]))
 SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -93,7 +93,7 @@ COHORT_SPECS: dict[str, dict] = {
         "tile_um": None,
         "filter_control_probes": False,
         "composition_from_cell_type": True,
-        "design_note": "3 x 2 DPI vs 3 x 15 DPI sections, one section per animal",
+        "design_note": "Three sections per time point; animal-level independence is undocumented. Chip series differs by time point.",
     },
 }
 

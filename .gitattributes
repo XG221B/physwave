@@ -6,3 +6,6 @@ results/v2_cohort5_gse307534_enrichment.json text eol=lf
 # Preserve the serialized revision checks across platforms.
 results/v2_cohort5_paired_gene_tests.tsv text eol=lf
 results/v2_despace16_strict_null.json text eol=lf
+# The lung follow-up hashes the exact manifest and whole-section result files.
+results/v2_cohort5_gse307534_manifest.json text eol=lf
+results/v2_luad_*.json text eol=lf

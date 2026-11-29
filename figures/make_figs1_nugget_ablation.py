@@ -1,5 +1,5 @@
 """Generate Supplementary Figure S1: Spectral High-Frequency Nugget Debiasing Tradeoff.
-Reads 100% real measured metrics from D:/physwave_paper/results/sim_nugget_debias_ablation.json.
+Reads 100% real measured metrics from results/sim_nugget_debias_ablation.json.
 """
 from __future__ import annotations
 
