@@ -46,11 +46,9 @@ def build_main_gr_tex() -> Path:
 
 \section*{Abstract}"""
     new_title_block = r"""\begin{document}
-\begin{center}
-  {\small\textsc{Method Article --- Submission to \textit{Genome Research}}}\\[6pt]
-\end{center}
 \maketitle
 \begin{center}
+  {\small\textsc{Method Article --- Submission to \textit{Genome Research}}}\\[6pt]
   \small\textbf{Running title:} PhysWave: multi-scale spatial remodeling\\[4pt]
   \small\textbf{Keywords:} spatial transcriptomics; spectral graph wavelets; cohort inference; composition adjustment; lung adenocarcinoma
 \end{center}

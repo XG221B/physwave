@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.7.22)  1 DEC 2026 19:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.7.22)  1 DEC 2026 19:27
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -508,28 +508,19 @@ Package hyperref Info: Link coloring ON on input line 34.
 
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
-
-
-LaTeX Font Warning: Font shape `OT1/cmr/m/scit' undefined
-(Font)              using `OT1/cmr/m/it' instead on input line 36.
-
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-[1
+LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
 
-{d:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 39.
-
-
-(d:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
+ (d:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 (d:/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 39.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
 
 
 (d:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -537,58 +528,66 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 (d:/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
-) [2]
-<../../figures/fig1_method_overview.pdf, id=59, 513.31964pt x 340.94316pt>
+)
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scit' undefined
+(Font)              using `OT1/cmr/m/it' instead on input line 37.
+
+[1
+
+{d:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+<../../figures/fig1_method_overview.pdf, id=55, 513.31964pt x 340.94316pt>
 File: ../../figures/fig1_method_overview.pdf Graphic file (type pdf)
 <use ../../figures/fig1_method_overview.pdf>
 Package pdftex.def Info: ../../figures/fig1_method_overview.pdf  used on input 
-line 62.
+line 60.
 (pdftex.def)             Requested size: 452.9679pt x 300.85806pt.
- [3
+ [2
 
-] [4 <../../figures/fig1_method_overview.pdf>] [5] [6]
-<../../figures/fig2_simulation_benchmarks.pdf, id=153, 516.28761pt x 492.52213p
+] [3 <../../figures/fig1_method_overview.pdf>] [4] [5]
+<../../figures/fig2_simulation_benchmarks.pdf, id=149, 516.28761pt x 492.52213p
 t>
 File: ../../figures/fig2_simulation_benchmarks.pdf Graphic file (type pdf)
 <use ../../figures/fig2_simulation_benchmarks.pdf>
 Package pdftex.def Info: ../../figures/fig2_simulation_benchmarks.pdf  used on 
-input line 91.
+input line 89.
 (pdftex.def)             Requested size: 452.9679pt x 432.12067pt.
- [7] [8 <../../figures/fig2_simulation_benchmarks.pdf>]
-<../../figures/fig3_ad_visium.pdf, id=209, 540.88261pt x 454.57233pt>
+ [6] [7 <../../figures/fig2_simulation_benchmarks.pdf>]
+<../../figures/fig3_ad_visium.pdf, id=205, 540.88261pt x 454.57233pt>
 File: ../../figures/fig3_ad_visium.pdf Graphic file (type pdf)
 <use ../../figures/fig3_ad_visium.pdf>
 Package pdftex.def Info: ../../figures/fig3_ad_visium.pdf  used on input line 1
-05.
+03.
 (pdftex.def)             Requested size: 452.9679pt x 380.68674pt.
- [9] [10 <../../figures/fig3_ad_visium.pdf>]
-<../../figures/fig4_xenium_tnbc.pdf, id=278, 546.3198pt x 460.13713pt>
+ [8] [9 <../../figures/fig3_ad_visium.pdf>]
+<../../figures/fig4_xenium_tnbc.pdf, id=274, 546.3198pt x 460.13713pt>
 File: ../../figures/fig4_xenium_tnbc.pdf Graphic file (type pdf)
 <use ../../figures/fig4_xenium_tnbc.pdf>
 Package pdftex.def Info: ../../figures/fig4_xenium_tnbc.pdf  used on input line
- 119.
+ 117.
 (pdftex.def)             Requested size: 452.9679pt x 381.51352pt.
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 120.
-<../../figures/fig5_stereoseq_regeneration.pdf, id=281, 506.83353pt x 460.13713
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 118.
+<../../figures/fig5_stereoseq_regeneration.pdf, id=277, 506.83353pt x 460.13713
 pt>
 File: ../../figures/fig5_stereoseq_regeneration.pdf Graphic file (type pdf)
 <use ../../figures/fig5_stereoseq_regeneration.pdf>
 Package pdftex.def Info: ../../figures/fig5_stereoseq_regeneration.pdf  used on
- input line 131.
+ input line 129.
 (pdftex.def)             Requested size: 452.9679pt x 411.24796pt.
- [11] [12 <../../figures/fig4_xenium_tnbc.pdf>] [13 <../../figures/fig5_stereos
+ [10] [11 <../../figures/fig4_xenium_tnbc.pdf>] [12 <../../figures/fig5_stereos
 eq_regeneration.pdf>]
-<../../figures/fig6_luad_progression.pdf, id=389, 496.64351pt x 385.2631pt>
+<../../figures/fig6_luad_progression.pdf, id=384, 496.64351pt x 385.2631pt>
 File: ../../figures/fig6_luad_progression.pdf Graphic file (type pdf)
 <use ../../figures/fig6_luad_progression.pdf>
 Package pdftex.def Info: ../../figures/fig6_luad_progression.pdf  used on input
- line 145.
+ line 143.
 (pdftex.def)             Requested size: 452.9679pt x 351.38947pt.
- [14] [15 <../../figures/fig6_luad_progression.pdf>] [16] [17] [18
+ [13] [14 <../../figures/fig6_luad_progression.pdf>] [15] [16] [17
 
-] [19]
-[20] [21] [22] [23] [24] (./main_gr.bbl [25] [26] [27]) [28] (./main_gr.aux)
+]
+[18] [19] [20] [21] [22] [23] (./main_gr.bbl [24] [25] [26]) [27]
+(./main_gr.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -597,9 +596,9 @@ Package rerunfilecheck Info: File `main_gr.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 14868 strings out of 467525
- 233725 string characters out of 5423209
- 700159 words of memory out of 5000000
+ 14867 strings out of 467525
+ 233718 string characters out of 5423209
+ 700158 words of memory out of 5000000
  43304 multiletter control sequences out of 15000+600000
  646447 words of font info for 192 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -620,10 +619,10 @@ c/amsfonts/cm/cmsy7.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts
 /cm/cmsy8.pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10
 .pfb><d:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb><d:/
 texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main_gr.pdf (28 pages, 1154652 bytes).
+Output written on main_gr.pdf (27 pages, 1154438 bytes).
 PDF statistics:
- 647 PDF objects out of 1000 (max. 8388607)
- 433 compressed objects within 5 object streams
- 90 named destinations out of 1000 (max. 500000)
+ 643 PDF objects out of 1000 (max. 8388607)
+ 430 compressed objects within 5 object streams
+ 89 named destinations out of 1000 (max. 500000)
  41503 words of extra memory for PDF output out of 42996 (max. 10000000)
 
