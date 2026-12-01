@@ -7,6 +7,10 @@
 ## 1. Current Project & Submission Status
 - **Project Name**: **PhysWave** — *Alignment-free multi-scale inference of differential spatial remodeling in tissue cohorts*
 - **Author**: Chaohao Liu (`Independent Researcher, Suzhou, China`; ORCID: `0009-0003-4341-2494`; email: `chaohao221@163.com`)
+- **Active Journal Submission (*Genome Research*)**:
+  - **Journal**: *Genome Research* (Cold Spring Harbor Laboratory Press, Method Article, `bioRxiv` simultaneous deposit opted OUT)
+  - **Manuscript Tracking Number**: **`GENOME/2026/283223`** (Submitted `2026-12-01`, status: `Manuscript Received`, Executive Editor: Hillary Sussman, Ph.D.)
+  - **Submission Bundle**: `submission_genome_research/` (`PhysWave_GenomeResearch_Manuscript.pdf`, `PhysWave_GenomeResearch_Supplemental_Material.pdf`, `Cover_Letter_GenomeResearch.pdf`, `PhysWave_Supplemental_Code_v0.2.0.zip`)
 - **NCS Submission (withdrawn)**:
   - **Journal**: *Nature Computational Science* (Article, Traditional Subscription `$0 APC` track, Single-anonymised peer review, `In Review` preprint opted OUT, Code Ocean free capsule support opted IN)
   - **Manuscript Tracking Number**: **`NATCOMPUTSCI-26-5100`** (Submitted `2026-11-25`; **withdrawn `2026-12-01`** at the authors' request, confirmed in writing by Assistant Editor Amanda Karmolinski. The submission can no longer be edited or reused as an active record.)
