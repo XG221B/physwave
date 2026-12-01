@@ -1,0 +1,237 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Benjamini and Hochberg(1995)]{benjamini1995fdr}
+Yoav Benjamini and Yosef Hochberg.
+\newblock {Controlling the False Discovery Rate: A Practical and Powerful
+  Approach to Multiple Testing}.
+\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical
+  Methodology}, 57\penalty0 (1):\penalty0 289--300, 1995.
+\newblock \doi{10.1111/j.2517-6161.1995.tb02031.x}.
+
+\bibitem[Bilous et~al.(2026)Bilous, Buszta, Bac, Kang, Dong, Tissot, Andre,
+  Alexandre~Gaveta, Voize, Peters, Homicsko, and Gottardo]{bilous2026xenium}
+Mariia Bilous, Daria Buszta, Jonathan Bac, Senbai Kang, Yixing Dong, Stephanie
+  Tissot, Sylvie Andre, Marina Alexandre~Gaveta, Christel Voize, Solange
+  Peters, Krisztian Homicsko, and Raphael Gottardo.
+\newblock {Resolving sensitivity, specificity and signal contamination in
+  Xenium spatial transcriptomics}.
+\newblock \emph{Nature Methods}, 23\penalty0 (6):\penalty0 1152--1162, 2026.
+\newblock \doi{10.1038/s41592-026-03089-8}.
+
+\bibitem[Cai et~al.(2024)Cai, Robinson, and Tiberi]{cai2024despace}
+Peiying Cai, Mark~D Robinson, and Simone Tiberi.
+\newblock {DESpace : spatially variable gene detection via differential
+  expression testing of spatial clusters}.
+\newblock \emph{Bioinformatics}, 40\penalty0 (2):\penalty0 btae027, 2024.
+\newblock \doi{10.1093/bioinformatics/btae027}.
+
+\bibitem[Cai et~al.(2026)Cai, Robinson, and Tiberi]{despace2_2026}
+Peiying Cai, Mark~D Robinson, and Simone Tiberi.
+\newblock {DESpace2: detection of differential spatial patterns in spatial
+  omics data}.
+\newblock \emph{Bioinformatics}, 42\penalty0 (Supplement\_2):\penalty0 btag450,
+  2026.
+\newblock \doi{10.1093/bioinformatics/btag450}.
+
+\bibitem[Chen et~al.(2022)Chen, Chang, Li, Acosta, Li, Guo, Wang, Turkes,
+  Morrison, Julian, Hester, Scharre, Santiskulvong, Song, Plummer, Serrano,
+  Beach, Duff, Ma, and Fu]{chen2022advisium}
+Shuo Chen, Yuzhou Chang, Liangping Li, Diana Acosta, Yang Li, Qi~Guo, Cankun
+  Wang, Emir Turkes, Cody Morrison, Dominic Julian, Mark~E. Hester, Douglas~W.
+  Scharre, Chintda Santiskulvong, Sarah~XueYing Song, Jasmine~T. Plummer,
+  Geidy~E. Serrano, Thomas~G. Beach, Karen~E. Duff, Qin Ma, and Hongjun Fu.
+\newblock {Spatially resolved transcriptomics reveals genes associated with the
+  vulnerability of middle temporal gyrus in Alzheimer’s disease}.
+\newblock \emph{Acta Neuropathologica Communications}, 10\penalty0
+  (1):\penalty0 188, 2022.
+\newblock \doi{10.1186/s40478-022-01494-6}.
+
+\bibitem[Clifton et~al.(2026)Clifton, Jiang, dos Santos~Peixoto, Singh,
+  Matsuura, Rabb, and Fan]{stcompare2026}
+Kalen Clifton, Vivien Jiang, Rafael dos Santos~Peixoto, Srujan Singh, Ryo
+  Matsuura, Hamid Rabb, and Jean Fan.
+\newblock {STcompare: comparative spatial transcriptomics data analysis of
+  structurally matched tissues to characterize differentially spatially
+  patterned genes}.
+\newblock \emph{Bioinformatics}, 42\penalty0 (9):\penalty0 btag644, 2026.
+\newblock \doi{10.1093/bioinformatics/btag644}.
+
+\bibitem[Constantine et~al.(2026)Constantine, Laszik, Dudoit, and
+  Purdom]{tessera2026}
+Florica Constantine, Zoltan Laszik, Sandrine Dudoit, and Elizabeth Purdom.
+\newblock {Unlocking Multi-Sample Differential Expression for Spatial
+  Transcriptomics Data with TESSERA}.
+\newblock \emph{bioRxiv}, 2026.
+\newblock \doi{10.64898/2026.04.27.720955}.
+
+\bibitem[Hammond et~al.(2011)Hammond, Vandergheynst, and
+  Gribonval]{hammond2011wavelets}
+David~K. Hammond, Pierre Vandergheynst, and Rémi Gribonval.
+\newblock {Wavelets on graphs via spectral graph theory}.
+\newblock \emph{Applied and Computational Harmonic Analysis}, 30\penalty0
+  (2):\penalty0 129--150, 2011.
+\newblock \doi{10.1016/j.acha.2010.04.005}.
+
+\bibitem[Holm(1979)]{holm1979}
+Sture Holm.
+\newblock {A Simple Sequentially Rejective Multiple Test Procedure}.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
+  65--70, 1979.
+\newblock URL \url{https://www.jstor.org/stable/4615733}.
+
+\bibitem[Love et~al.(2014)Love, Huber, and Anders]{love2014deseq2}
+Michael~I Love, Wolfgang Huber, and Simon Anders.
+\newblock {Moderated estimation of fold change and dispersion for RNA-seq data
+  with DESeq2}.
+\newblock \emph{Genome Biology}, 15\penalty0 (12):\penalty0 550, 2014.
+\newblock \doi{10.1186/s13059-014-0550-8}.
+
+\bibitem[Palla et~al.(2022)Palla, Spitzer, Klein, Fischer, Schaar, Kuemmerle,
+  Rybakov, Ibarra, Holmberg, Virshup, Lotfollahi, Richter, and
+  Theis]{palla2022squidpy}
+Giovanni Palla, Hannah Spitzer, Michal Klein, David Fischer, Anna~Christina
+  Schaar, Louis~Benedikt Kuemmerle, Sergei Rybakov, Ignacio~L. Ibarra, Olle
+  Holmberg, Isaac Virshup, Mohammad Lotfollahi, Sabrina Richter, and Fabian~J.
+  Theis.
+\newblock {Squidpy: a scalable framework for spatial omics analysis}.
+\newblock \emph{Nature Methods}, 19\penalty0 (2):\penalty0 171--178, 2022.
+\newblock \doi{10.1038/s41592-021-01358-2}.
+
+\bibitem[Peng et~al.(2026)Peng, Sinjab, Dai, Treekitkarnmongkol, Yang,
+  Gomez~Bolanos, Zhou, Chen, Serrano, Krishna, Karimi, Sharma, Basi, Pei, Liao,
+  Liu, Feng, Rahal, Liu, Jiang, Yu, Noun, Liu, Khan, Cho, Chen, Solis,
+  Mazzilli, Dubinett, Cascone, Spira, Swisher, Jimbo, Hayashi, Kishikawa,
+  Takamochi, Itoh, Yao, Suzuki, Kalhor, Wistuba, Li, Moghaddam, Fujimoto,
+  Burks, Myers, Akdemir, Wang, and Kadara]{peng2026luad}
+Fuduan Peng, Ansam Sinjab, Yibo Dai, Warapen Treekitkarnmongkol, Sujuan Yang,
+  Lorena~I. Gomez~Bolanos, Tieling Zhou, Minyue Chen, Alejandra~G. Serrano,
+  Avantika Krishna, Nastaran Karimi, Manvi Sharma, Akshay Basi, Guangsheng Pei,
+  Jianlong Liao, Yunhe Liu, Jiping Feng, Zahraa Rahal, Yang Liu, Jiahui Jiang,
+  Kai Yu, Tala Noun, Yuejiang Liu, Khaja Khan, Kyung~Serk Cho, Jichao Chen,
+  Luisa~M. Solis, Sarah Mazzilli, Steven Dubinett, Tina Cascone, Avrum~E.
+  Spira, Stephen Swisher, Naoe Jimbo, Takuo Hayashi, Satsuki Kishikawa, Kazuya
+  Takamochi, Tomoo Itoh, Takashi Yao, Kenji Suzuki, Neda Kalhor, Ignacio~I.
+  Wistuba, Mingyao Li, Seyed~Javad Moghaddam, Junya Fujimoto, Jared Burks,
+  Jeffrey Myers, Kadir Akdemir, Linghua Wang, and Humam Kadara.
+\newblock {Multimodal spatial-omics reveal co-evolution of alveolar progenitors
+  and proinflammatory niches in progression of lung precursor lesions}.
+\newblock \emph{Cancer Cell}, 44\penalty0 (2):\penalty0 321--339.e13, 2026.
+\newblock \doi{10.1016/j.ccell.2025.10.004}.
+
+\bibitem[Qin et~al.(2024)Qin, Luo, Lu, Cai, Xiao, and Cai]{spade2024nar}
+Fei Qin, Xizhi Luo, Qing Lu, Bo~Cai, Feifei Xiao, and Guoshuai Cai.
+\newblock {Spatial pattern and differential expression analysis with spatial
+  transcriptomic data}.
+\newblock \emph{Nucleic Acids Research}, 52\penalty0 (21):\penalty0 e101--e101,
+  2024.
+\newblock \doi{10.1093/nar/gkae962}.
+
+\bibitem[Robinson et~al.(2010)Robinson, McCarthy, and Smyth]{robinson2010edger}
+Mark~D. Robinson, Davis~J. McCarthy, and Gordon~K. Smyth.
+\newblock {edgeR : a Bioconductor package for differential expression analysis
+  of digital gene expression data}.
+\newblock \emph{Bioinformatics}, 26\penalty0 (1):\penalty0 139--140, 2010.
+\newblock \doi{10.1093/bioinformatics/btp616}.
+
+\bibitem[Shang et~al.(2025)Shang, Wu, and Zhou]{celina2025natcomm}
+Lulu Shang, Peijun Wu, and Xiang Zhou.
+\newblock {Statistical identification of cell type-specific spatially variable
+  genes in spatial transcriptomics}.
+\newblock \emph{Nature Communications}, 16\penalty0 (1):\penalty0 1059, 2025.
+\newblock \doi{10.1038/s41467-025-56280-4}.
+
+\bibitem[Smyth(2004)]{smyth2004limma}
+Gordon~K Smyth.
+\newblock {Linear Models and Empirical Bayes Methods for Assessing Differential
+  Expression in Microarray Experiments}.
+\newblock \emph{Statistical Applications in Genetics and Molecular Biology},
+  3\penalty0 (1):\penalty0 1--25, 2004.
+\newblock \doi{10.2202/1544-6115.1027}.
+
+\bibitem[Squair et~al.(2021)Squair, Gautier, Kathe, Anderson, James, Hutson,
+  Hudelle, Qaiser, Matson, Barraud, Levine, La~Manno, Skinnider, and
+  Courtine]{squair2021confronting}
+Jordan~W. Squair, Matthieu Gautier, Claudia Kathe, Mark~A. Anderson,
+  Nicholas~D. James, Thomas~H. Hutson, Rémi Hudelle, Taha Qaiser, Kaya J.~E.
+  Matson, Quentin Barraud, Ariel~J. Levine, Gioele La~Manno, Michael~A.
+  Skinnider, and Grégoire Courtine.
+\newblock {Confronting false discoveries in single-cell differential
+  expression}.
+\newblock \emph{Nature Communications}, 12\penalty0 (1):\penalty0 5692, 2021.
+\newblock \doi{10.1038/s41467-021-25960-2}.
+
+\bibitem[Takano et~al.(2024)Takano, Suzuki, Nomura, Fujii, Zenkoh, Kawai, Kuze,
+  Kashima, Nagasawa, Nakamura, Kojima, Tsuchihara, Seki, Kanai, Matsubara,
+  Kohno, Noguchi, Nakaya, Tsuboi, Ishii, Suzuki, and Suzuki]{takano2024luad}
+Yuma Takano, Jun Suzuki, Kotaro Nomura, Gento Fujii, Junko Zenkoh, Hitomi
+  Kawai, Yuta Kuze, Yukie Kashima, Satoi Nagasawa, Yuka Nakamura, Motohiro
+  Kojima, Katsuya Tsuchihara, Masahide Seki, Akinori Kanai, Daisuke Matsubara,
+  Takashi Kohno, Masayuki Noguchi, Akihiro Nakaya, Masahiro Tsuboi, Genichiro
+  Ishii, Yutaka Suzuki, and Ayako Suzuki.
+\newblock {Spatially resolved gene expression profiling of tumor
+  microenvironment reveals key steps of lung adenocarcinoma development}.
+\newblock \emph{Nature Communications}, 15\penalty0 (1):\penalty0 10637, 2024.
+\newblock \doi{10.1038/s41467-024-54671-7}.
+
+\bibitem[Weber et~al.(2023)Weber, Saha, Datta, Hansen, and
+  Hicks]{weber2023nnsvg}
+Lukas~M. Weber, Arkajyoti Saha, Abhirup Datta, Kasper~D. Hansen, and
+  Stephanie~C. Hicks.
+\newblock {nnSVG for the scalable identification of spatially variable genes
+  using nearest-neighbor Gaussian processes}.
+\newblock \emph{Nature Communications}, 14\penalty0 (1):\penalty0 4059, 2023.
+\newblock \doi{10.1038/s41467-023-39748-z}.
+
+\bibitem[Wei et~al.(2022)Wei, Fu, Li, Liu, Wang, Feng, Yang, Liu, Zeng, Cheng,
+  Lai, Qiu, Wu, Zhang, Jiang, Xu, Su, Peng, Han, Lou, Liu, Yuan, Ma, Yang, Pan,
+  Gao, Chen, Esteban, Yang, Wang, Fan, Liu, Chen, Xu, Fei, and
+  Gu]{wei2022artista}
+Xiaoyu Wei, Sulei Fu, Hanbo Li, Yang Liu, Shuai Wang, Weimin Feng, Yunzhi Yang,
+  Xiawei Liu, Yan-Yun Zeng, Mengnan Cheng, Yiwei Lai, Xiaojie Qiu, Liang Wu,
+  Nannan Zhang, Yujia Jiang, Jiangshan Xu, Xiaoshan Su, Cheng Peng, Lei Han,
+  Wilson Pak-Kin Lou, Chuanyu Liu, Yue Yuan, Kailong Ma, Tao Yang, Xiangyu Pan,
+  Shang Gao, Ao~Chen, Miguel~A. Esteban, Huanming Yang, Jian Wang, Guangyi Fan,
+  Longqi Liu, Liang Chen, Xun Xu, Ji-Feng Fei, and Ying Gu.
+\newblock {Single-cell Stereo-seq reveals induced progenitor cells involved in
+  axolotl brain regeneration}.
+\newblock \emph{Science}, 377\penalty0 (6610):\penalty0 eabp9444, 2022.
+\newblock \doi{10.1126/science.abp9444}.
+
+\bibitem[Yan et~al.(2026)Yan, Lin, Kumar, Bai, Thennavan, Li, Sei, Tran, Hu,
+  Rao, Tang, He, Casasent, Ravenberg, Rauch, Clayborn, Tripathy, Thompson, Lim,
+  Huo, Moulder, Yam, and Navin]{yan2026tnbc}
+Yun Yan, Yiyun Lin, Tapsi Kumar, Shanshan Bai, Aatish Thennavan, Jianzhuo Li,
+  Emi Sei, Tuan Tran, Min Hu, Mitchell Rao, Chenling Tang, Siyuan He, Anna
+  Casasent, Elizabeth Ravenberg, Gaiane~Margishvili Rauch, Alyson~R. Clayborn,
+  Debu Tripathy, Alastair Thompson, Bora Lim, Lei Huo, Stacy Moulder, Clinton
+  Yam, and Nicholas Navin.
+\newblock {Ecotypes of triple-negative breast cancer in response to
+  chemotherapy}.
+\newblock \emph{Nature}, 654\penalty0 (8120):\penalty0 1088--1097, 2026.
+\newblock \doi{10.1038/s41586-026-10469-9}.
+
+\bibitem[Zhu et~al.(2022)Zhu, Fan, Xiong, Wang, Chen, Xia, Lei, Gong, Sun, and
+  Jiang]{zhu2022luad}
+Jianfei Zhu, Yue Fan, Yanlu Xiong, Wenchen Wang, Jiakuan Chen, Yanmin Xia, Jie
+  Lei, Li~Gong, Shiquan Sun, and Tao Jiang.
+\newblock {Delineating the dynamic evolution from preneoplasia to invasive lung
+  adenocarcinoma by integrating single-cell RNA sequencing and spatial
+  transcriptomics}.
+\newblock \emph{Experimental \& Molecular Medicine}, 54\penalty0 (11):\penalty0
+  2060--2076, 2022.
+\newblock \doi{10.1038/s12276-022-00896-9}.
+
+\bibitem[Zhu et~al.(2021)Zhu, Sun, and Zhou]{zhu2021sparkx}
+Jiaqiang Zhu, Shiquan Sun, and Xiang Zhou.
+\newblock {SPARK-X: non-parametric modeling enables scalable and robust
+  detection of spatial expression patterns for large spatial transcriptomic
+  studies}.
+\newblock \emph{Genome Biology}, 22\penalty0 (1):\penalty0 184, 2021.
+\newblock \doi{10.1186/s13059-021-02404-0}.
+
+\end{thebibliography}

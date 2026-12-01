@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=blue
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+
+\begin{document}
+
+\textbf{Chaohao Liu} \\
+Independent Researcher, Suzhou, China \\
+ORCID: \href{https://orcid.org/0009-0003-4341-2494}{0009-0003-4341-2494} \\
+E-mail: \href{mailto:chaohao221@163.com}{chaohao221@163.com}
+
+\vspace{8pt}
+December 1, 2026
+
+\vspace{8pt}
+\textbf{Editorial Office} \\
+\textit{Genome Research} \\
+Cold Spring Harbor Laboratory Press
+
+\vspace{6pt}
+Dear Editors of \textit{Genome Research},
+
+Please consider our Method manuscript, \textbf{``Alignment-free multi-scale inference of differential spatial remodeling in tissue cohorts''}, for publication in \textit{Genome Research}.
+
+As spatially resolved transcriptomics expands from single tissue sections to multi-patient clinical cohorts, testing whether spatial expression architecture reorganizes across unaligned, geometrically heterogeneous sections remains an unresolved statistical challenge. Existing methods either test single sections, require coordinate registration or shared cross-sample clustering, or focus on mean differential expression while treating spatial covariance as a nuisance. Furthermore, changes in cell-type proportions and negative-binomial mean--variance coupling routinely confound quadratic spatial statistics.
+
+We introduce \textbf{PhysWave}, an alignment-free, clustering-free, CPU-efficient Python framework for patient-replicated inference of multi-scale differential spatial remodeling. PhysWave formulates a physical-unit finite-volume diffusion operator ($\mu\mathrm{m}^{-2}$) with no-flux tissue and hole boundaries, evaluates wavelength-indexed spectral graph wavelets via a shared Chebyshev recurrence without eigendecomposition, projects filtered fields orthogonally onto a supplied composition basis within each band, and applies spectral high-frequency nugget debiasing requiring zero additional sparse matrix multiplications. Across matched integer-count simulations against official Bioconductor \texttt{DESpace2} and single-slice \texttt{nnSVG}, and five primary public cohorts spanning four platforms (10x Visium, Visium CytAssist, 10x Xenium 5K, Stereo-seq, and CosMx SMI; $>3.8$ million cells and spots), PhysWave achieves near-nominal patient-level calibration, reveals a consistent wavelength-dependent composition gradient across platforms, identifies 13 genome-wide paired-randomization discoveries in 20 paired lung adenocarcinoma patients (\texttt{GSE307534}, including mean-DE-invisible \textit{MX1} and \textit{ATF3}), transparently evaluates fixed-footprint and external lung follow-up cohorts, and scales to 3.25 million Xenium cells from 44 breast-cancer patients under 1 GiB RAM while honestly documenting negative out-of-sample response prediction.
+
+\textbf{Suggested non-conflicted reviewers:}
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{Stephanie C. Hicks}, Johns Hopkins Bloomberg School of Public Health (spatial transcriptomics statistical methodology; \texttt{nnSVG})
+  \item \textbf{Mark D. Robinson}, University of Zurich (multi-sample spatial differential analysis; \texttt{DESpace}/\texttt{DESpace2})
+  \item \textbf{Xiang Zhou}, University of Michigan (spatial count modeling; \texttt{SPARK}/\texttt{SPARK-X})
+  \item \textbf{Mingyao Li}, University of Pennsylvania (spatial transcriptomics architecture and domain inference)
+  \item \textbf{Raphael Gottardo}, Lausanne University Hospital / UNIL (single-cell and Xenium spatial genomics)
+\end{itemize}
+
+\textbf{Declarations and publication-fee waiver inquiry:} This manuscript is original, has not been published previously, and is not under consideration elsewhere (an earlier preliminary draft was voluntarily withdrawn from another journal prior to external peer review to incorporate physical coordinate calibrations, matched Bioconductor comparators, and paired lung progression and external validation analyses). All code, 82 automated verification tests, and reproduction scripts are open source under the MIT license (included as Supplemental Code and hosted at \url{https://github.com/XG221B/physwave}). Because this research was conducted independently without external grant funding, we would also respectfully inquire regarding eligibility for \textit{Genome Research}'s publication-charge waiver policy should the manuscript be accepted.
+
+Thank you for your time and consideration.
+
+\vspace{10pt}
+Sincerely,
+
+\textbf{Chaohao Liu} \\
+Independent Researcher, Suzhou, China
+
+\end{document}

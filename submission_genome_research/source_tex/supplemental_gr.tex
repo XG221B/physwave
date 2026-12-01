@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\AddToHook{env/table/begin}{\setlength{\belowcaptionskip}{6pt}}
+
+\title{\textbf{Supplemental Material}\\[6pt]
+\large Alignment-free multi-scale inference of differential spatial remodeling in tissue cohorts}
+\author{Chaohao Liu (Independent Researcher, Suzhou, China; ORCID: \href{https://orcid.org/0009-0003-4341-2494}{0009-0003-4341-2494})}
+\date{}
+
+\input{v2_results.tex}
+\begin{document}
+\maketitle
+
+\section*{Supplemental Figure S1}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../../figures/figs1_nugget_debiasing.pdf}
+  \caption{\textbf{Spectral high-frequency nugget debiasing ($p=2$) mitigates negative-binomial mean--variance confounding without losing composition invariance or micro-scale statistical power.} \textbf{a}, Nominal call rates ($p\le 0.05$) across 200 independent 10v10 NB-count cohorts per condition under the strict null (all 12 genes), pure mean shift (effects $0.5$ and $1.25$), and pure composition shift (proportion error SD $0\%$ and $5\%$). \textbf{b}, Micro-scale aggregation BH-FDR TPR and $40\,\mu\mathrm{m}$ scale localization accuracy (10v10 NB counts, effect $0.5$). \textbf{c}, Micro-scale discrimination (AUROC and AUPRC) showing $p=2$ outperforms composition-residualized excess, $p=4$ (reduced nugget effective DOF $19.72$ vs.\ $43.42$), and composition-adjusted multi-radius Moran's $I$.}
+\end{figure}
+
+\clearpage
+
+\section*{Supplemental Figure S2}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../../figures/figs2_v2_benchmarks.pdf}
+  \caption{\textbf{Matched count simulations, normalization and runtime.} \textbf{a}, Nominal calls at $p\le0.05$ under the strict null, a mean shift and a composition shift. Points are means across 100 paired cohorts per scenario and bars are one Monte Carlo standard error. The dashed line marks 5\%. Supplemental Table~S5B gives the follow-up 16-domain strict-null result. \textbf{b}, Percentage of planted genes detected at BH $q\le0.05$ within each 12-gene family for three spatial alternatives. All methods use the same 200-gene integer matrices. DESpace2 uses four or 16 shared domains. PhysWave uses the supplied composition basis and, in the boundary scenario, the supplied interface. \textbf{c}, Separate 1,000-cohort normalization ablation (200 per scenario), using the matched underlying field and test-gene streams where scenarios overlap. \textbf{d}, Three single-thread wall times per method and their medians (horizontal lines), starting from the same 50 genes and \PWtimingSpots{} spots of GSE220442 slide \texttt{1\_1}. PhysWave computed a mesh and three band endpoints in \PWTimeRange{} s. nnSVG fitted single-slide spatial variability in \PWnnTimeRange{} s.}
+\end{figure}
+
+\clearpage
+
+\section*{Supplemental Figure S3}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../../figures/figs3_luad_validation.pdf}
+  \caption{\textbf{Patient-level \textit{POSTN} band energy across sampling footprints and lung cohorts.} Coarse and fine refer to 1,400 and $250\,\mu\mathrm{m}$. \textbf{a}, Each line joins the same patient's invasive-minus-pre-invasive change in coarse-minus-fine energy on whole sections and on geometry-selected 3-mm disks. \textbf{b}, Each line joins the two band changes for one of four additional patients with minimally invasive and invasive lesions. Diamonds in a and b mark patient means. \textbf{c,d}, Each point gives one patient's coarse-minus-fine energy within the indicated stage. Repeated sections were averaged first. Horizontal bars show means. The Takano invasive group came from National Cancer Center Hospital East, and both earlier-stage groups came from Tsukuba. Numerical group contrasts and sampling intervals appear in Supplemental Table~S7.}
+\end{figure}
+\clearpage
+
+\section*{Supplemental Figure S4}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../../figures/figs4_crossplatform_synthesis.pdf}
+  \caption{\textbf{Measurements across five datasets and four spatial technologies.} The datasets include 3,866,790 input cells or spots. \textbf{a}, Median composition share by wavelength. AD summarizes six pathway fields. The other curves summarize genes and the Xenium curve uses 12 patients. \textbf{b}, Percentage called at BH $q<0.05$ with spot/cell Wilcoxon or the replicate-level across-band omnibus. Gene panels differ (Supplemental Table~S3). TNBC uses 12 patients for both tests. The six CosMx blocks have expression-inferred labels and unknown donor identities. The Stereo-seq units are tissue sections. \textbf{c}, Effect rank correlations after changing the composition proxy in Xenium and LUAD or the tile pitch in CosMx. \textbf{d}, Wall time and peak worker memory for three single-cell cohorts. The full Xenium analysis includes 44 patients.}
+  \label{fig:synthesis}
+\end{figure}
+\clearpage
+
+\section*{Supplemental Tables}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Strict null Type-I error calibration across 3,000 independent simulated continuous-latent cohorts (1,000 per size; raw $E_{\mathrm{adj}}$; one prespecified gene per cohort; two correlated serial sections per patient, $\rho=0.8$).} Empirical FPR (\%) at nominal $\alpha=0.05$ with 95\% Wilson confidence intervals.}
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & 5v5 (exact 252) & 10v10 (1,999+1) & 20v20 (1,999+1) \\
+\midrule
+PhysWave (patient randomization) & 5.1\% (3.9--6.6\%) & 5.3\% (4.1--6.9\%) & 6.3\% (5.0--8.0\%) \\
+PhysWave (EB moderated) & 3.3\% (2.4--4.6\%) & 3.2\% (2.3--4.5\%) & 5.0\% (3.8--6.5\%) \\
+Patient multi-radius Moran & 4.6\% (3.5--6.1\%) & 5.7\% (4.4--7.3\%) & 5.5\% (4.2--7.1\%) \\
+Pseudobulk MeanDE & 4.3\% (3.2--5.7\%) & 5.5\% (4.2--7.1\%) & 5.2\% (4.0--6.8\%) \\
+Naive pseudo-replicated (sections) & 25.8\% (23.2--28.6\%) & 21.9\% (19.4--24.6\%) & 26.0\% (23.4--28.8\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Negative-binomial HF-nugget ablation across six conditions / five mechanisms (10v10 patients, 200 cohorts per condition, 1,200 unique cohorts sharing primary benchmark seed streams).} Strict null averages all 12 genes (energy endpoint); alternative columns average 4 affected genes per cohort. Null, mean-shift, and composition columns report nominal $p\le 0.05$ call rates (\%); micro-scale and boundary columns report BH-FDR $\le 0.05$ TPR (\%) within 12 genes and localization accuracy (\%). In the boundary scenario, PhysWave endpoints use $D_\partial$ while Moran's $I$ and Pseudobulk report their native tests (no localization endpoint, denoted ---).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Endpoint & Strict null & Mean 0.5 & Mean 1.25 & Comp 0\% / 5\% & Micro TPR (AUROC) & 40 $\mu$m loc. & Boundary scenario TPR (loc.) \\
+\midrule
+Raw $E_{\mathrm{adj}}$ & 5.17 & 29.75 & 95.13 & 7.75 / 9.63 & 60.25 (0.961) & 97.50 & 46.00 (99.88) \\
+Residual excess & 4.96 & 5.38 & 5.75 & 5.63 / 5.25 & 9.63 (0.784) & 80.63 & 46.13 (99.88) \\
+\textbf{HF-nugget ($p=2$)} & \textbf{4.79} & \textbf{5.13} & \textbf{5.13} & \textbf{4.00 / 5.25} & \textbf{29.63 (0.885)} & \textbf{92.38} & \textbf{45.63 (99.88)} \\
+HF-nugget ($p=4$) & 4.88 & 4.38 & 5.00 & 5.00 / 4.75 & 10.88 (0.770) & 81.13 & 45.38 (99.88) \\
+Multi-radius Moran & 4.83 & 5.25 & 6.00 & 5.63 / 6.50 & 12.00 (0.850) & 75.50 & 7.50 (---) \\
+Pseudobulk MeanDE & 4.88 & 97.88 & 100.00 & 21.13 / 21.13 & 0.25 (0.515) & --- & 0.50 (---) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Replicate structure, tested panels and discoveries.} Entries show observed gene counts at adjusted $p<0.05$. The PhysWave column uses the across-wavelength gene-wise omnibus. The Wilcoxon column uses 150 or 300 selected genes, including the first 300 alphabetically ordered tested genes and up to 600 spots per section in LUAD. TNBC Wilcoxon uses a 12-patient subset. All other TNBC entries use 44 patients. CosMx labels are expression-inferred and donor identities are unknown.}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Cohort & Replicate units & Site Wilcoxon & Mean edgeR / DESeq2 & Spatial omnibus\\
+\midrule
+Visium AD & 3 AD / 3 control donors & 137/150 & \PWadEdge{} / \PWadDeseq{} of 2,512 & 0/2,512\\
+Visium LUAD & 20 paired patients & \PWwilcox{}/300 & \PWluEdge{} / \PWluDeseq{} of 2,021 & \PWnOmni{}/2,021\\
+Xenium TNBC & 25 pCR / 19 RD patients & 261/300 (12 patients) & \PWtnEdge{} / \PWtnDeseq{} of 5,001 & 0/2,000\\
+Stereo-seq & 3 / 3 sections & 289/300 & \PWstEdge{} / \PWstDeseq{} of 2,000 & 0/2,000\\
+CosMx lung & 3 / 3 spatial blocks & 291/300 & --- & 0/1,500 (descriptive)\\
+\bottomrule
+\end{tabular}}
+\par\medskip
+\begin{minipage}{0.97\textwidth}\small
+LUAD comprised 45 sections and 503,991 positive-library spots. The paired PhysWave stage-analysis pass took \PWluWall{} s with \PWluMem{} GiB peak Python process memory (including initial selection in the memory high-water mark). Separate band-level EB analyses identified \PWstBandUnion{} unique genes in Stereo-seq (joint BH across all 6,000 gene--band pairs identified \PWstJointPairs{} pairs in \PWstBandJoint{} genes). Chip series and time point coincide in these six sections. Xenium comprised 3,251,882 cells, including 3,250,599 in positive-library tiles. Supplementary Fig.~S4d reports the single-cell cohort timings.
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Strictly nested leave-one-patient-out (LOPO) pCR response classification across all 44 Xenium TNBC patients (\texttt{GSE348499}, 25 pCR vs.\ 19 RD; 3,251,882 input cells).} Permutation $p$-values use 1,999 patient-label permutations with refitting (+1 correction; all Holm $p\ge 0.96$). Paired $\Delta\mathrm{AUC}$ (Combined $-$ Pseudobulk) reports 10,000-replicate stratified patient bootstrap 95\% CIs conditional on the out-of-fold scores and two-sided 19,999-swap $p$-values.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Feature budget & PhysWave $150\,\mu\mathrm{m}$ & Pseudobulk Mean DE & Combined (PhysWave + PB) & Paired $\Delta\mathrm{AUC}$ (95\% CI; $p$) \\
+\midrule
+$k=10$ per modality & 0.4316 ($p=0.6080$) & 0.6105 ($p=0.1975$) & 0.5663 ($p=0.2705$) & $-0.0442$ ($[-0.215, +0.124]$; $p=0.618$) \\
+$k=20$ per modality & 0.6042 ($p=0.1600$) & 0.5979 ($p=0.2175$) & 0.5789 ($p=0.2380$) & $-0.0189$ ($[-0.185, +0.147]$; $p=0.822$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Detection, false discoveries and sensitivity to normalization.} A and B use 100 cohorts per scenario, with ten patients per arm and two sections per patient. In A, the first three rows give nominal calls for all 12 genes under the strict null and for four altered genes under nuisance shifts. A composition shift can induce a genuine domain-by-condition mean interaction. The next three rows give BH detection rates for four planted genes. D4 and D16 denote DESpace2 with four or 16 domains. Differences are in percentage points with paired 95\% bootstrap intervals (5,000 cohort resamples). Dashes indicate fits outside the primary design. In the D16 follow-up in B, \PWnullSixteenAny{} of the original 100 strict-null cohorts had at least one BH discovery (95\% Wilson interval \PWnullSixteenCI{}\%). Mean false discovery proportion (FDP) averages the fraction of BH discoveries that are unchanged genes, using zero when no gene is called. Null-gene rates use all 12 strict-null genes or the eight unchanged genes per alternative. All rates are percentages. C uses 200 cohorts per scenario, with pooled background counts and underlying seeds shared with A.}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{\textbf{A. Both methods read identical integer count matrices}}\\
+Scenario & PhysWave & D4 & D16 & Difference vs D4 [95\% CI] & Difference vs D16 [95\% CI]\\
+\midrule
+\PWsimRows
+\bottomrule
+\end{tabular}}
+\par\medskip
+{\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\multicolumn{7}{l}{\textbf{B. False discoveries after BH and nominal calls among unchanged genes}}\\
+\multicolumn{1}{l}{} & \multicolumn{3}{c}{Mean FDP (\%)} & \multicolumn{3}{c}{Null-gene nominal calls (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Scenario & PhysWave & D4 & D16 & PhysWave & D4 & D16\\
+\midrule
+\PWsimCalibrationRows
+\bottomrule
+\end{tabular*}}
+\par\medskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{\textbf{C. Separate PhysWave normalization study}}\\
+Pipeline & Null & Mean shift & Composition (0 / 5\% error) & Fine-scale BH & Boundary BH\\
+\midrule
+Known exposure, linear & 4.79 & 5.13 & 4.00 / 5.25 & 29.63 & 45.63\\
+Measured CP10K, linear & 4.75 & 5.13 & 4.38 / 4.63 & 27.00 & 43.38\\
+Measured log1p(CP10K) & 4.63 & 5.88 & 4.88 / 4.50 & 28.88 & 48.38\\
+Measured Anscombe VST & 4.67 & 5.63 & 5.00 / 4.75 & 28.25 & 48.88\\
+Measured log1p(CP10K), raw energy & 4.83 & 9.75 & 4.25 / 3.75 & 69.25 & 48.50\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Hallmark gene sets in the 20-patient paired lung cohort.} Both panels cover the \PWnSets{} Hallmarks with at least ten members among 2,021 tested genes. $M$ is the number of tested members. Each panel lists its five smallest $p$-values, with ties ordered by pathway name and BH across all eligible sets.}
+\label{tab:hallmark}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\multicolumn{5}{l}{\textbf{A. Stage association within each gene set}}\\
+Hallmark & $M$ & Mean squared score & Exact $p$ & BH $q$\\
+\midrule
+\PWpathRows
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{lrrrr}
+\toprule
+\multicolumn{5}{l}{\textbf{B. Exploratory ranks relative to other tested genes}}\\
+Hallmark & $M$ & Rank-biserial $r$ & Nominal $p$ & BH $q$\\
+\midrule
+\PWrankRows
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{0.96\textwidth}\small
+A uses common patient signs for every gene and wavelength. Its upper-tail statistic measures the strength of stage-related changes in a set while allowing mixed directions. This self-contained null differs from testing specificity against other genes. B compares the ranks of $-\log_{10}\min_m p_{\rm EB}$ inside and outside the set with a two-sided Mann--Whitney test. This exploratory ranking does not account for intergene correlation. All tests, overlapping members and screen-specific results are available in the enrichment JSON and the versioned Hallmark GMT.
+\end{minipage}
+\end{table}
+
+\clearpage
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{\textit{POSTN} stage contrasts in lung adenocarcinoma.} Each row reports stage differences in signed spatial band energy. All effects and intervals are expressed in $10^{-3}$ energy units. Coarse minus fine subtracts the 250-$\mu$m stage difference from the 1,400-$\mu$m difference. Counts for unpaired rows give later-stage / earlier-stage patients.}
+\label{tab:lungvalidation}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Series and stages & Patients & Fine & Coarse & Coarse $-$ fine & 95\% interval & Exact $p$\\
+\midrule
+\PWfollowRows
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{minipage}{0.97\textwidth}\small
+The first two rows use the same discovery patients. The first exact $p$ is unadjusted for gene selection. The recalibrated BH $q$ across 2,021 genes was $\PWpostnQ$. The disk check followed the observation of an association with sampled area. The disk centre and radius were applied in registered image coordinates, so local registration distortion can change which sites enter the disk. The mean paired change from whole section to disk was $\PWdiskChangeMilli$ (95\% interval $\PWdiskChangeMilliCI$). Excluding the 13 targets from whole-section NMF fitting gave $\PWoffTargetsMilli$ for the whole-section coarse-minus-fine contrast. Intervals use 10,000 patient bootstrap resamples, retaining pairs or resampling separately by group. Peng's four additional pairs compare a later starting stage. Their percentile interval is imprecise and the smallest attainable two-sided exact $p$ is $2/16=0.125$. Takano's IAC/AIS interval combines differences in stage and hospital. Zhu's four patients provide six label assignments. A dash indicates an unestimated quantity.
+
+AAH, atypical adenomatous hyperplasia. AIS, adenocarcinoma in situ. MIA, minimally invasive adenocarcinoma. IAC, invasive adenocarcinoma.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{The 12 secondary genes fixed before external analysis in the independent Takano series.} Columns show later-stage minus earlier-stage mean spatial band energy, in $10^{-3}$ units. Only the within-Tsukuba MIA/AIS contrast has an omnibus $p$-value and a BH $q$-value.}
+\label{tab:lungfollowgenes}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{IAC $-$ AIS, across hospitals} & \multicolumn{5}{c}{MIA $-$ AIS, within Tsukuba}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-9}
+Gene & 250 & 600 & 1,400 & 250 & 600 & 1,400 & $p$ & $q$\\
+\midrule
+\PWfollowGeneRows
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{minipage}{0.97\textwidth}\small
+Wavelengths are in $\mu$m. The series contained \PWjpnPanel{} common discovery-panel genes for NMF. Each omnibus statistic maximized the absolute standardized group difference over the three bands. Its null distribution used all \PWjpnAlloc{} allocations of patient labels. The adjustment family comprises the 12 genes selected in the discovery analysis before the pitch correction. \textit{POSTN} belongs to the separate fine-versus-coarse discovery family shown in Table~S7.
+\end{minipage}
+\end{table}
+
+\end{document}
