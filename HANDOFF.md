@@ -7,13 +7,13 @@
 ## 1. Current Project & Submission Status
 - **Project Name**: **PhysWave** — *Alignment-free multi-scale inference of differential spatial remodeling in tissue cohorts*
 - **Author**: Chaohao Liu (`Independent Researcher, Suzhou, China`; ORCID: `0009-0003-4341-2494`; email: `chaohao221@163.com`)
-- **Active Journal Submission**:
+- **NCS Submission (withdrawn)**:
   - **Journal**: *Nature Computational Science* (Article, Traditional Subscription `$0 APC` track, Single-anonymised peer review, `In Review` preprint opted OUT, Code Ocean free capsule support opted IN)
-  - **Manuscript Tracking Number**: **`NATCOMPUTSCI-26-5100`** (Submitted `2026-11-25`, historical status recorded at submission: `Manuscript under consideration`)
+  - **Manuscript Tracking Number**: **`NATCOMPUTSCI-26-5100`** (Submitted `2026-11-25`; **withdrawn `2026-12-01`** at the authors' request, confirmed in writing by Assistant Editor Amanda Karmolinski. The submission can no longer be edited or reused as an active record.)
   - **Public Code Repository**: `https://github.com/XG221B/physwave` (MIT License, Release `v0.1.0`)
   - **Audit Status of Submitted v0.1.0**: Independent quantitative, code, JSON, and PDF audit passed **`7/7 PASS`** (65/65 `pytest`, 21/21 strict RFC-8259 JSONs, 0 TeX errors, 0.00 pt overfull across all 30 pages of Main + Supplementary + Cover Letter, 148-word Abstract <= 150 NCS limit, untitled Introduction, 22/22 verified references).
 - **Git Branch Isolation Rule (CRITICAL)**:
-  - **`main` (frozen)**: Exact snapshot matching submitted `NATCOMPUTSCI-26-5100` (`v0.1.0`). **Do NOT overwrite or force-push `main` while under review.**
+  - **`main` (frozen)**: Exact snapshot matching the withdrawn `NATCOMPUTSCI-26-5100` submission (`v0.1.0`). The review-window reason for the freeze has lapsed with the withdrawal; keep `main` as the immutable submission record and cut any public release from a deliberate merge instead of rewriting it.
   - **`v2-upgrade`** contains the working post-submission analysis and PDFs. The current evidence, interpretation limits and reproduction commands are in [the revision summary](docs/V2_UPGRADE_SUMMARY.md).
   - The [lung follow-up protocol](docs/LUAD_EXTERNAL_VALIDATION.md) records patient eligibility, hospital/stage confounding and the post hoc fixed-footprint check. Supplementary Figure S3 and Tables S7–S8 report the additional patient evidence.
 
@@ -81,4 +81,4 @@ Past numerical comparisons that used clipped expression rates, slide-specific NM
 
 Use the commands in README.md to recompute the revision. Compile both documents from manuscript/ after regenerating the numerical fields. The four original public baselines and the originally submitted files are archived separately from this revision.
 
-The journal portal and editorial correspondence determine the current submission status. The local analysis history records the version prepared for a possible revision. Publication charges for any transfer should be checked with the target journal.
+The journal portal and editorial correspondence determine the current submission status. The NCS submission (`NATCOMPUTSCI-26-5100`) was withdrawn on `2026-12-01` at the authors' request. The local analysis history records the version prepared for a possible revision. Publication charges for any transfer should be checked with the target journal.
