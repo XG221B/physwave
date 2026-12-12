@@ -124,7 +124,7 @@ def main() -> None:
     main_figs = [
         ("fig1_method_overview", "Figure1_Method_Overview"),
         ("fig2_v3_simulations", "Figure2_Simulations_DESpace2_Scaling"),
-        ("fig6_luad_progression", "Figure3_LUAD_Progression"),
+        ("fig3_v3_luad_progression", "Figure3_LUAD_Progression"),
         ("fig4_v3_prostate_adt", "Figure4_Prostate_ADT"),
         ("fig5_v3_crossplatform", "Figure5_CrossPlatform_Scalability"),
     ]
