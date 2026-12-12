@@ -1,0 +1,2275 @@
+{
+  "accession": "GSE278936",
+  "citation": "Kiviaho A et al. Single cell and spatial transcriptomics highlight the interaction of club-like cells with immunosuppressive myeloid cells in prostate cancer. Nature Communications 15, 9949 (2024). doi:10.1038/s41467-024-54364-1",
+  "n_samples": 39,
+  "n_trna": 17,
+  "n_neadt": 22,
+  "n_tampere_trna": 17,
+  "n_tampere_neadt": 11,
+  "n_leuven_neadt": 11,
+  "elapsed_seconds": 108.43,
+  "samples": [
+    {
+      "gsm": "GSM8557980",
+      "sample_code": "TRNA_1",
+      "patient_id": "TRNA_1",
+      "title": "Treatment-na\u00efve prostate cancer sample 1",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557980/suppl/GSM8557980_TRNA_1_barcodes.tsv.gz",
+          "source_name": "GSM8557980_TRNA_1_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557980/suppl/GSM8557980_TRNA_1_features.tsv.gz",
+          "source_name": "GSM8557980_TRNA_1_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557980/suppl/GSM8557980_TRNA_1_matrix.mtx.gz",
+          "source_name": "GSM8557980_TRNA_1_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557980/suppl/GSM8557980_TRNA_1_scalefactors_json.json.gz",
+          "source_name": "GSM8557980_TRNA_1_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557980/suppl/GSM8557980_TRNA_1_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557980_TRNA_1_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 22485,
+          "sha256": "35db464b70d1e9f990c99fe56aef586526d43137a56b4402a750e240c6d8cce0"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "1075858cb5fdcb1243532f84335c6c664f50fd37bb4413979708cdb6547fb970"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 43308296,
+          "sha256": "0c9a788a30eb5d4588fbe85627987c9934456a938edc0a201bed74822aa9c28c"
+        },
+        "scalefactors_json.json": {
+          "bytes": 156,
+          "sha256": "17f3215a2f5776586fa2684c2882544fcbce65113cc1c6055a31aa26d6a19291"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 191063,
+          "sha256": "cee5cd1e6b65e6e6a1c40c6d4ad49c93f7d45485056cc35ea278f02a7be8592d"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557981",
+      "sample_code": "TRNA_2",
+      "patient_id": "TRNA_2",
+      "title": "Treatment-na\u00efve prostate cancer sample 2",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557981/suppl/GSM8557981_TRNA_2_barcodes.tsv.gz",
+          "source_name": "GSM8557981_TRNA_2_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557981/suppl/GSM8557981_TRNA_2_features.tsv.gz",
+          "source_name": "GSM8557981_TRNA_2_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557981/suppl/GSM8557981_TRNA_2_matrix.mtx.gz",
+          "source_name": "GSM8557981_TRNA_2_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557981/suppl/GSM8557981_TRNA_2_scalefactors_json.json.gz",
+          "source_name": "GSM8557981_TRNA_2_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557981/suppl/GSM8557981_TRNA_2_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557981_TRNA_2_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 12527,
+          "sha256": "3d17570b80e1dd2e0f26742feafe1a81bad37f29d8951acace278cbb01375ab2"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "55b63118a9d43d906f86cabc98c98c7397b44d4bde8523e539b913da63ecae60"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 36724126,
+          "sha256": "314fc7ed9667a2230d0d3e9e1b7edcad09b23fd4b4047b0c1f4331f7b668e336"
+        },
+        "scalefactors_json.json": {
+          "bytes": 158,
+          "sha256": "6b985e5fb7fa69715e6c836a5153c344d800b28fbfdbef37d18e072ce7eb1168"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 190592,
+          "sha256": "37626b66b0a09f915da2d63b3d1ccf088d610a17942eb919690b8b484df8e3ee"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557982",
+      "sample_code": "TRNA_3",
+      "patient_id": "TRNA_3",
+      "title": "Treatment-na\u00efve prostate cancer sample 3",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557982/suppl/GSM8557982_TRNA_3_barcodes.tsv.gz",
+          "source_name": "GSM8557982_TRNA_3_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557982/suppl/GSM8557982_TRNA_3_features.tsv.gz",
+          "source_name": "GSM8557982_TRNA_3_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557982/suppl/GSM8557982_TRNA_3_matrix.mtx.gz",
+          "source_name": "GSM8557982_TRNA_3_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557982/suppl/GSM8557982_TRNA_3_scalefactors_json.json.gz",
+          "source_name": "GSM8557982_TRNA_3_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557982/suppl/GSM8557982_TRNA_3_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557982_TRNA_3_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 19466,
+          "sha256": "74135d8f476e3daac8ffac35c215da0229463094ebe2eace951a38415f69f9c8"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "2d54d776e6298b52d38af0cfe988b5defed2df80e208b38b1c8cbdbcfed23839"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 50725816,
+          "sha256": "8795fe9ae2c91a662df7250abc62df7cd5daf99401e68f7dfd162e3e1107751c"
+        },
+        "scalefactors_json.json": {
+          "bytes": 157,
+          "sha256": "c7be7921d4b8da2bbb23fc784e2b5a7674112818912afc0839c5cc7a4b1e6076"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 191265,
+          "sha256": "19811718d1cdb40b2507ac9d9108b88574c1cdba29afd927514267c00302b19e"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557983",
+      "sample_code": "TRNA_4",
+      "patient_id": "TRNA_4",
+      "title": "Treatment-na\u00efve prostate cancer sample 4",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557983/suppl/GSM8557983_TRNA_4_barcodes.tsv.gz",
+          "source_name": "GSM8557983_TRNA_4_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557983/suppl/GSM8557983_TRNA_4_features.tsv.gz",
+          "source_name": "GSM8557983_TRNA_4_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557983/suppl/GSM8557983_TRNA_4_matrix.mtx.gz",
+          "source_name": "GSM8557983_TRNA_4_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557983/suppl/GSM8557983_TRNA_4_scalefactors_json.json.gz",
+          "source_name": "GSM8557983_TRNA_4_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557983/suppl/GSM8557983_TRNA_4_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557983_TRNA_4_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 11931,
+          "sha256": "463b98c76cbc27d9d1fef7ea15a98919e0ed209d43d547bf679be12817d324a2"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "f03741bd5a42cfe00f910d9818e6a7104f81f361708cbc00ba37eb001a34a598"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 33429138,
+          "sha256": "aa842fbce9830a7480629b9170b606772a04ffdd52e8f3e6fae0f0b771785015"
+        },
+        "scalefactors_json.json": {
+          "bytes": 156,
+          "sha256": "2e514c763ef73f40d0911e44f445507fd7c2cc3833bbdb3e12d64d44bb9147cf"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 190115,
+          "sha256": "d858d698d85fc0a2ca06d5a24bb66fff1e246ec1ca5539f8d2dae51e634b43ff"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557984",
+      "sample_code": "TRNA_5",
+      "patient_id": "TRNA_5",
+      "title": "Treatment-na\u00efve prostate cancer sample 5",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557984/suppl/GSM8557984_TRNA_5_barcodes.tsv.gz",
+          "source_name": "GSM8557984_TRNA_5_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557984/suppl/GSM8557984_TRNA_5_features.tsv.gz",
+          "source_name": "GSM8557984_TRNA_5_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557984/suppl/GSM8557984_TRNA_5_matrix.mtx.gz",
+          "source_name": "GSM8557984_TRNA_5_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557984/suppl/GSM8557984_TRNA_5_scalefactors_json.json.gz",
+          "source_name": "GSM8557984_TRNA_5_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557984/suppl/GSM8557984_TRNA_5_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557984_TRNA_5_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 5935,
+          "sha256": "e05e621934050f758442945f5a41de3e7141ba1fcd615ea08f9d50889af333ae"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "fb5de6e69a29745d6d801d394eb86fcd8c0f9aeadcf0a507d771824a759a14da"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 18852290,
+          "sha256": "2868c5eac192367678c8f3e51f96992ba40c5d078532e1338193c3a03e334004"
+        },
+        "scalefactors_json.json": {
+          "bytes": 158,
+          "sha256": "cbbad9399c02fd1dd06404f361c715a139e89a4f41a73e8a7aac68ab1d1a07d6"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 190148,
+          "sha256": "907117e3f58c87e71c103489cc5a14981329a8fd857621f1e2099073bf251e72"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557985",
+      "sample_code": "TRNA_6",
+      "patient_id": "TRNA_6",
+      "title": "Treatment-na\u00efve prostate cancer sample 6",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557985/suppl/GSM8557985_TRNA_6_barcodes.tsv.gz",
+          "source_name": "GSM8557985_TRNA_6_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557985/suppl/GSM8557985_TRNA_6_features.tsv.gz",
+          "source_name": "GSM8557985_TRNA_6_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557985/suppl/GSM8557985_TRNA_6_matrix.mtx.gz",
+          "source_name": "GSM8557985_TRNA_6_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557985/suppl/GSM8557985_TRNA_6_scalefactors_json.json.gz",
+          "source_name": "GSM8557985_TRNA_6_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557985/suppl/GSM8557985_TRNA_6_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557985_TRNA_6_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 27817,
+          "sha256": "51b24b0f8e4879bfddd0f5317112347d56b0fa0fce792376eb25143237373688"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "1956600964f8eb079cbc1f017c50ca1c4367cd2d5f4b75f95abcf6e5a7210db7"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 55522192,
+          "sha256": "809c6a4579f274e630200e74caaa2d8e5f7d1880f949460224b35324b535be0d"
+        },
+        "scalefactors_json.json": {
+          "bytes": 156,
+          "sha256": "4063be8a646776c9ef5bd1c6b01ca97be35dd51513e3b93d6bb5d93be6f11dde"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 192345,
+          "sha256": "06d3c2f6d8b52cb04fab3467ed200f041243c67d26fbbe149df21a20c9a39b8b"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557986",
+      "sample_code": "TRNA_7",
+      "patient_id": "TRNA_7",
+      "title": "Treatment-na\u00efve prostate cancer sample 7",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557986/suppl/GSM8557986_TRNA_7_barcodes.tsv.gz",
+          "source_name": "GSM8557986_TRNA_7_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557986/suppl/GSM8557986_TRNA_7_features.tsv.gz",
+          "source_name": "GSM8557986_TRNA_7_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557986/suppl/GSM8557986_TRNA_7_matrix.mtx.gz",
+          "source_name": "GSM8557986_TRNA_7_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557986/suppl/GSM8557986_TRNA_7_scalefactors_json.json.gz",
+          "source_name": "GSM8557986_TRNA_7_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557986/suppl/GSM8557986_TRNA_7_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557986_TRNA_7_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 12216,
+          "sha256": "3616f5cc9103daea1fdc2556e5dabfa8b63e21b0368d0b92448bd6dee8343c9b"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "d05e205fa2054f512a2902e640d6b6357799618d694337227780dd2aaa5b9626"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 20815601,
+          "sha256": "98a0870efd33357140c1beb6056bbeacc5845e50bb0bf8080d6571c6e1cffca0"
+        },
+        "scalefactors_json.json": {
+          "bytes": 158,
+          "sha256": "9497379d3a6a65574867b4dd1b7b58ce2e95a6382e76f43b81dc5dc64e50c309"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 190248,
+          "sha256": "625544887a867750a456fb1d99ad0fd1e18803788961ce174f3d44ee31130e29"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557987",
+      "sample_code": "TRNA_8",
+      "patient_id": "TRNA_8",
+      "title": "Treatment-na\u00efve prostate cancer sample 8",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557987/suppl/GSM8557987_TRNA_8_barcodes.tsv.gz",
+          "source_name": "GSM8557987_TRNA_8_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557987/suppl/GSM8557987_TRNA_8_features.tsv.gz",
+          "source_name": "GSM8557987_TRNA_8_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557987/suppl/GSM8557987_TRNA_8_matrix.mtx.gz",
+          "source_name": "GSM8557987_TRNA_8_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557987/suppl/GSM8557987_TRNA_8_scalefactors_json.json.gz",
+          "source_name": "GSM8557987_TRNA_8_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557987/suppl/GSM8557987_TRNA_8_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557987_TRNA_8_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 4491,
+          "sha256": "ab140c0000caec04ed30a1c38d3fc3d23abe5b094df30e06e339da76c2f7e00a"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "4cde3183a4973ecd63cf61977e9e6f9c93fb7729afd54e3c6216efdb631b5ca6"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 14649695,
+          "sha256": "5f9dd3b19b5bb299a3895543a2aaf5bc1add40fe0e89056826ff7df1318f7454"
+        },
+        "scalefactors_json.json": {
+          "bytes": 158,
+          "sha256": "57ab3cdff2b25ca4136c262a127eefdbf82961b1ff9dc54e12c53c4bf146c8b1"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 189747,
+          "sha256": "38cebdf2dd4bc7d4d7f3765aa58b891a3b35f792343b2cef6511114a11f17cec"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557988",
+      "sample_code": "TRNA_9",
+      "patient_id": "TRNA_9",
+      "title": "Treatment-na\u00efve prostate cancer sample 9",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557988/suppl/GSM8557988_TRNA_9_barcodes.tsv.gz",
+          "source_name": "GSM8557988_TRNA_9_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557988/suppl/GSM8557988_TRNA_9_features.tsv.gz",
+          "source_name": "GSM8557988_TRNA_9_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557988/suppl/GSM8557988_TRNA_9_matrix.mtx.gz",
+          "source_name": "GSM8557988_TRNA_9_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557988/suppl/GSM8557988_TRNA_9_scalefactors_json.json.gz",
+          "source_name": "GSM8557988_TRNA_9_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557988/suppl/GSM8557988_TRNA_9_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557988_TRNA_9_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 9517,
+          "sha256": "bef3507ef2613fbe30df0fee354dc6801b8072572560f903579e811d5916294b"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "b10ba199291022097c91088e190acb986de8a7beb0385a8684fdeed4dc1d7417"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 14800873,
+          "sha256": "6de28ab9b86545bb020e980858d2d571b093111cdbe4fb4b7ccf6df51e199ea0"
+        },
+        "scalefactors_json.json": {
+          "bytes": 148,
+          "sha256": "6e2da583679e777cde2010ca836e04740793900d03b7ce7e8c24f98e588da6fe"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 189009,
+          "sha256": "f40b946f7fcd21ae635cb12981442aaa9ab1d001f83b079d6e8dbbd1fccbeed8"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557989",
+      "sample_code": "TRNA_10",
+      "patient_id": "TRNA_10",
+      "title": "Treatment-na\u00efve prostate cancer sample 10",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557989/suppl/GSM8557989_TRNA_10_barcodes.tsv.gz",
+          "source_name": "GSM8557989_TRNA_10_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557989/suppl/GSM8557989_TRNA_10_features.tsv.gz",
+          "source_name": "GSM8557989_TRNA_10_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557989/suppl/GSM8557989_TRNA_10_matrix.mtx.gz",
+          "source_name": "GSM8557989_TRNA_10_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557989/suppl/GSM8557989_TRNA_10_scalefactors_json.json.gz",
+          "source_name": "GSM8557989_TRNA_10_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557989/suppl/GSM8557989_TRNA_10_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557989_TRNA_10_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 7078,
+          "sha256": "ab1c9dae7a1aed8e3a931bbf073d2db66d5e141257a6d0a127676e93a36f9c55"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "671606bed9d973b325dc3bb181cd3c35d710860e68add5e07156236124e884b8"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 11105075,
+          "sha256": "46e7d8336f87275534c9958e896a1480063d45e238a711f31761a05534630f80"
+        },
+        "scalefactors_json.json": {
+          "bytes": 158,
+          "sha256": "25a0f3f5ba95510f5b7c2badaca3807d35983828e28d376f524d943220a4637c"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 190204,
+          "sha256": "16877357de72546c8702b67e1244624dcfcc59a5a3e0883c3f280642f1f6e65b"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557990",
+      "sample_code": "TRNA_11",
+      "patient_id": "TRNA_11",
+      "title": "Treatment-na\u00efve prostate cancer sample 11",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557990/suppl/GSM8557990_TRNA_11_barcodes.tsv.gz",
+          "source_name": "GSM8557990_TRNA_11_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557990/suppl/GSM8557990_TRNA_11_features.tsv.gz",
+          "source_name": "GSM8557990_TRNA_11_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557990/suppl/GSM8557990_TRNA_11_matrix.mtx.gz",
+          "source_name": "GSM8557990_TRNA_11_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557990/suppl/GSM8557990_TRNA_11_scalefactors_json.json.gz",
+          "source_name": "GSM8557990_TRNA_11_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557990/suppl/GSM8557990_TRNA_11_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557990_TRNA_11_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 25678,
+          "sha256": "092883e50823a8b3e6fff17839372a5221a40e7e4f5e372915fa51eab917c34d"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "183abc40c0a27a3aafce37dc1fe2f70d836fb60fe85b5df4fcfa894d36d598b8"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 57439185,
+          "sha256": "eb35c65b4370f66742ae180c915a071b39b36034022231d87744ed732ee3d8f8"
+        },
+        "scalefactors_json.json": {
+          "bytes": 158,
+          "sha256": "3eeaf594d78c8356800ba963578835560b951786132705472ae733850b53850a"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 192638,
+          "sha256": "5cb636554330891e6313865d2d5926edc8c88a0c24c74b2ea3d3b0a5ec19b66a"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557991",
+      "sample_code": "TRNA_12",
+      "patient_id": "TRNA_12",
+      "title": "Treatment-na\u00efve prostate cancer sample 12",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557991/suppl/GSM8557991_TRNA_12_barcodes.tsv.gz",
+          "source_name": "GSM8557991_TRNA_12_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557991/suppl/GSM8557991_TRNA_12_features.tsv.gz",
+          "source_name": "GSM8557991_TRNA_12_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557991/suppl/GSM8557991_TRNA_12_matrix.mtx.gz",
+          "source_name": "GSM8557991_TRNA_12_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557991/suppl/GSM8557991_TRNA_12_scalefactors_json.json.gz",
+          "source_name": "GSM8557991_TRNA_12_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557991/suppl/GSM8557991_TRNA_12_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557991_TRNA_12_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 6548,
+          "sha256": "d285a4dca2f382be0c34be4fbfda45b755920c6943f43f2d0177f0225cf0469e"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "f1b08d8e6faba29cf3a4607bdc0ddc118397587c9bb1143ee64491aad356284b"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 16529680,
+          "sha256": "4c6d82720c624d8e6254e6a554fb8f7eff3d7b503fb2c061f31aa4849041c5fb"
+        },
+        "scalefactors_json.json": {
+          "bytes": 157,
+          "sha256": "a10945c38f511955586ed836764924985639a65ff704954144e3b06dee7a7fa9"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 189229,
+          "sha256": "a1904989118a6a1de43b1d1570061dc86bf615dc146b9ea97130c5099b67cceb"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557992",
+      "sample_code": "TRNA_13",
+      "patient_id": "TRNA_13",
+      "title": "Treatment-na\u00efve prostate cancer sample 13",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557992/suppl/GSM8557992_TRNA_13_barcodes.tsv.gz",
+          "source_name": "GSM8557992_TRNA_13_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557992/suppl/GSM8557992_TRNA_13_features.tsv.gz",
+          "source_name": "GSM8557992_TRNA_13_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557992/suppl/GSM8557992_TRNA_13_matrix.mtx.gz",
+          "source_name": "GSM8557992_TRNA_13_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557992/suppl/GSM8557992_TRNA_13_scalefactors_json.json.gz",
+          "source_name": "GSM8557992_TRNA_13_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557992/suppl/GSM8557992_TRNA_13_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557992_TRNA_13_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 10751,
+          "sha256": "238dfb4fbd51c431393832ace257a1738da39fad48b3f855d0fec1787fb3644b"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "06c201697302bb9f86a40af0f862fc268018faa1c20bae3c4e23520dd5f931a8"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 28304151,
+          "sha256": "95602a7f0c4ad58382cbaa7117b81f2d90448e979d5037a999ca079067759589"
+        },
+        "scalefactors_json.json": {
+          "bytes": 157,
+          "sha256": "5fef601036202a67ad8b13bbb38b6d042344359a52baa647a69784a53d94354a"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 188844,
+          "sha256": "c2ffd62f7404d343d05e373edcce35fa33a35482ad6863e113df87dc9fe44149"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557993",
+      "sample_code": "TRNA_14",
+      "patient_id": "TRNA_14",
+      "title": "Treatment-na\u00efve prostate cancer sample 14",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557993/suppl/GSM8557993_TRNA_14_barcodes.tsv.gz",
+          "source_name": "GSM8557993_TRNA_14_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557993/suppl/GSM8557993_TRNA_14_features.tsv.gz",
+          "source_name": "GSM8557993_TRNA_14_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557993/suppl/GSM8557993_TRNA_14_matrix.mtx.gz",
+          "source_name": "GSM8557993_TRNA_14_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557993/suppl/GSM8557993_TRNA_14_scalefactors_json.json.gz",
+          "source_name": "GSM8557993_TRNA_14_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557993/suppl/GSM8557993_TRNA_14_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557993_TRNA_14_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 13093,
+          "sha256": "4d16d483d11b9ea8633e6ac3995650f409e8bbe902e77fd702ad6abe004a6472"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "c9582a541fa127d427c6dbb7ab8b13d63afaec721411bbffa9bafd50e7f5c19f"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 24550932,
+          "sha256": "04fb9e290587dda04020a12f7653a40a983fd06f383d701a3b983e78934fe6ff"
+        },
+        "scalefactors_json.json": {
+          "bytes": 167,
+          "sha256": "bc2fefadc5f3e86332df5cdb039b21c31212beeadb0daaa0a3445bbe205629ec"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 191109,
+          "sha256": "4cfb36d8ca2d27c15d32dbbb61829040b2be514a4fa8bff15cd8647edb8a0119"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557994",
+      "sample_code": "TRNA_15",
+      "patient_id": "TRNA_15",
+      "title": "Treatment-na\u00efve prostate cancer sample 15",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557994/suppl/GSM8557994_TRNA_15_barcodes.tsv.gz",
+          "source_name": "GSM8557994_TRNA_15_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557994/suppl/GSM8557994_TRNA_15_features.tsv.gz",
+          "source_name": "GSM8557994_TRNA_15_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557994/suppl/GSM8557994_TRNA_15_matrix.mtx.gz",
+          "source_name": "GSM8557994_TRNA_15_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557994/suppl/GSM8557994_TRNA_15_scalefactors_json.json.gz",
+          "source_name": "GSM8557994_TRNA_15_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557994/suppl/GSM8557994_TRNA_15_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557994_TRNA_15_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 10434,
+          "sha256": "125dddbe1402387c7d4c10b44151384899811145c1210c224ba7d326b95deed4"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "d08027c26a40060f7380ff830c648c45e882feefe3022167d1b4b966b70c692e"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 13004998,
+          "sha256": "6eaeb692a0791e98e98dfda5ab8121493ff9cfe35c1289a6dba6a3be12f550fa"
+        },
+        "scalefactors_json.json": {
+          "bytes": 166,
+          "sha256": "662386c448b9ecc68fbc28a41a9834b9e5e7a07e7d558500c6406cc0a956b639"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 190198,
+          "sha256": "939dfae29f0559c445634ba8d40c33e5a3d0fef05c795f47380ee025043b0b13"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557995",
+      "sample_code": "TRNA_16",
+      "patient_id": "TRNA_16",
+      "title": "Treatment-na\u00efve prostate cancer sample 16",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557995/suppl/GSM8557995_TRNA_16_barcodes.tsv.gz",
+          "source_name": "GSM8557995_TRNA_16_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557995/suppl/GSM8557995_TRNA_16_features.tsv.gz",
+          "source_name": "GSM8557995_TRNA_16_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557995/suppl/GSM8557995_TRNA_16_matrix.mtx.gz",
+          "source_name": "GSM8557995_TRNA_16_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557995/suppl/GSM8557995_TRNA_16_scalefactors_json.json.gz",
+          "source_name": "GSM8557995_TRNA_16_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557995/suppl/GSM8557995_TRNA_16_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557995_TRNA_16_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 15793,
+          "sha256": "71c711f69395f0b748cba85a53a3888462e3c3d59542b86fdad9ac9f5edcd4fc"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "8a07d0b43fbaef79d148fd5d18f2de7650b9e42cc5c181b703a5d0626cd843e4"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 19473255,
+          "sha256": "6526400aa6885a411f0482da4a36ce4428b9e82a31f8cd9ae597052913a56f57"
+        },
+        "scalefactors_json.json": {
+          "bytes": 167,
+          "sha256": "5a9dee71fc02c03dbe6334f2b417d227dcbb55d379370ce43d1f2f3a08edeeb9"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 189477,
+          "sha256": "b51c9d4c514dcc8b2aaacce72e8341b3a17bd8f89f31a8e5e6c98a474d487469"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557996",
+      "sample_code": "TRNA_17",
+      "patient_id": "TRNA_17",
+      "title": "Treatment-na\u00efve prostate cancer sample 17",
+      "group": "TRNA",
+      "treatment": "None",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557996/suppl/GSM8557996_TRNA_17_barcodes.tsv.gz",
+          "source_name": "GSM8557996_TRNA_17_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557996/suppl/GSM8557996_TRNA_17_features.tsv.gz",
+          "source_name": "GSM8557996_TRNA_17_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557996/suppl/GSM8557996_TRNA_17_matrix.mtx.gz",
+          "source_name": "GSM8557996_TRNA_17_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557996/suppl/GSM8557996_TRNA_17_scalefactors_json.json.gz",
+          "source_name": "GSM8557996_TRNA_17_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557996/suppl/GSM8557996_TRNA_17_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557996_TRNA_17_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 26741,
+          "sha256": "35c972086223c73868bfd03c466224f550df121e6e4667a0b38baadf4a705a9d"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "6071d9e5533a46b0ed053b6482bcd064af3ce1076d5aca8981b9b46f7008dabd"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 33622559,
+          "sha256": "e5e92d47de806b268344b11be38f4aed370ff6e43c1d230fbdbb185eaee7c4dd"
+        },
+        "scalefactors_json.json": {
+          "bytes": 158,
+          "sha256": "ef7a6a697128152432279a1181f3cac7efbc2b306ee78c1c1f9bd2fdbf6bb1eb"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 192510,
+          "sha256": "35d0f8a167067496ff89df5e89a3efe5190b540c298750dabbd2c2d9c9449d7d"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557997",
+      "sample_code": "NEADT_1",
+      "patient_id": "NEADT_1",
+      "title": "Neoadjuvant-treated prostate cancer sample 1",
+      "group": "NEADT",
+      "treatment": "goserelin",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557997/suppl/GSM8557997_NEADT_1_barcodes.tsv.gz",
+          "source_name": "GSM8557997_NEADT_1_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557997/suppl/GSM8557997_NEADT_1_features.tsv.gz",
+          "source_name": "GSM8557997_NEADT_1_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557997/suppl/GSM8557997_NEADT_1_matrix.mtx.gz",
+          "source_name": "GSM8557997_NEADT_1_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557997/suppl/GSM8557997_NEADT_1_scalefactors_json.json.gz",
+          "source_name": "GSM8557997_NEADT_1_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557997/suppl/GSM8557997_NEADT_1_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557997_NEADT_1_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 17708,
+          "sha256": "e5651c077eee74017e8e7cc3e97760e47055d31e98d4c3128ea842c31f3e6f25"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "c1d2034f0de1e57e4f28da4fdeae0e89bea9b05d740137e9945bcbe2f672a082"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 43210930,
+          "sha256": "8077631c9550f5645d92243c20f30aad6a4e798c00e11993c830af5480ab2417"
+        },
+        "scalefactors_json.json": {
+          "bytes": 155,
+          "sha256": "09c2b40df4adea4413a3a9339c62f7c7f709a929880861785d3b0719e3f0bcd3"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 191395,
+          "sha256": "d8f7f27ab7dab375799486e5825f55da5941c4286f12f90fe0be8e6ae8c46812"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557998",
+      "sample_code": "NEADT_2",
+      "patient_id": "NEADT_2",
+      "title": "Neoadjuvant-treated prostate cancer sample 2",
+      "group": "NEADT",
+      "treatment": "bicalutamide",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557998/suppl/GSM8557998_NEADT_2_barcodes.tsv.gz",
+          "source_name": "GSM8557998_NEADT_2_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557998/suppl/GSM8557998_NEADT_2_features.tsv.gz",
+          "source_name": "GSM8557998_NEADT_2_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557998/suppl/GSM8557998_NEADT_2_matrix.mtx.gz",
+          "source_name": "GSM8557998_NEADT_2_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557998/suppl/GSM8557998_NEADT_2_scalefactors_json.json.gz",
+          "source_name": "GSM8557998_NEADT_2_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557998/suppl/GSM8557998_NEADT_2_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557998_NEADT_2_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 18026,
+          "sha256": "99dce35bedbcdda3ad8a670190854fae6231169d7aa6d05aa04cb80dbf625d95"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "b23df119131415f639a726a3c7a7ba9e25f36acd7dfce7f222d437fbd7175fc3"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 44915975,
+          "sha256": "1da9086931bafc7d29f034758bc3790360d916338e5f4394cb3ac431853644d3"
+        },
+        "scalefactors_json.json": {
+          "bytes": 167,
+          "sha256": "ae2283ca525c63b5d6d5569d835159882eda07903ca055cc0a7f63bd4ee724e4"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 189360,
+          "sha256": "dd513640d69c40f6032a424dc9ba606b66cde06f25cdced542ab8a13b424bfe1"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8557999",
+      "sample_code": "NEADT_3",
+      "patient_id": "NEADT_3",
+      "title": "Neoadjuvant-treated prostate cancer sample 3",
+      "group": "NEADT",
+      "treatment": "goserelin",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557999/suppl/GSM8557999_NEADT_3_barcodes.tsv.gz",
+          "source_name": "GSM8557999_NEADT_3_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557999/suppl/GSM8557999_NEADT_3_features.tsv.gz",
+          "source_name": "GSM8557999_NEADT_3_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557999/suppl/GSM8557999_NEADT_3_matrix.mtx.gz",
+          "source_name": "GSM8557999_NEADT_3_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557999/suppl/GSM8557999_NEADT_3_scalefactors_json.json.gz",
+          "source_name": "GSM8557999_NEADT_3_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8557nnn/GSM8557999/suppl/GSM8557999_NEADT_3_tissue_positions_list.csv.gz",
+          "source_name": "GSM8557999_NEADT_3_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 25985,
+          "sha256": "7a96dd977d92601e4be8a8dd0eae29f0b6dd5856b659a209d500f0c87f12cb00"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "1be5f093357723158c6da1bc0eaf878f7165703703e0465b304976d0c228c0b6"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 42754316,
+          "sha256": "dedecdc02ff2b522189e35fa81a2d311f32b9143691a0a5cf39336a3705e22dc"
+        },
+        "scalefactors_json.json": {
+          "bytes": 156,
+          "sha256": "8b92ae75f0600989214869ff1ce0baf7de08f439c5be67929ed07e2eb7217ced"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 192315,
+          "sha256": "63516033d7cdd8907ad1066ac19160281bdd316d8a977771ba86b8623cff998d"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558000",
+      "sample_code": "NEADT_4",
+      "patient_id": "NEADT_4",
+      "title": "Neoadjuvant-treated prostate cancer sample 4",
+      "group": "NEADT",
+      "treatment": "goserelin",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558000/suppl/GSM8558000_NEADT_4_barcodes.tsv.gz",
+          "source_name": "GSM8558000_NEADT_4_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558000/suppl/GSM8558000_NEADT_4_features.tsv.gz",
+          "source_name": "GSM8558000_NEADT_4_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558000/suppl/GSM8558000_NEADT_4_matrix.mtx.gz",
+          "source_name": "GSM8558000_NEADT_4_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558000/suppl/GSM8558000_NEADT_4_scalefactors_json.json.gz",
+          "source_name": "GSM8558000_NEADT_4_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558000/suppl/GSM8558000_NEADT_4_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558000_NEADT_4_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 25142,
+          "sha256": "570570da2b11350b02d9ee58588ed2e2cedbd2515c9e1c2a85d8232c338ba41d"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "a1d8859b4dcf0ce82b69b41b91e4dca250bcc26f09ea39e14ae3d193f4454f25"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 47109788,
+          "sha256": "57f761acf7422b292e8898e408e1b23af747ff66c15a6f6485169c863c57cb6f"
+        },
+        "scalefactors_json.json": {
+          "bytes": 165,
+          "sha256": "21cd15d70664b0614619245ba957c3d7b70aff3259723d2814169976c468d968"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 190797,
+          "sha256": "bacd7bd819ee53151bcb0115b89c100324ae28f0957827983acbb1a9ed9db536"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558001",
+      "sample_code": "NEADT_5",
+      "patient_id": "NEADT_5",
+      "title": "Neoadjuvant-treated prostate cancer sample 5",
+      "group": "NEADT",
+      "treatment": "bicalutamide",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558001/suppl/GSM8558001_NEADT_5_barcodes.tsv.gz",
+          "source_name": "GSM8558001_NEADT_5_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558001/suppl/GSM8558001_NEADT_5_features.tsv.gz",
+          "source_name": "GSM8558001_NEADT_5_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558001/suppl/GSM8558001_NEADT_5_matrix.mtx.gz",
+          "source_name": "GSM8558001_NEADT_5_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558001/suppl/GSM8558001_NEADT_5_scalefactors_json.json.gz",
+          "source_name": "GSM8558001_NEADT_5_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558001/suppl/GSM8558001_NEADT_5_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558001_NEADT_5_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 16379,
+          "sha256": "8c349d892f5465d251a1e1a1beb517bea62a2f4f80ca431067f5bcb152af2d06"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "95eedd7fb820603896602989b48709bba818fe14c41eda6bd1b477cb15d4d87d"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 32682590,
+          "sha256": "e64411999206fb70896c862ee29ae68a3df86bcb7aeff90fdfa878993d3d674e"
+        },
+        "scalefactors_json.json": {
+          "bytes": 167,
+          "sha256": "b00d0bd1d1937bad1d7beec188993159e0c82628d6b87e6af89ef2d39a587f3e"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 190532,
+          "sha256": "32457a03dfc8b97c3ecfc4cb675cc46a57d7364607f15a8bfdd0660a913b17ed"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558002",
+      "sample_code": "NEADT_6",
+      "patient_id": "NEADT_6",
+      "title": "Neoadjuvant-treated prostate cancer sample 6",
+      "group": "NEADT",
+      "treatment": "goserelin",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558002/suppl/GSM8558002_NEADT_6_barcodes.tsv.gz",
+          "source_name": "GSM8558002_NEADT_6_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558002/suppl/GSM8558002_NEADT_6_features.tsv.gz",
+          "source_name": "GSM8558002_NEADT_6_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558002/suppl/GSM8558002_NEADT_6_matrix.mtx.gz",
+          "source_name": "GSM8558002_NEADT_6_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558002/suppl/GSM8558002_NEADT_6_scalefactors_json.json.gz",
+          "source_name": "GSM8558002_NEADT_6_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558002/suppl/GSM8558002_NEADT_6_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558002_NEADT_6_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 22302,
+          "sha256": "6f17be5fc0bd9762ec42243cad9ab7711faa22c4c54f708599ac06cbedc2e5d6"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "9cb37e39bb1765524179536a18bdcc4ababf6d4915a2124128e13a640a8eaca0"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 31777498,
+          "sha256": "e56db08efd716c04671afa315231120dc1356a9726f41bfc293290109668bf78"
+        },
+        "scalefactors_json.json": {
+          "bytes": 157,
+          "sha256": "0d157aee4c2aaf873a242baf9051720bac3dcb2d5c0d9104bc1fdfb2cfb7dff7"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 190588,
+          "sha256": "b0d8baf5cc9f0ab7450a6761d61da71ca03cd3e1f6267c359c21fe9eea7943c8"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558003",
+      "sample_code": "NEADT_7",
+      "patient_id": "NEADT_7",
+      "title": "Neoadjuvant-treated prostate cancer sample 7",
+      "group": "NEADT",
+      "treatment": "bicalutamide",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558003/suppl/GSM8558003_NEADT_7_barcodes.tsv.gz",
+          "source_name": "GSM8558003_NEADT_7_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558003/suppl/GSM8558003_NEADT_7_features.tsv.gz",
+          "source_name": "GSM8558003_NEADT_7_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558003/suppl/GSM8558003_NEADT_7_matrix.mtx.gz",
+          "source_name": "GSM8558003_NEADT_7_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558003/suppl/GSM8558003_NEADT_7_scalefactors_json.json.gz",
+          "source_name": "GSM8558003_NEADT_7_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558003/suppl/GSM8558003_NEADT_7_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558003_NEADT_7_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 27412,
+          "sha256": "c47a2e3b6d5400a259c03757252a9f0c35a9a7f619bd5d1b4fd9362582e3e3ca"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "9a2698787fa909d4f8c70555dd3e3cb9da800e10af062b0a0ab38df8ed3685ca"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 47581808,
+          "sha256": "d6ce4a7561beb78877153e53fea535313e1db292e7df167347956403396d3dc6"
+        },
+        "scalefactors_json.json": {
+          "bytes": 167,
+          "sha256": "7d574758a9f502a7cacc1a31f9a1b505efb01e79abf840e3ee9e58799e6ecccc"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 190374,
+          "sha256": "cd3c8a6d87376254a230b882a10ee8b590e760ecfe5aec3964d0e5f03acc04ad"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558004",
+      "sample_code": "NEADT_8",
+      "patient_id": "NEADT_8",
+      "title": "Neoadjuvant-treated prostate cancer sample 8",
+      "group": "NEADT",
+      "treatment": "goserelin",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558004/suppl/GSM8558004_NEADT_8_barcodes.tsv.gz",
+          "source_name": "GSM8558004_NEADT_8_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558004/suppl/GSM8558004_NEADT_8_features.tsv.gz",
+          "source_name": "GSM8558004_NEADT_8_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558004/suppl/GSM8558004_NEADT_8_matrix.mtx.gz",
+          "source_name": "GSM8558004_NEADT_8_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558004/suppl/GSM8558004_NEADT_8_scalefactors_json.json.gz",
+          "source_name": "GSM8558004_NEADT_8_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558004/suppl/GSM8558004_NEADT_8_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558004_NEADT_8_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 20717,
+          "sha256": "d6616c252e0e10d95579d496eef19f26819a7f00b94aa790142904e1c984f023"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "c8d4f06f0f944438d8e43f47bbd82c1370cf421cbc0e37839dae81418eaa9432"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 32476974,
+          "sha256": "45697efb7a38b9f38bf5c3367815d9d7689447f6764fe75de19243218ef4290f"
+        },
+        "scalefactors_json.json": {
+          "bytes": 166,
+          "sha256": "8665b9b46952a8ccd7f9579348149378fcce88db97472d005f46f1d38d91a374"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 192318,
+          "sha256": "7ef96c62463d2fb5fb029bff837aebfe4cc70f03fa2bc16fcc7ce8c39b314461"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558005",
+      "sample_code": "NEADT_9",
+      "patient_id": "NEADT_9",
+      "title": "Neoadjuvant-treated prostate cancer sample 9",
+      "group": "NEADT",
+      "treatment": "bicalutamide",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558005/suppl/GSM8558005_NEADT_9_barcodes.tsv.gz",
+          "source_name": "GSM8558005_NEADT_9_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558005/suppl/GSM8558005_NEADT_9_features.tsv.gz",
+          "source_name": "GSM8558005_NEADT_9_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558005/suppl/GSM8558005_NEADT_9_matrix.mtx.gz",
+          "source_name": "GSM8558005_NEADT_9_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558005/suppl/GSM8558005_NEADT_9_scalefactors_json.json.gz",
+          "source_name": "GSM8558005_NEADT_9_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558005/suppl/GSM8558005_NEADT_9_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558005_NEADT_9_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 25411,
+          "sha256": "aec6cc7edb625f02dc77cb550fc36c9d183d04e82cb551cebb3684cd9192f4a7"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "6a5f059d31b780c78c4e525dca34f62e63bbfc767e76165d4b403c547917abdc"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 48625960,
+          "sha256": "4bc0d11e69383c95347004bd3e75d8c07e5c764a26c4fc447c91284641eee03f"
+        },
+        "scalefactors_json.json": {
+          "bytes": 158,
+          "sha256": "18eab905fc1d8ab027a673536c54cef840b7eb7abc44c03355ab1a1fd0ad694f"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193790,
+          "sha256": "dc1c56e6a2950df1be1c5741d690d5dc69810bcad48ab12d1be63190d4c540d6"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558006",
+      "sample_code": "NEADT_10",
+      "patient_id": "NEADT_10",
+      "title": "Neoadjuvant-treated prostate cancer sample 10",
+      "group": "NEADT",
+      "treatment": "bicalutamide",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558006/suppl/GSM8558006_NEADT_10_barcodes.tsv.gz",
+          "source_name": "GSM8558006_NEADT_10_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558006/suppl/GSM8558006_NEADT_10_features.tsv.gz",
+          "source_name": "GSM8558006_NEADT_10_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558006/suppl/GSM8558006_NEADT_10_matrix.mtx.gz",
+          "source_name": "GSM8558006_NEADT_10_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558006/suppl/GSM8558006_NEADT_10_scalefactors_json.json.gz",
+          "source_name": "GSM8558006_NEADT_10_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558006/suppl/GSM8558006_NEADT_10_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558006_NEADT_10_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 20590,
+          "sha256": "00580ad2c41a8f1d275afc7b82de814fdad7595230b5a0de7e669cd2a747824e"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "86f27a6fccd05a505c28f169f49ab371915458997e3fa1c370f288b8e71c66c8"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 38172230,
+          "sha256": "de5f3b655bbb2d6e339d4399cf961afb0fef158eab45e26f3a26b4e5fcba2b9e"
+        },
+        "scalefactors_json.json": {
+          "bytes": 165,
+          "sha256": "60eee6b52aed48ea1df614020707eaed8912a310000923b05f3e37fd8964ee7a"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 192428,
+          "sha256": "bc1f23d2b7f14946e7da634e98fb33bda414ba8b802eadbd5c7e68c5e63e914a"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558007",
+      "sample_code": "NEADT_11",
+      "patient_id": "NEADT_11",
+      "title": "Neoadjuvant-treated prostate cancer sample 11",
+      "group": "NEADT",
+      "treatment": "bicalutamide",
+      "center": "Tampere",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558007/suppl/GSM8558007_NEADT_11_barcodes.tsv.gz",
+          "source_name": "GSM8558007_NEADT_11_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558007/suppl/GSM8558007_NEADT_11_features.tsv.gz",
+          "source_name": "GSM8558007_NEADT_11_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558007/suppl/GSM8558007_NEADT_11_matrix.mtx.gz",
+          "source_name": "GSM8558007_NEADT_11_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558007/suppl/GSM8558007_NEADT_11_scalefactors_json.json.gz",
+          "source_name": "GSM8558007_NEADT_11_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558007/suppl/GSM8558007_NEADT_11_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558007_NEADT_11_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 25060,
+          "sha256": "6377c47da252b0e8d7abca29b44d952eb0a8765b21abd3097ac180d4e7b7b15c"
+        },
+        "features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "9bf1c43069776860985b0c54a8ccab8a21e4da93bf5fd8deab568314955c5339"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 51937543,
+          "sha256": "5ed93d4f87f854ea8fbe671765393a468bd0347ad148650a91bc926a1bc64532"
+        },
+        "scalefactors_json.json": {
+          "bytes": 166,
+          "sha256": "3e336fe5f68d314fa23309d1b204a7b4c4f7c980fbfd25e9b53c05dfe7b51e2e"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 190530,
+          "sha256": "f2978f07b79e6c4f0a9b707c2188708b2c2d806a9ada06b54ff6986eb287bded"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558008",
+      "sample_code": "NEADT_12",
+      "patient_id": "NEADT_12",
+      "title": "Neoadjuvant-treated prostate cancer sample 12",
+      "group": "NEADT",
+      "treatment": "degarelix + apalutamide",
+      "center": "UZ_Leuven",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558008/suppl/GSM8558008_NEADT_12_barcodes.tsv.gz",
+          "source_name": "GSM8558008_NEADT_12_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558008/suppl/GSM8558008_NEADT_12_features.tsv.gz",
+          "source_name": "GSM8558008_NEADT_12_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558008/suppl/GSM8558008_NEADT_12_matrix.mtx.gz",
+          "source_name": "GSM8558008_NEADT_12_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558008/suppl/GSM8558008_NEADT_12_scalefactors_json.json.gz",
+          "source_name": "GSM8558008_NEADT_12_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558008/suppl/GSM8558008_NEADT_12_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558008_NEADT_12_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 13331,
+          "sha256": "fba6a534570496d813dfe5e92aa0cf20935099c3a28e0c976036b22020866a63"
+        },
+        "features.tsv.gz": {
+          "bytes": 333437,
+          "sha256": "da56956bcdb936bae8c47208f594097044f62222a9261b9648034db9a6dd3d82"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 19105100,
+          "sha256": "217c822bef6b696e8953e1742a7541e8b03f29f7b320e72ae4be375ec8970948"
+        },
+        "scalefactors_json.json": {
+          "bytes": 152,
+          "sha256": "805d9377b38cdc4a2067c66d45fe726a7580b7167567bcd16cce806ee3677664"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193511,
+          "sha256": "913d2dd0a8cf5eb3537edc8791de194ac7de216f71a9b7cacfa7973ae03bd7d2"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558009",
+      "sample_code": "NEADT_13",
+      "patient_id": "NEADT_13",
+      "title": "Neoadjuvant-treated prostate cancer sample 13",
+      "group": "NEADT",
+      "treatment": "degarelix",
+      "center": "UZ_Leuven",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558009/suppl/GSM8558009_NEADT_13_barcodes.tsv.gz",
+          "source_name": "GSM8558009_NEADT_13_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558009/suppl/GSM8558009_NEADT_13_features.tsv.gz",
+          "source_name": "GSM8558009_NEADT_13_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558009/suppl/GSM8558009_NEADT_13_matrix.mtx.gz",
+          "source_name": "GSM8558009_NEADT_13_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558009/suppl/GSM8558009_NEADT_13_scalefactors_json.json.gz",
+          "source_name": "GSM8558009_NEADT_13_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558009/suppl/GSM8558009_NEADT_13_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558009_NEADT_13_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 10566,
+          "sha256": "251805cf272da56ca3190cf7ffde35226ef8ca0c8f17bcc1a036a3a33d4b77c7"
+        },
+        "features.tsv.gz": {
+          "bytes": 333437,
+          "sha256": "3c596ae271a8ad8000cd9c5fa4d19372b385aac72c57972915cb248ad60642e2"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 24458189,
+          "sha256": "c22d7c399792f8b83113b90d70c695f1d6891fcd69a0a2f9e0b502819fabae2e"
+        },
+        "scalefactors_json.json": {
+          "bytes": 152,
+          "sha256": "60ffe2a6f0f5d59b3ca523e6c3d234b0115224f1c44bf10c03fb8f743190e3b9"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193383,
+          "sha256": "55656d6b26a2435b904f060ce3698613d8d7e6755725a24fa8ad616f8732fcdd"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558010",
+      "sample_code": "NEADT_14",
+      "patient_id": "NEADT_14",
+      "title": "Neoadjuvant-treated prostate cancer sample 14",
+      "group": "NEADT",
+      "treatment": "degarelix",
+      "center": "UZ_Leuven",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558010/suppl/GSM8558010_NEADT_14_barcodes.tsv.gz",
+          "source_name": "GSM8558010_NEADT_14_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558010/suppl/GSM8558010_NEADT_14_features.tsv.gz",
+          "source_name": "GSM8558010_NEADT_14_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558010/suppl/GSM8558010_NEADT_14_matrix.mtx.gz",
+          "source_name": "GSM8558010_NEADT_14_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558010/suppl/GSM8558010_NEADT_14_scalefactors_json.json.gz",
+          "source_name": "GSM8558010_NEADT_14_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558010/suppl/GSM8558010_NEADT_14_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558010_NEADT_14_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 12906,
+          "sha256": "060303b63b1bd5c50de650f5acfcf5f641e9cc1379354b61363f7930023b1b68"
+        },
+        "features.tsv.gz": {
+          "bytes": 333437,
+          "sha256": "30a8dc9d27f1cd63342f0ded8fd9462a96e127154b6ee46748d735bccd68a40b"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 24905289,
+          "sha256": "223db6344efdb35fdc8e4e5489b8e209eece31057f3a4ec03b19b434492f1a33"
+        },
+        "scalefactors_json.json": {
+          "bytes": 153,
+          "sha256": "d34c838f83a28b56b73a066ceed4752061a580354a9bebcc4a5089fa62c36d5b"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193447,
+          "sha256": "05210228e64090d37c831275ac09c20ca772e35f4fc7b34e2dea1cc2d7fc933f"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558011",
+      "sample_code": "NEADT_15",
+      "patient_id": "NEADT_15",
+      "title": "Neoadjuvant-treated prostate cancer sample 15",
+      "group": "NEADT",
+      "treatment": "degarelix + apalutamide",
+      "center": "UZ_Leuven",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558011/suppl/GSM8558011_NEADT_15_barcodes.tsv.gz",
+          "source_name": "GSM8558011_NEADT_15_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558011/suppl/GSM8558011_NEADT_15_features.tsv.gz",
+          "source_name": "GSM8558011_NEADT_15_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558011/suppl/GSM8558011_NEADT_15_matrix.mtx.gz",
+          "source_name": "GSM8558011_NEADT_15_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558011/suppl/GSM8558011_NEADT_15_scalefactors_json.json.gz",
+          "source_name": "GSM8558011_NEADT_15_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558011/suppl/GSM8558011_NEADT_15_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558011_NEADT_15_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 16467,
+          "sha256": "b4bd81591063d5f8abe6b464c27bdd051df1a37a21f168eb2aa4cdc99adfabc5"
+        },
+        "features.tsv.gz": {
+          "bytes": 333437,
+          "sha256": "7ccc411c6f8decf79aa4904184582d8cef6637b81896c72e7bffaf70db50eaee"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 26258991,
+          "sha256": "cabcd01a666320c99f6de9f02c7435145ca47c27779fb84a2a36c4eef3227c81"
+        },
+        "scalefactors_json.json": {
+          "bytes": 153,
+          "sha256": "97cf2e3d7142d7f06e499a0336e03e193c8de17b4c249f5a6f14bab0cdf4472e"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193486,
+          "sha256": "2aef9ed38c5359cb400a21e3bc06a7dea310b36dae9745c7a9aa7906dd89b2ed"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558012",
+      "sample_code": "NEADT_16",
+      "patient_id": "NEADT_16",
+      "title": "Neoadjuvant-treated prostate cancer sample 16",
+      "group": "NEADT",
+      "treatment": "degarelix",
+      "center": "UZ_Leuven",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558012/suppl/GSM8558012_NEADT_16_barcodes.tsv.gz",
+          "source_name": "GSM8558012_NEADT_16_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558012/suppl/GSM8558012_NEADT_16_features.tsv.gz",
+          "source_name": "GSM8558012_NEADT_16_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558012/suppl/GSM8558012_NEADT_16_matrix.mtx.gz",
+          "source_name": "GSM8558012_NEADT_16_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558012/suppl/GSM8558012_NEADT_16_scalefactors_json.json.gz",
+          "source_name": "GSM8558012_NEADT_16_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558012/suppl/GSM8558012_NEADT_16_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558012_NEADT_16_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 12054,
+          "sha256": "c86d6eb38eaee2ce859ef0a3273f7f7fc56a6eda7273799046ab7e0801268a5b"
+        },
+        "features.tsv.gz": {
+          "bytes": 333437,
+          "sha256": "ac49643e844c2e495a235e1a0946ec6805abd44a5036dbf7f3815207f3f1d402"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 21962681,
+          "sha256": "fcf0b7afe54de287d3a9a9dc174c394501e3b97967990a16166f753faf9b124f"
+        },
+        "scalefactors_json.json": {
+          "bytes": 153,
+          "sha256": "a0e6c009e4fb40aa4dfb9ddd909fa60c33b98e5b67b4168ce6b30289e043e291"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193319,
+          "sha256": "efc4766aaee4d10e1f1a39dfec5d359dfccd0abe2947c61465d8b7b8928dcef9"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558013",
+      "sample_code": "NEADT_17",
+      "patient_id": "NEADT_17",
+      "title": "Neoadjuvant-treated prostate cancer sample 17",
+      "group": "NEADT",
+      "treatment": "degarelix + apalutamide",
+      "center": "UZ_Leuven",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558013/suppl/GSM8558013_NEADT_17_barcodes.tsv.gz",
+          "source_name": "GSM8558013_NEADT_17_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558013/suppl/GSM8558013_NEADT_17_features.tsv.gz",
+          "source_name": "GSM8558013_NEADT_17_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558013/suppl/GSM8558013_NEADT_17_matrix.mtx.gz",
+          "source_name": "GSM8558013_NEADT_17_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558013/suppl/GSM8558013_NEADT_17_scalefactors_json.json.gz",
+          "source_name": "GSM8558013_NEADT_17_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558013/suppl/GSM8558013_NEADT_17_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558013_NEADT_17_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 8983,
+          "sha256": "f40622f6786625bf44eecf680eabc89955035dd8886e1725987288a26203e555"
+        },
+        "features.tsv.gz": {
+          "bytes": 333437,
+          "sha256": "435d884d17083d84abb3da0e8fe655294008b04260a5d072167f2bd930fbf17f"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 13976511,
+          "sha256": "efda8b1b7e73f865b99c945106315d5fe7a3cfc1f5ae6b47334a0a1b1722de7a"
+        },
+        "scalefactors_json.json": {
+          "bytes": 153,
+          "sha256": "b234b67b2e7e76178f538928e65e4dac519841e4ba98f82cd92672574a436234"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193216,
+          "sha256": "d8e1aede6e9e0d1162596b60d9c1ca0f6a9d1f5b2fb44d8b89c904bd771a9946"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558014",
+      "sample_code": "NEADT_18",
+      "patient_id": "NEADT_18",
+      "title": "Neoadjuvant-treated prostate cancer sample 18",
+      "group": "NEADT",
+      "treatment": "degarelix",
+      "center": "UZ_Leuven",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558014/suppl/GSM8558014_NEADT_18_barcodes.tsv.gz",
+          "source_name": "GSM8558014_NEADT_18_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558014/suppl/GSM8558014_NEADT_18_features.tsv.gz",
+          "source_name": "GSM8558014_NEADT_18_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558014/suppl/GSM8558014_NEADT_18_matrix.mtx.gz",
+          "source_name": "GSM8558014_NEADT_18_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558014/suppl/GSM8558014_NEADT_18_scalefactors_json.json.gz",
+          "source_name": "GSM8558014_NEADT_18_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558014/suppl/GSM8558014_NEADT_18_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558014_NEADT_18_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 8653,
+          "sha256": "99ae38791adeb843e8941857d579375c083c6a5b85a98d56478b52ab48bf2959"
+        },
+        "features.tsv.gz": {
+          "bytes": 333437,
+          "sha256": "9957ab835819529f40ac30cd6117c789f785f9fb88eec9d123283cc429e242d1"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 10650384,
+          "sha256": "2300f73554626d6232a7cb81528f28616ca69b88926c171ac6ba640f2565d43b"
+        },
+        "scalefactors_json.json": {
+          "bytes": 152,
+          "sha256": "75d352979dc9e4e9dc43aad80127f43c435be0458861edf2649576dc90b0b28a"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193369,
+          "sha256": "7cefd38e4f799d4be367b0338c5b5ec28b3c7db78ff0a65ed26f7c85a252c913"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558015",
+      "sample_code": "NEADT_19",
+      "patient_id": "NEADT_19",
+      "title": "Neoadjuvant-treated prostate cancer sample 19",
+      "group": "NEADT",
+      "treatment": "degarelix + apalutamide",
+      "center": "UZ_Leuven",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558015/suppl/GSM8558015_NEADT_19_barcodes.tsv.gz",
+          "source_name": "GSM8558015_NEADT_19_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558015/suppl/GSM8558015_NEADT_19_features.tsv.gz",
+          "source_name": "GSM8558015_NEADT_19_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558015/suppl/GSM8558015_NEADT_19_matrix.mtx.gz",
+          "source_name": "GSM8558015_NEADT_19_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558015/suppl/GSM8558015_NEADT_19_scalefactors_json.json.gz",
+          "source_name": "GSM8558015_NEADT_19_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558015/suppl/GSM8558015_NEADT_19_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558015_NEADT_19_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 9695,
+          "sha256": "21f76c83072817c1aee3155a6344a0f86b3aa39317e0fe696b159e3e1efacece"
+        },
+        "features.tsv.gz": {
+          "bytes": 333437,
+          "sha256": "833354eaeb24f8c7b3d845af421ffc4d60314180882618efe331e493ad09afdb"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 13514200,
+          "sha256": "0650ba2cac794bf3ec6e2b1a61a012f4f90f04d6c4f77a5e576fa10ad5e95fe5"
+        },
+        "scalefactors_json.json": {
+          "bytes": 150,
+          "sha256": "8742c72ff833ec132ea7b80ceb0d464c79b4f02ec01059ff260f7c62772a3fd5"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193447,
+          "sha256": "4bb09fa79e72681fa777bdbb9b74ac00b4f8fa5e3d77ac5424c7d42674e4a59a"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558016",
+      "sample_code": "NEADT_20",
+      "patient_id": "NEADT_20",
+      "title": "Neoadjuvant-treated prostate cancer sample 20",
+      "group": "NEADT",
+      "treatment": "degarelix",
+      "center": "UZ_Leuven",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558016/suppl/GSM8558016_NEADT_20_barcodes.tsv.gz",
+          "source_name": "GSM8558016_NEADT_20_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558016/suppl/GSM8558016_NEADT_20_features.tsv.gz",
+          "source_name": "GSM8558016_NEADT_20_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558016/suppl/GSM8558016_NEADT_20_matrix.mtx.gz",
+          "source_name": "GSM8558016_NEADT_20_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558016/suppl/GSM8558016_NEADT_20_scalefactors_json.json.gz",
+          "source_name": "GSM8558016_NEADT_20_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558016/suppl/GSM8558016_NEADT_20_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558016_NEADT_20_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 12185,
+          "sha256": "79537861239a614275d119b6849f4596df8a1eb4d48d583c5927ab390c195fed"
+        },
+        "features.tsv.gz": {
+          "bytes": 333437,
+          "sha256": "a576246ffde890abe78e0bfacaae77147fd1de67ebf28ff9995c0b70c1a131c1"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 26488643,
+          "sha256": "68aa6ac1a558acdea6b2e668bbf58c49f5f75f366a5f344a9557d461d816dca0"
+        },
+        "scalefactors_json.json": {
+          "bytes": 154,
+          "sha256": "3f7f33ea607c948bd56d2175ad3156df9336bb05acafcfcdf9eb3f7c079e2d57"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193369,
+          "sha256": "c986efe80b21e4e10915a3b39c3972b14b80fb0e4fc8c1857f7b81d155f15533"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558017",
+      "sample_code": "NEADT_21",
+      "patient_id": "NEADT_21",
+      "title": "Neoadjuvant-treated prostate cancer sample 21",
+      "group": "NEADT",
+      "treatment": "degarelix + apalutamide",
+      "center": "UZ_Leuven",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558017/suppl/GSM8558017_NEADT_21_barcodes.tsv.gz",
+          "source_name": "GSM8558017_NEADT_21_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558017/suppl/GSM8558017_NEADT_21_features.tsv.gz",
+          "source_name": "GSM8558017_NEADT_21_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558017/suppl/GSM8558017_NEADT_21_matrix.mtx.gz",
+          "source_name": "GSM8558017_NEADT_21_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558017/suppl/GSM8558017_NEADT_21_scalefactors_json.json.gz",
+          "source_name": "GSM8558017_NEADT_21_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558017/suppl/GSM8558017_NEADT_21_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558017_NEADT_21_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 10245,
+          "sha256": "66b8c8968bdafb85a9c3ee9d3d80a8381c388676be718ec9ad2c6928f4d50625"
+        },
+        "features.tsv.gz": {
+          "bytes": 333437,
+          "sha256": "c5f8bb71b630a3339fcdb7083dbd32e8b8640824d8d769be1418b7cf2ffdcad3"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 17544039,
+          "sha256": "179b3376ee1ee73f273b047970c2f359b53891bf38dde0539320aab487665a32"
+        },
+        "scalefactors_json.json": {
+          "bytes": 152,
+          "sha256": "11d057300b65c5eaa115f89e6871fa8b0b97af3e21caca11d46aa8bcd8b4e2dd"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193458,
+          "sha256": "e33447ec0a512ed1a6d8e8f130eb4715effb794425d3312080311f78e0f518b2"
+        }
+      }
+    },
+    {
+      "gsm": "GSM8558018",
+      "sample_code": "NEADT_22",
+      "patient_id": "NEADT_22",
+      "title": "Neoadjuvant-treated prostate cancer sample 22",
+      "group": "NEADT",
+      "treatment": "degarelix + apalutamide",
+      "center": "UZ_Leuven",
+      "source_files": {
+        "barcodes.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558018/suppl/GSM8558018_NEADT_22_barcodes.tsv.gz",
+          "source_name": "GSM8558018_NEADT_22_barcodes.tsv.gz",
+          "gunzip": false
+        },
+        "features.tsv.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558018/suppl/GSM8558018_NEADT_22_features.tsv.gz",
+          "source_name": "GSM8558018_NEADT_22_features.tsv.gz",
+          "gunzip": false
+        },
+        "matrix.mtx.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558018/suppl/GSM8558018_NEADT_22_matrix.mtx.gz",
+          "source_name": "GSM8558018_NEADT_22_matrix.mtx.gz",
+          "gunzip": false
+        },
+        "scalefactors_json.json": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558018/suppl/GSM8558018_NEADT_22_scalefactors_json.json.gz",
+          "source_name": "GSM8558018_NEADT_22_scalefactors_json.json.gz",
+          "gunzip": true
+        },
+        "tissue_positions_list.csv": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8558nnn/GSM8558018/suppl/GSM8558018_NEADT_22_tissue_positions_list.csv.gz",
+          "source_name": "GSM8558018_NEADT_22_tissue_positions_list.csv.gz",
+          "gunzip": true
+        }
+      },
+      "file_checksums": {
+        "barcodes.tsv.gz": {
+          "bytes": 13087,
+          "sha256": "90f98a97ec9c178723d45067bf6e047e9eb4b4c36d7b4ca5c7bf2aae377e1ff2"
+        },
+        "features.tsv.gz": {
+          "bytes": 333437,
+          "sha256": "49a620be07208a9d61e9d023d623f8533ebef1046cd9a1bc3a3d130f04329847"
+        },
+        "matrix.mtx.gz": {
+          "bytes": 25065439,
+          "sha256": "8752a7444e1d101fd5cfcf47c801cbdb1e58f48024640089de390fe28b543464"
+        },
+        "scalefactors_json.json": {
+          "bytes": 154,
+          "sha256": "f51138d1be30eaed9e73e5c046a91f29668adddd5f35630a56b0cc6c7645959d"
+        },
+        "tissue_positions_list.csv": {
+          "bytes": 193422,
+          "sha256": "0800d1437fe0a5923b3a9dc03ca448ce532a42ef61a4d7b52ccd0705b0fdd988"
+        }
+      }
+    }
+  ]
+}

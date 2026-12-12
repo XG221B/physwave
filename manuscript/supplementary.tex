@@ -15,6 +15,7 @@
 \date{}
 
 \input{v2_results.tex}
+\input{v3_prostate_results.tex}
 \begin{document}
 \maketitle
 
@@ -51,9 +52,26 @@
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{../figures/figs4_crossplatform_synthesis.pdf}
-  \caption{\textbf{Measurements across five datasets and four spatial technologies.} The datasets include 3,866,790 input cells or spots. \textbf{a}, Median composition share by wavelength. AD summarizes six pathway fields. The other curves summarize genes and the Xenium curve uses 12 patients. \textbf{b}, Percentage called at BH $q<0.05$ with spot/cell Wilcoxon or the replicate-level across-band omnibus. Gene panels differ (Supplementary Table~S3). TNBC uses 12 patients for both tests. The six CosMx blocks have expression-inferred labels and unknown donor identities. The Stereo-seq units are tissue sections. \textbf{c}, Effect rank correlations after changing the composition proxy in Xenium and LUAD or the tile pitch in CosMx. \textbf{d}, Wall time and peak worker memory for three single-cell cohorts. The full Xenium analysis includes 44 patients.}
-  \label{fig:synthesis}
+  \includegraphics[width=\textwidth]{../figures/fig3_ad_visium.pdf}
+  \caption{\textbf{Spatial energy and cortical composition in six human middle temporal gyrus sections (\texttt{GSE220442}, 3 AD vs.\ 3 controls, 25,293 spots).} \textbf{a}, Cortical layer composition share across three wavelengths for six pathway fields. \textbf{b}, Pseudobulk mean-expression and exploratory spatial rankings across 2,512 genes (smallest nominal moderated $p$ across bands; dashed lines mark nominal thresholds). \textbf{c}, Moderated fine-minus-coarse effects across genes. \textbf{d}, Tissue expression maps of \textit{HSP90AA1} in control section \texttt{1\_1} and AD section \texttt{T4857} with the gray--white matter collar in red.}
+\end{figure}
+\clearpage
+
+\section*{Supplementary Figure S5}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig4_xenium_tnbc.pdf}
+  \caption{\textbf{Full 44-patient Xenium 5K TNBC analysis across 3,251,882 input single cells (\texttt{GSE348499}, 25 pCR vs.\ 19 RD patients; $0.984\,\mathrm{GiB}$ peak RSS).} \textbf{a}, Strictly nested 44-patient leave-one-patient-out (LOPO) ROC curves comparing pseudobulk mean expression (AUC $=0.598\text{--}0.611$), PhysWave $150\,\mu\mathrm{m}$ (AUC $=0.604$), and combined features (AUC $=0.579$; paired $\Delta\mathrm{AUC}=-0.019$, 95\% CI $[-0.185,+0.147]$, $p=0.822$). \textbf{b}, Median HF-debiased energy across 2,000 genes in pCR versus RD biopsies. \textbf{c}, Top 10 exploratory nominal genes (all BH $q>0.72$), with inset showing NMF-6 versus six-compartment marker concordance ($\rho=0.984\text{--}0.996$). \textbf{d}, Representative $50\,\mu\mathrm{m}$ Xenium tile maps of \textit{HDAC2} in RD (\texttt{P103}) and pCR (\texttt{P105}) biopsies.}
+\end{figure}
+\clearpage
+
+\section*{Supplementary Figure S6}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig5_stereoseq_regeneration.pdf}
+  \caption{\textbf{Composition share and spatial band energy in six regenerating axolotl brain sections (\texttt{STDS0000056}, 52,909 cells, 26 author cell types, $0.5\,\mu\mathrm{m}$ chip pitch).} Three sections each at 2 DPI (SS2 chips) and 15 DPI (FP2 chips). \textbf{a}, Median, IQR, and 10th--90th percentile ranges of the 26-cell-type composition share across 2,000 genes. \textbf{b}, Band-wise empirical Bayes BH $q$-values (\PWstBandUnion{} unique genes at $q<0.05$; \PWstJointPairs{} gene--band pairs jointly). \textbf{c}, Direct 150-minus-1,000-$\mu\mathrm{m}$ contrast. \textbf{d}, Expression of \textit{PIDD1} in representative sections ($50\,\mu\mathrm{m}$ tiles; scale bars, 0.5\,mm).}
 \end{figure}
 \clearpage
 
@@ -242,6 +260,26 @@ Gene & 250 & 600 & 1,400 & 250 & 600 & 1,400 & $p$ & $q$\\
 \begin{minipage}{0.97\textwidth}\small
 Wavelengths are in $\mu$m. The series contained \PWjpnPanel{} common discovery-panel genes for NMF. Each omnibus statistic maximized the absolute standardized group difference over the three bands. Its null distribution used all \PWjpnAlloc{} allocations of patient labels. The adjustment family comprises the 12 genes selected in the discovery analysis before the pitch correction. \textit{POSTN} belongs to the separate fine-versus-coarse discovery family shown in Table~S7.
 \end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Summary of therapeutic spatial remodeling in the \PWprPatients{}-patient human prostate cancer ADT cohort (\texttt{GSE278936}, \PWprSpots{} Visium spots, \PWprTestedGenes{} tested genes).} Comparison of PhysWave (NMF-6 and six-compartment prostate marker adjustment; \PWprPerms{} patient permutations), Bioconductor mean-expression and shared-domain interaction comparators, and spot-level Wilcoxon pooling.}
+\label{tab:prostate}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Method / basis & BH $q<0.05$ calls & Scale breakdown (250 / 600 / 1,400\,$\mu$m) & Cross-hospital sign match \\
+\midrule
+PhysWave (NMF-6, omnibus) & \PWprOmni{} & \PWprBandFine{} / \PWprBandMid{} / \PWprBandCoarse{} (union \PWprBandUnion{}) & \PWprOmniSameTamp/\PWprOmni{} Tamp., \PWprOmniSameLeuv/\PWprOmni{} Leuv. \\
+PhysWave (NMF-6, $1{,}400\,\mu$m) & \PWprBandCoarse{} & --- & \PWprCoarseSameTamp/\PWprBandCoarse{} Tamp., \PWprCoarseSameLeuv/\PWprBandCoarse{} Leuv. \\
+PhysWave (6-marker, omnibus) & \PWprMkOmni{} & 0 / \PWprMkMid{} / \PWprMkCoarse{} & NMF--marker $\rho=\PWprRhoCoarse\text{--}\PWprRhoFine$ \\
+Shared-domain \texttt{edgeR} QLF & \PWprDomain{} & \PWprDomainCount{} of 6 domains supported & --- \\
+Pseudobulk \texttt{edgeR} QLF / \texttt{DESeq2} & \PWprEdge{} / \PWprDeseq{} & Whole-section mean & --- \\
+Spot-level Wilcoxon (300 genes) & \PWprWilcox{} (\PWprWilcoxPct\%) & Pseudo-replicated spots & --- \\
+\bottomrule
+\end{tabular}}
 \end{table}
 
 \end{document}

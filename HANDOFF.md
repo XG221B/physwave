@@ -7,13 +7,11 @@
 ## 1. Current Project & Submission Status
 - **Project Name**: **PhysWave** — *Alignment-free multi-scale inference of differential spatial remodeling in tissue cohorts*
 - **Author**: Chaohao Liu (`Independent Researcher, Suzhou, China`; ORCID: `0009-0003-4341-2494`; email: `chaohao221@163.com`)
-- **Active Journal Submission (*Genome Research*)**:
-  - **Journal**: *Genome Research* (Cold Spring Harbor Laboratory Press, Method Article, `bioRxiv` simultaneous deposit opted OUT)
-  - **Manuscript Tracking Number**: **`GENOME/2026/283223`** (Submitted `2026-12-01`, status: `Manuscript Received`, Executive Editor: Hillary Sussman, Ph.D.)
-  - **Submission Bundle**: `submission_genome_research/` (`PhysWave_GenomeResearch_Manuscript.pdf`, `PhysWave_GenomeResearch_Supplemental_Material.pdf`, `Cover_Letter_GenomeResearch.pdf`, `PhysWave_Supplemental_Code_v0.2.0.zip`)
-- **NCS Submission (withdrawn)**:
-  - **Journal**: *Nature Computational Science* (Article, Traditional Subscription `$0 APC` track, Single-anonymised peer review, `In Review` preprint opted OUT, Code Ocean free capsule support opted IN)
-  - **Manuscript Tracking Number**: **`NATCOMPUTSCI-26-5100`** (Submitted `2026-11-25`; **withdrawn `2026-12-01`** at the authors' request, confirmed in writing by Assistant Editor Amanda Karmolinski. The submission can no longer be edited or reused as an active record.)
+- **Active Target Journal (*Genome Biology* — Method Article, `v3` Story & Dual-Cohort Upgrade)**:
+  - Upgrading manuscript narrative, figure order, and adding a second well-powered primary clinical cohort (`GSE278936`, Kiviaho et al. *Nat Commun* 2024, 39 primary prostate cancer patients: 17 TRNA vs 22 NEADT, with 28-patient Tampere same-hospital sensitivity + 11-patient UZ Leuven cross-center check).
+- **Previous Submissions (closed)**:
+  - ***Genome Research*** (`GENOME/2026/283223`, submitted `2026-12-01`): Editorial desk rejection on `2026-12-08` (`>80%` return rate; *"likely of interest to those in the field... better suited to a more specialized journal"*). Closed; no withdrawal needed. Bundle archived in `submission_genome_research/`.
+  - ***Nature Computational Science*** (`NATCOMPUTSCI-26-5100`, submitted `2026-11-25`, Traditional Subscription `$0 APC` track): **withdrawn `2026-12-01`** at the author's request, confirmed in writing by Assistant Editor Amanda Karmolinski.
   - **Public Code Repository**: `https://github.com/XG221B/physwave` (MIT License, Release `v0.1.0`)
   - **Audit Status of Submitted v0.1.0**: Independent quantitative, code, JSON, and PDF audit passed **`7/7 PASS`** (65/65 `pytest`, 21/21 strict RFC-8259 JSONs, 0 TeX errors, 0.00 pt overfull across all 30 pages of Main + Supplementary + Cover Letter, 148-word Abstract <= 150 NCS limit, untitled Introduction, 22/22 verified references).
 - **Git Branch Isolation Rule (CRITICAL)**:
