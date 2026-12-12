@@ -124,6 +124,7 @@ Cohort & Replicate units & Site Wilcoxon & Mean edgeR / DESeq2 & Spatial omnibus
 \midrule
 Visium AD & 3 AD / 3 control donors & 137/150 & \PWadEdge{} / \PWadDeseq{} of 2,512 & 0/2,512\\
 Visium LUAD & 20 paired patients & \PWwilcox{}/300 & \PWluEdge{} / \PWluDeseq{} of 2,021 & \PWnOmni{}/2,021\\
+Visium Prostate & \PWprTRNA{} TRNA / \PWprNEADT{} NEADT patients & \PWprWilcox{}/300 & \PWprEdge{} / \PWprDeseq{} of \PWprTestedGenes{} & \PWprOmni{}/\PWprTestedGenes{} (\PWprMkOmni{} marker)\\
 Xenium TNBC & 25 pCR / 19 RD patients & 261/300 (12 patients) & \PWtnEdge{} / \PWtnDeseq{} of 5,001 & 0/2,000\\
 Stereo-seq & 3 / 3 sections & 289/300 & \PWstEdge{} / \PWstDeseq{} of 2,000 & 0/2,000\\
 CosMx lung & 3 / 3 spatial blocks & 291/300 & --- & 0/1,500 (descriptive)\\
@@ -131,7 +132,7 @@ CosMx lung & 3 / 3 spatial blocks & 291/300 & --- & 0/1,500 (descriptive)\\
 \end{tabular}}
 \par\medskip
 \begin{minipage}{0.97\textwidth}\small
-LUAD comprised 45 sections and 503,991 positive-library spots. The paired PhysWave stage-analysis pass took \PWluWall{} s with \PWluMem{} GiB peak Python process memory (including initial selection in the memory high-water mark). Separate band-level EB analyses identified \PWstBandUnion{} unique genes in Stereo-seq (joint BH across all 6,000 gene--band pairs identified \PWstJointPairs{} pairs in \PWstBandJoint{} genes). Chip series and time point coincide in these six sections. Xenium comprised 3,251,882 cells, including 3,250,599 in positive-library tiles. Supplementary Fig.~S4d reports the single-cell cohort timings.
+LUAD comprised 45 sections and 503,991 positive-library spots. Prostate comprised \PWprPatients{} sections and \PWprSpots{} positive-library spots (\PWprWall{} s PhysWave wall time, \PWprMem{} GiB peak RSS). The paired LUAD stage-analysis pass took \PWluWall{} s with \PWluMem{} GiB peak Python process memory (including initial selection in the memory high-water mark). Separate band-level EB analyses identified \PWstBandUnion{} unique genes in Stereo-seq (joint BH across all 6,000 gene--band pairs identified \PWstJointPairs{} pairs in \PWstBandJoint{} genes). Chip series and time point coincide in these six sections. Xenium comprised 3,251,882 cells, including 3,250,599 in positive-library tiles. Main Fig.~5d reports the single-cell and prostate cohort timings.
 \end{minipage}
 \end{table}
 

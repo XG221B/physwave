@@ -1,4 +1,4 @@
-# PhysWave (v0.2.0)
+# PhysWave (v0.3.0)
 
 **Alignment-free multi-scale inference of differential spatial remodeling in tissue cohorts**
 
@@ -9,7 +9,10 @@
 
 ## Overview
 
-`PhysWave` is a lightweight, alignment-free, clustering-free, CPU-efficient Python framework for patient-replicated statistical inference of **multi-scale differential spatial remodeling** across unaligned, geometrically heterogeneous spatial transcriptomics cohorts. Benchmarked across simulated cohorts, official Bioconductor R comparators (`DESpace2`, `nnSVG`, `edgeR`, `DESeq2`), and five public cohorts totaling **3.87 million** cells and spots across four platform families (Visium including CytAssist, Xenium 5K, Stereo-seq and CosMx SMI). The 44-patient Xenium analysis processed 3.25 million cells with 0.984 GiB peak process memory.
+`PhysWave` is a lightweight, alignment-free, clustering-free, CPU-efficient Python framework for patient-replicated statistical inference of **multi-scale differential spatial remodeling** across unaligned, geometrically heterogeneous spatial transcriptomics cohorts. Benchmarked across >9,600 simulated cohorts, official Bioconductor R comparators (`DESpace2`, `nnSVG`, `edgeR`, `DESeq2`), and six primary public cohorts totaling **3.97 million** cells and spots across four platform families (Visium including CytAssist, Xenium 5K, Stereo-seq, and CosMx SMI):
+- **Paired Human LUAD Progression (`GSE307534`)**: 20 paired patients (45 sections, 503,991 spots) revealing millimeter-scale invasion remodeling (`0 → 6 → 69` discoveries across 250 / 600 / 1,400 µm; 13 omnibus hits including mean-DE-invisible *MX1* and *ATF3*).
+- **Human Prostate Cancer Neoadjuvant ADT (`GSE278936`)**: 39 distinct patients (17 TRNA vs. 22 NEADT across Tampere and UZ Leuven, 106,847 spots) revealing macro-scale remodeling (`7` NMF-6 / `44` marker omnibus hits, 100% cross-hospital directional concordance, Hallmark Androgen Response $q=0.0017$) where shared-domain interaction testing yields zero discoveries.
+- **44-Patient Xenium 5K TNBC (`GSE348499`)**: 3,251,882 single cells processed in 771.5 s at 0.984 GiB peak RAM, with label-free NMF-6 vs. canonical marker concordance $\rho = 0.984\text{--}0.996$.
 
 ### Key Methodological Advances
 1. **Physical-Unit Finite-Volume Diffusion Operator** ($L = M^{-1/2} S M^{-1/2}$, units $\mu\mathrm{m}^{-2}$) with no-flux tissue/hole boundaries and wavelength-indexed bandpass wavelets ($h_m(\lambda) = e t_m \lambda e^{-t_m \lambda}$) evaluated via a shared Chebyshev polynomial recurrence ($O(K|E|)$, no eigendecomposition).
@@ -76,6 +79,16 @@ python figures/make_fig6_luad_progression.py
 python figures/make_fig6_crossplatform.py
 python figures/make_figs2_v2_benchmarks.py
 python figures/make_figs3_luad_validation.py
+python scripts/stage_cohort6_prostate_gse278936.py
+python scripts/run_v3_cohort6_prostate_gse278936.py
+python scripts/finalize_v3_cohort6_stats.py
+python scripts/run_v3_cohort6_enrichment.py
+python scripts/render_v3_prostate_macros.py
+python figures/make_fig2_v3_simulations.py
+python figures/make_fig3_v3_luad.py
+python figures/make_fig4_v3_prostate.py
+python figures/make_fig5_v3_crossplatform.py
+python scripts/build_genome_biology_bundle.py
 ~~~
 
 See the [revision evidence summary](docs/V2_UPGRADE_SUMMARY.md) for the benchmark design, source files and limitations. Both PDFs draw their numerical fields from the measured JSON outputs and the complete paired lung test table. The 16-domain global-null sensitivity uses the original 100 strict-null cohorts. The lung table reports invasive-minus-pre-invasive mean energy, paired statistics, exact probabilities and separate BH corrections for each wavelength, the omnibus test and the fine-minus-coarse contrast.

@@ -132,10 +132,19 @@ def main() -> None:
     ax_b.scatter(x_pb[is_omni], y_pw[is_omni], s=26, color=PALETTE["physwave"], alpha=0.95, edgecolors="white", lw=0.5, zorder=4, label=f"Omnibus BH<0.05 (n={int(is_omni.sum())})")
     ax_b.axvline(-np.log10(0.05), color="#64748B", ls="--", lw=0.8)
     top_df = df[is_omni].sort_values("p_omnibus").head(7)
-    offsets = [(-44, -4), (7, 4), (-38, 6), (6, -11), (-34, -10), (5, 7), (-34, -12)]
-    for (_, row), (dx, dy) in zip(top_df.iterrows(), offsets):
+    custom_offsets = {
+        "NCAPD3": (-32, -14),
+        "SCD": (-10, 8),
+        "HID1": (8, 3),
+        "KLK2": (-34, 5),
+        "TP53I11": (-38, -11),
+        "ERLEC1": (-16, 8),
+        "FAM174B": (-46, -12),
+    }
+    for _, row in top_df.iterrows():
         gx = -np.log10(max(float(row["edger_fdr"]), 1e-12))
         gy = -np.log10(max(float(row["p_omnibus"]), 1e-6))
+        dx, dy = custom_offsets.get(str(row["gene"]), (6, 4))
         ax_b.annotate(row["gene"], (gx, gy), xytext=(dx, dy), textcoords="offset points",
                       fontsize=5.9, fontstyle="italic", color="#0F172A",
                       arrowprops=dict(arrowstyle="-", color="#94A3B8", lw=0.5))
